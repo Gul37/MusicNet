@@ -3039,14 +3039,14 @@ def page_search():
     from src.clap_search import PRESETS, search
     st.header(t("Мәтінмен іздеу", "Поиск по описанию", "Search by description"))
     st.caption(t("Әннің атауын білмесеңіз, оны сипаттаңыз. CLAP моделі дыбыс пен мәтінді бір кеңістікке түсіреді: "
-                 "сипаттамаға ең жақын әндер кітапханадан табылады. Модель ағылшынша оқытылған — дайын сұраныстарды "
-                 "таңдаңыз не ағылшынша жазыңыз.",
+                 "сипаттамаға ең жақын әндер кітапханадан табылады. Модель ағылшынша оқытылған, сондықтан қазақша не "
+                 "орысша сұраныс музыкалық сөздік арқылы ағылшыншаға аударылады.",
                  "Не знаете название — опишите песню. Модель CLAP переводит звук и текст в одно пространство и находит "
-                 "в библиотеке самые близкие к описанию песни. Модель обучена на английском — выберите готовый запрос "
-                 "или пишите по-английски.",
+                 "в библиотеке самые близкие к описанию песни. Модель обучена на английском, поэтому запрос на казахском "
+                 "или русском переводится музыкальным словарём.",
                  "Don't know the title? Describe the song. The CLAP model maps audio and text into one space and finds "
-                 "the library songs closest to your description. It was trained in English, so pick a ready-made query "
-                 "or write in English."))
+                 "the library songs closest to your description. It was trained in English, so Kazakh or Russian "
+                 "queries are translated with a music dictionary."))
     clap, index = clap_model(), clap_index()
     if clap is None or index is None:
         st.info(t("Іздеу индексі әлі жасалмаған: `python -m src.clap_search build`.",
@@ -3058,10 +3058,28 @@ def page_search():
     with st.container(key="card_search"):
         pick = st.pills(t("Дайын сұраныстар", "Готовые запросы", "Ready-made queries"), list(labels),
                         format_func=labels.get, key="srch_pick")
-        free = st.text_input(t("Не өз сипаттамаңыз (ағылшынша)", "Или своё описание (по-английски)",
-                               "Or your own description (in English)"),
-                             placeholder="e.g. slow dreamy song with female vocals and piano", key="srch_text")
-    query = free.strip() or (PRESETS[pick][1] if pick is not None else "")
+        free = st.text_input(t("Не өз сипаттамаңыз (қазақша, орысша не ағылшынша)",
+                               "Или своё описание (по-казахски, по-русски или по-английски)",
+                               "Or your own description (Kazakh, Russian or English)"),
+                             placeholder=t("мысалы: домбырамен айтылған мұңды баяу ән", "например: грустная песня с гитарой",
+                                           "e.g. slow dreamy song with female vocals and piano"), key="srch_text")
+    query = PRESETS[pick][1] if pick is not None and not free.strip() else ""
+    if free.strip():
+        from src.kk_query import has_cyrillic, translate
+        if has_cyrillic(free):
+            tr = translate(free)
+            if not tr["prompt"]:
+                st.warning(t("Сөздер танылмады. Музыкалық сөздермен жазып көріңіз: мұңды, баяу, домбыра, әйел дауысы, рок…",
+                             "Слова не распознаны. Попробуйте музыкальные слова: грустная, медленная, гитара, рок…",
+                             "No words recognised. Try music words: sad, slow, dombra, female vocals, rock…"))
+                return
+            query = tr["prompt"]
+            st.caption(t("Іздеу сұранысы (музыкалық сөздік арқылы аударылды): ", "Запрос (переведён музыкальным словарём): ",
+                         "Query (translated with the music dictionary): ") + f"*{query}*"
+                       + (t(" · танылмаған сөздер: ", " · не распознано: ", " · not recognised: ") + ", ".join(tr["unknown"])
+                          if tr["unknown"] else ""))
+        else:
+            query = free.strip()
     if not query:
         return
     hits = search(index, clap.text([query])[0], k=6)

@@ -1,0 +1,140 @@
+"""Қазақша (және орысша) іздеу сұранысын CLAP түсінетін ағылшынша сипаттамаға аудару — музыкалық сөздік.
+
+CLAP ағылшынша мәтіндерде оқытылған. Іздеу сұраныстары қысқа әрі музыкалық сөздерден тұрады («домбырамен айтылған
+мұңды баяу ән»), сондықтан жалпы аудармашы модельдің орнына сөздік қолданылады: жылдам, интернетсіз, ал қазақ
+музыкасына тән сөздер (домбыра, қобыз, күй, терме) дұрыс аударылады (жеңіл opus-mt-mul-en оларды бұрмалайды).
+
+Қазақ тілі жалғамалы: «домбыра» мәтінде «домбырамен», «домбыраның» болып келеді. Сондықтан сөз түбір бойынша
+танылады: сөз сөздіктегі түбірден басталса (түбір кемінде 4 әріп; қысқа түбірлерге жалғау ұзындығы шектеулі),
+сол түбірдің аудармасы алынады. Алдымен көп сөзді тіркестер («әйел дауысы», «бесік жыры») тексеріледі.
+
+Нәтиже санаттар бойынша құрастырылады: «<көңіл-күй, темп> <жанр> with <аспаптар> and <вокал>».
+"""
+from __future__ import annotations
+
+import re
+
+# санат → {түбір: ағылшынша}
+MOOD = {
+    "мұң": "sad", "қайғы": "sad", "көңілсіз": "sad", "көңілді": "happy cheerful", "шаттық": "joyful", "шат": "joyful",
+    "қуаныш": "happy", "тыныш": "calm", "жайлы": "gentle relaxing", "сабырлы": "calm", "байсалды": "calm",
+    "романтик": "romantic", "махаббат": "love", "ғашық": "love", "сүйіспеншілік": "love", "қуатты": "energetic",
+    "күшті": "powerful", "энергия": "energetic", "серпінді": "energetic upbeat", "ашулы": "angry aggressive",
+    "қараңғы": "dark", "үрей": "scary", "қорқынышты": "scary", "арман": "dreamy", "сағыныш": "nostalgic longing",
+    "нәзік": "tender soft", "салтанатты": "solemn epic", "эпикалық": "epic", "күлкілі": "funny", "ойнақы": "playful",
+    "лирикалық": "lyrical", "драмалық": "dramatic", "шабыт": "inspiring", "мейірім": "warm", "жылы": "warm", "түн": "night-time", "кеш": "evening", "қазақ": "kazakh",
+    "сұлу": "beautiful", "әдемі": "beautiful", "әсерлі": "emotional", "сезім": "emotional", "мазасыз": "tense",
+    # орысша
+    "грустн": "sad", "печальн": "sad", "весел": "happy cheerful", "радост": "joyful", "спокойн": "calm",
+    "романтичн": "romantic", "энергичн": "energetic", "мрачн": "dark", "нежн": "tender soft", "лиричн": "lyrical",
+}
+TEMPO = {
+    "баяу": "slow", "жылдам": "fast", "шапшаң": "fast", "орташа": "medium tempo", "ақырын": "quiet soft",
+    "қатты": "loud", "медленн": "slow", "быстр": "fast", "громк": "loud", "тих": "quiet",
+}
+GENRE = {
+    "рок": "rock", "рэп": "rap", "хипхоп": "hip hop", "поп": "pop", "эстрада": "pop", "джаз": "jazz", "блюз": "blues",
+    "классика": "classical", "классикалық": "classical", "электрон": "electronic", "диско": "disco",
+    "метал": "heavy metal", "регги": "reggae", "кантри": "country", "халық": "folk", "дәстүрлі": "traditional folk",
+    "этно": "ethnic", "опера": "opera", "хаус": "house", "техно": "techno", "лофи": "lo-fi", "эмбиент": "ambient",
+    "саундтрек": "cinematic soundtrack", "кино": "cinematic soundtrack", "фильм": "cinematic soundtrack",
+    "марш": "march", "вальс": "waltz", "жыр": "epic folk song", "күй": "kazakh instrumental folk piece",
+    "терме": "traditional folk recitative song", "айтыс": "improvised folk song duel", "той": "festive wedding party",
+    "мереке": "festive", "ретро": "retro", "ескі": "old retro", "заманауи": "modern", "ән": "song", "әуен": "melody",
+    "музыка": "music", "би": "dance", "биле": "dance",
+    # орысша
+    "народн": "folk", "классическ": "classical", "электронн": "electronic", "танц": "dance", "песн": "song",
+    "музык": "music",
+}
+INSTRUMENT = {
+    "домбыра": "dombra, a two-string plucked folk lute", "қобыз": "kobyz, a bowed string folk instrument",
+    "сыбызғы": "sybyzgy, a folk flute", "жетіген": "zither-like plucked strings", "шаңқобыз": "jaw harp",
+    "дауылпаз": "frame drum", "фортепиано": "piano", "пианино": "piano", "рояль": "piano", "гитара": "guitar",
+    "электрогитара": "distorted electric guitar", "акустикалық": "acoustic guitar", "скрипка": "violin",
+    "виолончель": "cello", "бас": "bass", "барабан": "drums", "перкуссия": "percussion", "синтезатор": "synthesizer",
+    "оркестр": "orchestra", "ішекті": "strings", "үрмелі": "wind instruments", "флейта": "flute",
+    "саксофон": "saxophone", "сырнай": "accordion", "аккордеон": "accordion", "гармонь": "accordion",
+    "орган": "organ", "арфа": "harp", "труба": "trumpet",
+    # орысша
+    "домбр": "dombra, a two-string plucked folk lute", "гитар": "guitar", "скрипк": "violin", "барабан": "drums",
+}
+VOCAL = {
+    "әйел": "female vocals", "қыз": "female vocals", "еркек": "male vocals", "ер": "male vocals",
+    "бала": "child vocals", "хор": "choir", "вокал": "vocals", "әнші": "singer", "айтыл": "sung vocals",
+    "вокалсыз": "instrumental, no vocals", "сөзсіз": "instrumental, no vocals", "аспаптық": "instrumental, no vocals",
+    "айқай": "screaming vocals", "сыбыр": "whispered vocals", "дауыс": "vocals",
+    "женск": "female vocals", "мужск": "male vocals", "инструментальн": "instrumental, no vocals",
+}
+# Көп сөзді тіркестер (алдымен тексеріледі): тіркес → (санат, аударма)
+PHRASES = {
+    "әйел дауысы": ("vocal", "female vocals"), "ер дауысы": ("vocal", "male vocals"),
+    "бесік жыры": ("genre", "lullaby"), "халық әні": ("genre", "traditional folk song"),
+    "хип хоп": ("genre", "hip hop"), "сөзі жоқ": ("vocal", "instrumental, no vocals"),
+    "вокалы жоқ": ("vocal", "instrumental, no vocals"), "би әуені": ("genre", "dance music"),
+    "қазақ әні": ("genre", "kazakh song"), "қазақтың әні": ("genre", "kazakh song"),
+}
+CATS = {"mood": MOOD, "tempo": TEMPO, "genre": GENRE, "instrument": INSTRUMENT, "vocal": VOCAL}
+# Мағынасыз көмекші сөздер: «танылмады» тізіміне қосылмайды
+STOP = {"мен", "бен", "пен", "және", "мен", "үшін", "сияқты", "тәрізді", "ғана", "өте", "аздап", "бар", "жоқ", "бір",
+        "де", "да", "та", "те", "ма", "ме", "па", "пе", "керек", "маған", "тыңдайтын", "тыңдау", "ойналған",
+        "орындалған", "с", "и", "в", "на", "для", "очень", "песня", "a", "the", "with"}
+_ENTRIES = sorted(((stem, cat, en) for cat, d in CATS.items() for stem, en in d.items()), key=lambda x: -len(x[0]))
+
+
+def _match(word: str):
+    """Сөзді түбір бойынша табу: ең ұзын сәйкес түбір. Қысқа түбірлерге (≤ 3 әріп) жалғау ұзындығы шектеулі."""
+    for stem, cat, en in _ENTRIES:
+        if word == stem:
+            return cat, en
+        if word.startswith(stem):
+            extra = len(word) - len(stem)
+            if len(stem) >= 4 or (len(stem) == 3 and extra <= 4) or (len(stem) == 2 and extra <= 2):
+                return cat, en
+    return None
+
+
+def translate(text: str) -> dict:
+    """Қазақша/орысша сұраныс → {"prompt": ағылшынша, "matched": [(сөз, аударма)], "unknown": [сөздер]}.
+    Латын әрпімен жазылған сөздер (ағылшынша) өзгеріссіз қалады."""
+    t = " " + re.sub(r"[^\w\s-]", " ", text.lower().replace("ё", "е")).replace("-", " ") + " "
+    found = {c: [] for c in CATS}
+    matched, latin = [], []
+    for ph, (cat, en) in PHRASES.items():
+        if f" {ph} " in t:
+            found[cat].append(en)
+            matched.append((ph, en))
+            t = t.replace(f" {ph} ", " ")
+    unknown = []
+    for w in t.split():
+        if re.fullmatch(r"[a-z0-9&]+", w):
+            latin.append(w)
+            continue
+        m = _match(w)
+        if m:
+            cat, en = m
+            if en not in found[cat]:
+                found[cat].append(en)
+            matched.append((w, en))
+        elif w not in STOP and len(w) > 1:
+            unknown.append(w)
+    if any(v != "vocals" for v in found["vocal"]):              # «әйел дауысы» → «vocals» қайталанбасын
+        found["vocal"] = [v for v in found["vocal"] if v != "vocals"]
+    if latin and not matched:                                    # тек ағылшынша жазылса — өзгеріссіз
+        return {"prompt": " ".join(latin), "matched": [], "unknown": unknown}
+    # «ән», «әуен», «музыка» тек басқа жанр болмаса ғана негізгі сөз ретінде қолданылады
+    generic = [g for g in found["genre"] if g in ("song", "melody", "music")]
+    genres = [g for g in found["genre"] if g not in ("song", "melody", "music")]
+    head = " ".join(genres) + (" " + generic[0] if generic and genres else "") if genres else (generic[0] if generic else "music")
+    adj = " ".join(found["mood"] + found["tempo"])
+    withs = found["instrument"] + found["vocal"]
+    prompt = " ".join(x for x in (adj, head) if x)
+    if withs:
+        prompt += " with " + (", ".join(withs[:-1]) + " and " + withs[-1] if len(withs) > 1 else withs[0])
+    if latin:
+        prompt += ", " + " ".join(latin)
+    ok = bool(matched or latin)
+    return {"prompt": prompt.strip() if ok else "", "matched": matched, "unknown": unknown}
+
+
+def has_cyrillic(text: str) -> bool:
+    return bool(re.search(r"[а-яәіңғүұқөһё]", text.lower()))

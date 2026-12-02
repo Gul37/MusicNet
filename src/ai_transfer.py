@@ -46,12 +46,13 @@ class Embedder:
         self.front = MelFrontend()
 
     @torch.no_grad()
-    def __call__(self, y16: np.ndarray) -> np.ndarray:
-        """16 кГц толқын → (W, 960) терезе белгілері."""
+    def __call__(self, y16: np.ndarray, crop: float | None = CROP_SEC) -> np.ndarray:
+        """16 кГц толқын → (W, 960) терезе белгілері. Оқытудағыдай 16 кГц-тен (8 кГц-ке дейінгі жолақ) 32 кГц-ке.
+        crop=None — бүкіл трек (сайт), әйтпесе алғашқы crop секунд (бағалау)."""
         import librosa
         from .instruments import SR
         from .transfer import WIN_F, windows
-        y = librosa.resample(y16[:int(CROP_SEC * 16000)], orig_sr=16000, target_sr=SR)
+        y = librosa.resample(y16[:int(crop * 16000)] if crop else y16, orig_sr=16000, target_sr=SR)
         need = WIN_F * 320
         if len(y) < need:
             y = np.tile(y, int(np.ceil(need / max(len(y), 1))))
@@ -166,6 +167,69 @@ def main():
         log(f"{d:11} | {r['speccnn_accuracy']:8.1%} | {r['accuracy']:11.1%} | {r['speccnn_auc']:.3f} → {r['roc_auc']:.3f}"
             + ("  (оқытуда болмаған)" if r["unseen"] else ""))
     log(f"Сақталды: {OUT / 'probe.json'}, {RES / 'ai_transfer.json'}")
+    ens = ensemble(clf, sc, E, split, y, ai, log)
+    if ens:
+        for d, r in rows.items():
+            r["ensemble_accuracy"] = ens["test"][d]["accuracy"]
+            r["ensemble_auc"] = ens["test"][d]["roc_auc"]
+        res["ensemble"] = {k: v for k, v in ens.items() if k != "test"}
+        (OUT / "probe.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        (RES / "ai_transfer.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+        (OUT / "ensemble.json").write_text(json.dumps(ens, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def ensemble(clf, sc, E: dict, split: dict, y: dict, ai: int, log=print) -> dict | None:
+    """p = w · p_SpecCNN + (1 − w) · p_EfficientAT; w VALIDATION-да таңдалады (8 жағдайдың орташа дәлдігі,
+    тең болса — таза дыбыстағы дәлдік). SpecCNN ықтималдықтары ai_tta.py кэшінен (жылдамдық 1,0, бірдей бұзылулар)."""
+    caches = {p: Path(f"models_ai/.tta_cache_{p}.json") for p in ("val", "test")}
+    if not all(c.exists() for c in caches.values()):
+        log("Ансамбль өткізілді: models_ai/.tta_cache_*.json жоқ (алдымен python -m src.ai_tta)")
+        return None
+    P = {}
+    for part, c in caches.items():
+        tc = json.loads(c.read_text(encoding="utf-8"))
+        order = {f: i for i, f in enumerate(tc["files"])}
+        idx = [order[f] for f in split[part]]                     # split ретіне келтіру
+        P[part] = {d: (np.array(tc["P"][d]["1.0"])[idx], _track_p(clf, sc, E[f"{part}/{d}"], ai)) for d in DISTORTIONS}
+
+    def score(part, w):
+        out = {}
+        for d, (pc, pe) in P[part].items():
+            p = w * pc + (1 - w) * pe
+            out[d] = {"accuracy": float(((p >= 0.5).astype(int) == y[part]).mean()),
+                      "roc_auc": float(roc_auc_score(y[part], p))}
+        return out
+
+    grid = [round(w, 1) for w in np.linspace(0, 1, 11)]
+    val = {w: score("val", w) for w in grid}
+    mean = lambda s: float(np.mean([v["accuracy"] for v in s.values()]))
+    w = max(grid, key=lambda w: (mean(val[w]), val[w]["clean"]["accuracy"]))
+    test = score("test", w)
+    log(f"Ансамбль (val-да таңдалды): w_SpecCNN = {w} · val орташа {mean(val[w]):.3f} · test орташа {mean(test):.3f}, "
+        f"таза {test['clean']['accuracy']:.3f}, ең нашар {min(v['accuracy'] for v in test.values()):.3f}")
+    return {"w_speccnn": w, "chosen_on": "val", "val_mean_acc": mean(val[w]), "test_mean_acc": mean(test),
+            "test_min_acc": float(min(v["accuracy"] for v in test.values())), "test": test,
+            "val_grid": {str(k): mean(v) for k, v in val.items()}}
+
+
+class EnsembleAI:
+    """Сайттағы ЖИ детекторы: w · SpecCNN + (1 − w) · EfficientAT(AudioSet) + LogReg (models_ai_transfer/)."""
+
+    def __init__(self):
+        z = np.load(OUT / "logreg.npz")
+        self.coef, self.b = z["coef"][0], float(z["intercept"][0])
+        self.mean, self.scale = z["mean"], z["scale"]
+        assert list(z["classes"]) == [0, 1]                         # predict_proba[:, 1] = σ(шешім) = P(ЖИ)
+        self.w = json.loads((OUT / "ensemble.json").read_text(encoding="utf-8"))["w_speccnn"]
+        self.emb = Embedder()
+
+    def p_eff(self, y16: np.ndarray) -> float:
+        W = self.emb(y16, crop=None)
+        logit = ((W - self.mean) / self.scale) @ self.coef + self.b
+        return float((1 / (1 + np.exp(-logit))).mean())
+
+    def combine(self, p_cnn: float, p_eff: float) -> float:
+        return self.w * p_cnn + (1 - self.w) * p_eff
 
 
 if __name__ == "__main__":

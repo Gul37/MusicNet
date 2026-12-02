@@ -3,7 +3,7 @@
  "selected_on_val": {
   "augment": true,
   "C": 0.1,
-  "val_mean_acc": 0.968065693430657,
+  "val_mean_acc": 0.968521897810219,
   "val": {
    "val/clean": 0.9854014598540146,
    "val/noise20": 0.9452554744525548,
@@ -11,7 +11,7 @@
    "val/mp3_64k": 0.9744525547445255,
    "val/pitch+2": 0.9343065693430657,
    "val/speed1.1": 0.9781021897810219,
-   "val/aac_96k": 0.9854014598540146,
+   "val/aac_96k": 0.9890510948905109,
    "val/reverb": 0.9781021897810219
   }
  },
@@ -19,68 +19,104 @@
  "test": {
   "clean": {
    "accuracy": 0.9781021897810219,
-   "roc_auc": 0.9876391922851511,
+   "roc_auc": 0.9876924716287495,
    "unseen": false,
    "speccnn_accuracy": 1.0,
    "speccnn_auc": 1.0,
-   "speccnn_tta_accuracy": 0.9781021897810219
+   "speccnn_tta_accuracy": 0.9781021897810219,
+   "ensemble_accuracy": 0.9817518248175182,
+   "ensemble_auc": 0.9995737652512121
   },
   "noise20": {
-   "accuracy": 0.9306569343065694,
-   "roc_auc": 0.9728275347647717,
+   "accuracy": 0.927007299270073,
+   "roc_auc": 0.9727742554211732,
    "unseen": false,
    "speccnn_accuracy": 0.8613138686131386,
    "speccnn_auc": 0.9319622782247322,
-   "speccnn_tta_accuracy": 0.8576642335766423
+   "speccnn_tta_accuracy": 0.8576642335766423,
+   "ensemble_accuracy": 0.9343065693430657,
+   "ensemble_auc": 0.9792743353401886
   },
   "lowpass4k": {
    "accuracy": 0.9452554744525548,
-   "roc_auc": 0.9807661569609463,
+   "roc_auc": 0.9807128776173477,
    "unseen": false,
    "speccnn_accuracy": 0.7737226277372263,
    "speccnn_auc": 0.8730353242048058,
-   "speccnn_tta_accuracy": 0.7591240875912408
+   "speccnn_tta_accuracy": 0.7591240875912408,
+   "ensemble_accuracy": 0.9416058394160584,
+   "ensemble_auc": 0.987958868346742
   },
   "mp3_64k": {
    "accuracy": 0.9744525547445255,
-   "roc_auc": 0.9851883424796206,
+   "roc_auc": 0.9854014598540146,
    "unseen": false,
    "speccnn_accuracy": 0.8394160583941606,
    "speccnn_auc": 0.9135809046832544,
-   "speccnn_tta_accuracy": 0.8503649635036497
+   "speccnn_tta_accuracy": 0.8503649635036497,
+   "ensemble_accuracy": 0.9708029197080292,
+   "ensemble_auc": 0.9912089083062496
   },
   "pitch+2": {
    "accuracy": 0.9416058394160584,
-   "roc_auc": 0.976024295380681,
+   "roc_auc": 0.9761308540678779,
    "unseen": false,
    "speccnn_accuracy": 0.7773722627737226,
    "speccnn_auc": 0.8747935425435559,
-   "speccnn_tta_accuracy": 0.7700729927007299
+   "speccnn_tta_accuracy": 0.7700729927007299,
+   "ensemble_accuracy": 0.9416058394160584,
+   "ensemble_auc": 0.9829506100484842
   },
   "speed1.1": {
    "accuracy": 0.9708029197080292,
-   "roc_auc": 0.9779956310938249,
+   "roc_auc": 0.9781554691246205,
    "unseen": false,
    "speccnn_accuracy": 0.5766423357664233,
    "speccnn_auc": 0.8876871436943897,
-   "speccnn_tta_accuracy": 0.6532846715328468
+   "speccnn_tta_accuracy": 0.6532846715328468,
+   "ensemble_accuracy": 0.9416058394160584,
+   "ensemble_auc": 0.9863072086951888
   },
   "aac_96k": {
    "accuracy": 0.9781021897810219,
-   "roc_auc": 0.9848153870744312,
+   "roc_auc": 0.9848686664180297,
    "unseen": true,
    "speccnn_accuracy": 1.0,
    "speccnn_auc": 1.0,
-   "speccnn_tta_accuracy": 0.9744525547445255
+   "speccnn_tta_accuracy": 0.9744525547445255,
+   "ensemble_accuracy": 0.9854014598540146,
+   "ensemble_auc": 0.9994139272204167
   },
   "reverb": {
    "accuracy": 0.9744525547445255,
-   "roc_auc": 0.9824178166124993,
+   "roc_auc": 0.9824710959560978,
    "unseen": true,
    "speccnn_accuracy": 1.0,
    "speccnn_auc": 1.0,
-   "speccnn_tta_accuracy": 0.9744525547445255
+   "speccnn_tta_accuracy": 0.9744525547445255,
+   "ensemble_accuracy": 0.9781021897810219,
+   "ensemble_auc": 0.9985614577228409
   }
  },
- "tta_mode": "undo_mean"
+ "tta_mode": "undo_mean",
+ "ensemble": {
+  "w_speccnn": 0.4,
+  "chosen_on": "val",
+  "val_mean_acc": 0.9726277372262774,
+  "test_mean_acc": 0.9593978102189782,
+  "test_min_acc": 0.9343065693430657,
+  "val_grid": {
+   "0.0": 0.968521897810219,
+   "0.1": 0.9680656934306568,
+   "0.2": 0.9708029197080292,
+   "0.3": 0.9717153284671532,
+   "0.4": 0.9726277372262774,
+   "0.5": 0.9717153284671534,
+   "0.6": 0.9557481751824817,
+   "0.7": 0.9338503649635036,
+   "0.8": 0.9096715328467153,
+   "0.9": 0.886405109489051,
+   "1.0": 0.864051094890511
+  }
+ }
 }

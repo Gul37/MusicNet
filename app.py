@@ -1460,6 +1460,13 @@ def ai_probability(y32: np.ndarray) -> dict | None:
     ai = clf.classes.index("ai")
     seg = clf.predict_segments(y16, max_segments=10**6)[:, ai]   # жанр сегменттерімен бірдей
     raw = float(seg.mean())
+    ens = ensemble_ai()
+    if ens is not None:
+        # Негізгі детектор — ансамбль: w · SpecCNN + (1 − w) · EfficientAT (AudioSet + LogReg), w validation-да
+        # таңдалған (src/ai_transfer.py). Бұзылуларда ең нашар дәлдік 58 → 93 %; TTA-ның қажеті жоқ.
+        p_cnn, p_eff = raw, ens.p_eff(y16)
+        return {"p": ens.combine(p_cnn, p_eff), "raw": raw, "p_speccnn": p_cnn, "p_eff": p_eff, "w": ens.w,
+                "seg": seg.tolist(), "calibrated": False, "ensemble": True, "tta_p": None, "tta_flag": False}
     # TTA (src/ai_tta.py) негізгі санды өзгертпейді: таза файлда дәлдікті 100 → 98 %-ға түсірді. Ол бөлек тексеру:
     # жылдамдығы қалпына келтірілген нұсқада ЖИ ықтималдығы шектен асса, «жылдамдатылған ЖИ әні болуы мүмкін» ескертуі.
     tta, p_tta = ai_tta_config(), None
@@ -1475,6 +1482,24 @@ def ai_probability(y32: np.ndarray) -> dict | None:
         return {**out, "p": raw, "seg": seg.tolist(), "calibrated": False}
     f = lambda p: calibration.apply_platt(cal["params"], calibration.logit(p))
     return {**out, "p": float(f([raw])[0]), "seg": f(seg).tolist(), "calibrated": True}
+
+
+@st.cache_resource(show_spinner=False)
+def _ensemble_ai(stamp: float):
+    from src.ai_transfer import EnsembleAI
+    return EnsembleAI()
+
+
+def ensemble_ai():
+    """ЖИ ансамблі (models_ai_transfer/ensemble.json + logreg.npz) бар болса — сол, әйтпесе None (тек SpecCNN)."""
+    p, q = ROOT / "models_ai_transfer" / "ensemble.json", ROOT / "models_ai_transfer" / "logreg.npz"
+    if not (p.exists() and q.exists()):
+        return None
+    try:
+        return _ensemble_ai(max(p.stat().st_mtime, q.stat().st_mtime))
+    except Exception as e:                        # мыс. EfficientAT салмақтары жоқ
+        st.session_state["ensemble_error"] = f"{type(e).__name__}: {e}"
+        return None
 
 
 def ai_tta_config() -> dict | None:
@@ -1655,7 +1680,25 @@ def check_tab(res: dict | None) -> None:
                          "AI probability of each 3-second piece: wine-coloured bars are the pieces that look AI-made."))
         rob = MODEL_AI / "robustness.json"
         robust = ai_clf() is not None and "wave_augment" in ai_clf().meta and rob.exists()
-        if robust:
+        ens = _json(ROOT / "models_ai_transfer" / "ensemble.json") if det.get("ensemble") else None
+        if ens:
+            tt = {d: v["accuracy"] for d, v in ens["test"].items()}
+            worst_d, worst = min(tt.items(), key=lambda x: x[1])
+            w = det.get("w", ens["w_speccnn"])
+            note = t(f"Детектор — екі модельдің бірігуі: {w:.0%} SpecCNN (нөлден оқытылған) + {1 - w:.0%} EfficientAT "
+                     f"(AudioSet-те алдын ала оқытылған; салмақ validation-да таңдалған). Осы тректе: SpecCNN "
+                     f"{fmt_p(det['p_speccnn'])}, EfficientAT {fmt_p(det['p_eff'])}. Тестте шу, MP3/AAC, жиілік кесу, "
+                     f"тон, жылдамдық және жаңғырықта дәлдігі кемінде {worst:.0%} (ең әлсізі — {worst_d}), таза "
+                     f"дыбыста {tt['clean']:.1%}.",
+                     f"Детектор — объединение двух моделей: {w:.0%} SpecCNN (с нуля) + {1 - w:.0%} EfficientAT "
+                     f"(предобучена на AudioSet; вес выбран на валидации). Для этого трека: SpecCNN {fmt_p(det['p_speccnn'])}, "
+                     f"EfficientAT {fmt_p(det['p_eff'])}. На тесте с шумом, MP3/AAC, срезом частот, тоном, скоростью и "
+                     f"реверберацией точность не ниже {worst:.0%} (слабее всего — {worst_d}), на чистом звуке {tt['clean']:.1%}.",
+                     f"The detector combines two models: {w:.0%} SpecCNN (from scratch) + {1 - w:.0%} EfficientAT "
+                     f"(pre-trained on AudioSet; weight chosen on validation). For this track: SpecCNN {fmt_p(det['p_speccnn'])}, "
+                     f"EfficientAT {fmt_p(det['p_eff'])}. On test noise, MP3/AAC, low-pass, pitch, speed and reverb its "
+                     f"accuracy is at least {worst:.0%} (weakest: {worst_d}); {tt['clean']:.1%} on clean audio.")
+        elif robust:
             r = json.loads(rob.read_text(encoding="utf-8"))["results"]
             worst_d, worst = min(((d, v["cnn"]["accuracy"]) for d, v in r.items()), key=lambda x: x[1])
             note = t(f"Детектор шу, MP3/AAC, жиілік кесу, тон мен жылдамдық өзгерген дыбыста да оқытылған: "
@@ -2881,15 +2924,26 @@ def research_ai_extra() -> None:
         st.markdown("**" + t("Трансферлік оқыту: EfficientAT (AudioSet) ↔ нөлден оқытылған SpecCNN",
                              "Перенос обучения: EfficientAT (AudioSet) ↔ SpecCNN с нуля",
                              "Transfer learning: EfficientAT (AudioSet) ↔ SpecCNN from scratch") + "**")
-        rows = []
+        rows, ens_col = [], t("Бірігу", "Объединение", "Ensemble")
         for d, r in tr["test"].items():
             row = {dist: d + (" *" if r["unseen"] else ""), "SpecCNN": r["speccnn_accuracy"]}
             if "speccnn_tta_accuracy" in r:
                 row["SpecCNN + TTA"] = r["speccnn_tta_accuracy"]
             row["EfficientAT"] = r["accuracy"]
+            if "ensemble_accuracy" in r:
+                row[ens_col] = r["ensemble_accuracy"]
             row["AUC"] = f"{r['speccnn_auc']:.3f} → {r['roc_auc']:.3f}"
             rows.append(row)
-        st.dataframe(rows, hide_index=True, column_config={k: _pct_col(k) for k in ("SpecCNN", "SpecCNN + TTA", "EfficientAT")})
+        st.dataframe(rows, hide_index=True,
+                     column_config={k: _pct_col(k) for k in ("SpecCNN", "SpecCNN + TTA", "EfficientAT", ens_col)})
+        if tr.get("ensemble"):
+            e = tr["ensemble"]
+            st.caption(t(f"Бірігу (сайттағы детектор): {e['w_speccnn']:.0%} SpecCNN + {1 - e['w_speccnn']:.0%} EfficientAT, "
+                         f"салмақ validation-да таңдалды. Test: орташа {e['test_mean_acc']:.1%}, ең нашар {e['test_min_acc']:.1%}.",
+                         f"Объединение (детектор на сайте): {e['w_speccnn']:.0%} SpecCNN + {1 - e['w_speccnn']:.0%} EfficientAT, "
+                         f"вес выбран на валидации. Тест: среднее {e['test_mean_acc']:.1%}, худшее {e['test_min_acc']:.1%}.",
+                         f"Ensemble (the site's detector): {e['w_speccnn']:.0%} SpecCNN + {1 - e['w_speccnn']:.0%} EfficientAT, "
+                         f"weight chosen on validation. Test: mean {e['test_mean_acc']:.1%}, worst {e['test_min_acc']:.1%}."))
         s = tr["selected_on_val"]
         st.caption(t(f"Желі қатырылған, үстінде логистикалық регрессия; аугментация ({'бар' if s['augment'] else 'жоқ'}) мен "
                      f"C = {s['C']} validation-да таңдалды. {tr['n_test']} test трегі, * — оқытуда болмаған бұзылу.",
@@ -3040,12 +3094,15 @@ def research_metrics(a: dict | None, r: dict | None) -> None:
         best = max(r["models"].values(), key=lambda v: v["test_track_acc"])
         cols[0].metric(t("Жанр · үздік архитектура", "Жанр · лучшая архитектура", "Genre · best architecture"),
                        f"{best['test_track_acc']:.1%}", best["name"], delta_color="off")
-    rob = _json(MODEL_AI / "robustness.json")
-    if rob:
-        acc = {d: v["cnn"]["accuracy"] for d, v in rob["results"].items()}
+    rob, ens = _json(MODEL_AI / "robustness.json"), _json(ROOT / "models_ai_transfer" / "ensemble.json")
+    if rob or ens:
+        if ens:                                   # сайттағы детектор — ансамбль
+            acc, label = {d: v["accuracy"] for d, v in ens["test"].items()}, "SpecCNN + EfficientAT"
+        else:
+            acc, label = {d: v["cnn"]["accuracy"] for d, v in rob["results"].items()}, "SpecCNN"
         worst = min(acc, key=acc.get)
         cols[1].metric(t("ЖИ детекторы · ең нашар бұзылу", "Детектор ИИ · худшее искажение", "AI detector · worst distortion"),
-                       f"{acc[worst]:.1%}", f"{worst} · SpecCNN", delta_color="off")
+                       f"{acc[worst]:.1%}", f"{worst} · {label}", delta_color="off")
     if a and a.get("plagiarism"):
         best = max(a["plagiarism"], key=lambda x: x["top1"])
         cols[2].metric(t("Плагиат · синтетикалық тест", "Плагиат · синтетический тест", "Plagiarism · synthetic test"),

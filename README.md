@@ -88,6 +88,9 @@ python -m src.train --data data/gtzan --epochs 25 --out models
 | Архитектура: CRNN (CNN + GRU) | Жанр тапсырмасында рекурренттік желі: уақыттағы ретті үйренеді | `python -m src.train --arch crnn --out models_crnn` |
 | Архитектура: Transformer (AST сияқты) | Спектрограмма патчтары + self-attention, нөлден | `python -m src.train --arch transformer --out models_transformer --lr 1e-3` |
 | Transfer learning: EfficientAT | AudioSet-те алдын ала оқытылған MobileNetV3: қатырылған + LogReg және толық fine-tune | `python -m src.transfer probe`, `python -m src.transfer finetune` |
+| ЖИ детекторы: transfer learning + бірігу | EfficientAT (AudioSet) белгілері + LogReg; сайттағы детектор = 40 % SpecCNN + 60 % EfficientAT (салмақ val-да). Test: бұзылуларда ең нашары 58 % → 93 %, таза дыбыс 100 % → 98 % | `python -m src.ai_transfer` (алдында `python -m src.ai_tta`) |
+| ЖИ детекторы: жылдамдық TTA | Жылдамдығы өзгерген ЖИ әні 58 % → 65 %, бірақ таза дыбыс 100 → 98 % — сондықтан негізгі шешімге қосылмады | `python -m src.ai_tta --model models_ai` |
+| CLAP мәтінмен іздеу | Кітапхананы сипаттама бойынша іздеу және тректі сөзбен сипаттау (zero-shot) | `python -m src.clap_search build` |
 | Архитектураларды салыстыру | Бірдей 150 test тректе дәлдік, macro-F1, параметр, жылдамдық, McNemar ↔ SpecCNN | `python -m src.arch_compare` |
 | Барлық нәтижені жинау | `results/ablation.json`, графиктер, `docs/ablation.md` | `python -m src.ablation` |
 
@@ -101,6 +104,9 @@ src/features.py        STFT, log-mel, SpecAugment
 src/dataset.py         Папкаларды табу, тректік бөлу, 3 с сегменттер, спектрограмма кэші
 src/model.py           SpecCNN, CRNN (CNN + BiGRU), SpecTransformer (AST сияқты)
 src/transfer.py        EfficientAT трансферлік оқыту (жанр): probe және fine-tune
+src/ai_transfer.py     ЖИ детекторы: EfficientAT белгілері + LogReg, SpecCNN-мен бірігу (EnsembleAI)
+src/ai_tta.py          ЖИ детекторы: жылдамдық TTA (val-да таңдау, test-те тексеру)
+src/clap_search.py     CLAP: мәтінмен музыка іздеу және тректі сөзбен сипаттау
 src/arch_zoo.py        Төрт жанр архитектурасын бір интерфейспен жүктеу (сайттағы салыстыру)
 src/arch_compare.py    Архитектураларды бірдей test тректерінде бағалау және McNemar
 src/train.py           Оқыту (AdamW, warmup+cosine, ерте тоқтату), метрикалар

@@ -1,0 +1,14 @@
+torch>=2.2
+librosa>=0.10
+soundfile>=0.12
+numpy
+scipy
+scikit-learn>=1.3
+matplotlib
+streamlit>=1.66
+torchvision>=0.17
+av>=14.0
+# вокалды бөлу (src/melody_f0.py)
+demucs==4.1.0
+# CLAP мәтінмен іздеу (src/clap_search.py): 5.x нұсқасында CLAP мәтін кодері дұрыс жұмыс істемейді
+transformers==4.46.3

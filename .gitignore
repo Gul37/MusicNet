@@ -1,0 +1,40 @@
+.streamlit/secrets.toml
+data/users.sqlite3*
+.venv/
+venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+# GTZAN (~1.2 ГБ): git-ке жүктелмейді
+data/gtzan/
+
+# Өз деректер жинақтарым: git-ке жүктелмейді
+data/ai_detect/
+data/library/
+data/library_index.npz
+data/real_music/
+data/melody_index.npz
+data/real_unseen/
+
+# Covers80 (авторлық құқықпен қорғалған аудио) және одан алынған белгілер мен индекстер
+data/covers80/
+data/covers80_raw/
+data/covers80_index.npz
+data/covers80_f0/
+data/covers80_f0_120/
+
+# Қайта жасалатын кэштер мен индекстер
+data/verifier_aug_chroma.npz
+data/clap_index*.npz
+data/demo/
+data/kz_*/
+*.tmp
+*.tmp.npz
+*.tmp.json
+checkpoint*.pt
+
+# Логтар, сақтық көшірме, уақытша тест файлдары
+logs_*.txt
+models_backup/
+_*_test_app.py
+.claude/

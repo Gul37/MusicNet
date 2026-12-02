@@ -1,0 +1,170 @@
+/* MusicNet: «цифрлық концерт залы + ғылыми журнал».
+   Негізгі түстер, қаріптер мен радиустар .streamlit/config.toml ішінде. Бұл файл тек config жасай алмайтын
+   жерлерді толықтырады: беттің ені, карталар (st.container(key="card_…")), hero блогы, бүйірлік мәзірдегі
+   белсенді бет индикаторы және мобильді экран. */
+
+:root {
+  --mn-paper: #FBF8F3;
+  --mn-paper-2: #F4EDE3;
+  --mn-card: #FFFDF9;
+  --mn-ink: #2B2024;
+  --mn-muted: #7D7068;
+  --mn-wine: #8C2F39;
+  --mn-gold: #C98B2E;
+  --mn-gold-soft: #E0A458;
+  --mn-line: #E2D8CA;
+  --mn-radius: 12px;
+}
+
+/* ───── негізгі аймақ: кең, бірақ оқуға ыңғайлы ені ───── */
+[data-testid="stMainBlockContainer"] {
+  max-width: 1240px;
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
+
+[data-testid="stMain"] h1 { letter-spacing: -0.015em; }
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3 { letter-spacing: -0.005em; }
+
+/* ───── карталар: аз, жұмсақ, біркелкі ───── */
+[class*="st-key-card_"] {
+  background: var(--mn-card);
+  border: 1px solid var(--mn-line);
+  border-radius: var(--mn-radius);
+  padding: 1.25rem 1.5rem 1.35rem;
+}
+
+/* Негізгі қорытынды карталары: жоғарғы шетіндегі жіңішке бордо сызық */
+.st-key-card_result,
+.st-key-card_summary,
+.st-key-card_genre_stage {
+  border-top: 3px solid var(--mn-wine);
+}
+
+/* Карта ішіндегі кішкентай «бөлім белгісі» (eyebrow) */
+[class*="st-key-card_"] [data-testid="stCaptionContainer"]:first-child p,
+.st-key-hero [data-testid="stCaptionContainer"]:first-child p {
+  letter-spacing: 0.02em;
+}
+
+/* ───── hero ───── */
+.st-key-hero {
+  background: var(--mn-paper-2);
+  border: 1px solid var(--mn-line);
+  border-radius: 16px;
+  padding: 2.25rem 2.5rem 2rem;
+}
+.st-key-hero h1 {
+  font-size: 3.1rem;
+  line-height: 1.05;
+  padding-top: 0.25rem;
+}
+
+/* ───── көрсеткіштер (st.metric) ───── */
+[data-testid="stMetricLabel"] p,
+[class*="st-key-lbl_"] [data-testid="stCaptionContainer"] p {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mn-muted);
+}
+[data-testid="stMetricValue"] {
+  font-family: "Lora", Georgia, serif;
+  color: var(--mn-ink);
+}
+[data-testid="stMetricDelta"] { color: var(--mn-muted); }
+
+/* ───── табтар мен expander: таза, минималистік ───── */
+[data-testid="stTabs"] [role="tablist"] {
+  gap: 1.75rem;
+  border-bottom: 1px solid var(--mn-line);
+}
+[data-testid="stTab"] p {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+[data-testid="stExpander"] details {
+  border-color: var(--mn-line);
+  border-radius: 10px;
+  background: var(--mn-card);
+}
+[data-testid="stExpander"] summary p { font-weight: 700; }
+
+/* ───── файл жүктеу аймағы ───── */
+[data-testid="stFileUploaderDropzone"] {
+  border: 1.5px dashed #CDB89A;
+  background: var(--mn-paper);
+  border-radius: 10px;
+}
+.st-key-card_upload [data-testid="stFileUploaderDropzone"] {
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+}
+
+/* Жүктелген файлдың жолағы: жүктеу аймағымен бірдей фон, бүкіл енге созылған, ✕ оң жақ шетте */
+[class*="_filerow"] {
+  border: 1.5px dashed #CDB89A;
+  background: var(--mn-paper);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+[class*="_filerow"] [data-testid="stMarkdownContainer"] p { margin-bottom: 0; }
+
+/* Аудио плеер блоктың еніне созылады */
+[data-testid="stAudio"] { width: 100%; }
+
+/* ───── бүйірлік мәзір: қараңғы премиум ───── */
+.st-key-sb_brand h3 {
+  color: #F3ECE4;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+}
+.st-key-sb_brand [data-testid="stCaptionContainer"] p {
+  color: #B9AAA0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.66rem;
+}
+.st-key-sb_profile {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #4A3A40;
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.66rem;
+  color: #A8978D;
+}
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] {
+  border-radius: 8px;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+/* Белсенді бет: алтын сызық пен жеңіл фон */
+[class*="st-key-nav_active"] [data-testid="stPageLink-NavLink"] {
+  background: rgba(224, 164, 88, 0.14);
+  box-shadow: inset 3px 0 0 var(--mn-gold-soft);
+}
+[class*="st-key-nav_active"] [data-testid="stPageLink-NavLink"] p { color: #F7E3C4; }
+
+/* ───── мобильді экран ───── */
+@media (max-width: 900px) {
+  [data-testid="stMainBlockContainer"] {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .st-key-hero { padding: 1.25rem 1.1rem; border-radius: 12px; }
+  .st-key-hero h1 { font-size: 2.3rem; }
+  [class*="st-key-card_"] { padding: 1rem 1rem 1.1rem; }
+  [data-testid="stTabs"] [role="tablist"] { gap: 1rem; }
+}

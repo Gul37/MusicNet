@@ -1,0 +1,59 @@
+[server]
+maxUploadSize = 500
+
+# Оң жақ жоғарыдағы Streamlit мәзірін (Deploy, Rerun, тақырып ауыстырғыш) жасыру:
+# ол бағдарламашыға арналған. Тақырып төменде бір ашық түске бекітілген, тіл «Баптаулар» бетінде.
+[client]
+toolbarMode = "minimal"
+
+# Тақырып: концерт залы. Кремді «қағаз» фон, бордо (сахна пердесі) негізгі түс,
+# алтын — екінші түс, бүйірлік мәзір қараңғы сахна сияқты.
+# Графиктердегі түстер дәл осындай (src/plots.py).
+[theme]
+base = "light"
+primaryColor = "#8C2F39"
+backgroundColor = "#FBF8F3"
+secondaryBackgroundColor = "#F2EBE0"
+textColor = "#2A2321"
+borderColor = "#E2D8CA"
+linkColor = "#8C2F39"
+codeBackgroundColor = "#F2EBE0"
+codeTextColor = "#6B2430"
+greenColor = "#5E7D4E"
+redColor = "#A23B2C"
+orangeColor = "#C98B2E"
+yellowColor = "#C98B2E"
+blueColor = "#3D5A80"
+
+font = "'PT Sans':https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap"
+headingFont = "Lora:https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&display=swap"
+headingFontWeights = [700, 600, 600, 600, 700, 700]
+headingFontSizes = ["2.5rem", "1.7rem", "1.3rem", "1.05rem", "0.95rem", "0.85rem"]
+metricValueFontSize = "1.85rem"
+metricValueFontWeight = 600
+linkUnderline = false
+# Жұмсақ, біркелкі радиус; енгізу өрістерінің шекарасы көрінеді (формалар нақтырақ оқылады).
+baseRadius = "10px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = false
+paddingTop = "2rem"
+paddingBottom = "4rem"
+
+chartCategoricalColors = ["#8C2F39", "#C98B2E", "#5E7D4E", "#3D5A80", "#7D7068", "#3AAFA9"]
+# Тізбекті шкала (жылу картасы т.б.): кремнен бордоға дейін, дәл 10 түс.
+chartSequentialColors = ["#FBF3EC", "#F3DDD3", "#E9C2B6", "#DCA497", "#CB8579", "#B8665D", "#A24B48", "#8C2F39", "#6F2430", "#4A1820"]
+dataframeHeaderBackgroundColor = "#F2EBE0"
+dataframeHeaderTextColor = "#5C4F49"
+dataframeBorderColor = "#E2D8CA"
+
+[theme.sidebar]
+backgroundColor = "#2B2024"
+secondaryBackgroundColor = "#3A2C31"
+textColor = "#F3ECE4"
+borderColor = "#4A3A40"
+primaryColor = "#E0A458"
+linkColor = "#E0A458"
+codeBackgroundColor = "#3A2C31"
+paddingTop = "1.25rem"
+paddingBottom = "1.5rem"

@@ -1,0 +1,391 @@
+{
+ "method": "EfficientAT mn10 fine-tune",
+ "classes": [
+  "blues",
+  "classical",
+  "country",
+  "disco",
+  "hiphop",
+  "jazz",
+  "metal",
+  "pop",
+  "reggae",
+  "rock"
+ ],
+ "seed": 0,
+ "epochs": 8,
+ "epochs_run": 6,
+ "batch": 16,
+ "lr": 0.0001,
+ "head_lr": 0.001,
+ "crops_per_track": 3,
+ "params": 4886441,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 2.074911592347281,
+   "train_acc": 0.2861904761904762,
+   "val_track_acc": 0.8322147651006712,
+   "val_macro_f1": 0.8260339063322771,
+   "sec": 1312.9401977062225
+  },
+  {
+   "epoch": 2,
+   "train_loss": 1.161037277494158,
+   "train_acc": 0.4657142857142857,
+   "val_track_acc": 0.8523489932885906,
+   "val_macro_f1": 0.8362190252276461,
+   "sec": 1624.7076025009155
+  },
+  {
+   "epoch": 3,
+   "train_loss": 1.084705797604152,
+   "train_acc": 0.4704761904761905,
+   "val_track_acc": 0.8926174496644296,
+   "val_macro_f1": 0.8883001089324619,
+   "sec": 2395.7095942497253
+  },
+  {
+   "epoch": 4,
+   "train_loss": 1.0273445925258455,
+   "train_acc": 0.49523809523809526,
+   "val_track_acc": 0.8859060402684564,
+   "val_macro_f1": 0.879934012066365,
+   "sec": 2660.3830959796906
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.9518012396494547,
+   "train_acc": 0.4980952380952381,
+   "val_track_acc": 0.8859060402684564,
+   "val_macro_f1": 0.8796788986875195,
+   "sec": 2899.479088306427
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.9479473808833531,
+   "train_acc": 0.5085714285714286,
+   "val_track_acc": 0.8926174496644296,
+   "val_macro_f1": 0.8888283172832508,
+   "sec": 3179.440304040909
+  }
+ ],
+ "best_val_track_acc": 0.8926174496644296,
+ "test": {
+  "accuracy": 0.8666666666666667,
+  "macro_f1": 0.8611610939116501,
+  "per_class": {
+   "blues": {
+    "precision": 0.9285714285714286,
+    "recall": 0.8666666666666667,
+    "f1": 0.896551724137931,
+    "support": 15
+   },
+   "classical": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 15
+   },
+   "country": {
+    "precision": 0.8125,
+    "recall": 0.8666666666666667,
+    "f1": 0.8387096774193549,
+    "support": 15
+   },
+   "disco": {
+    "precision": 0.8125,
+    "recall": 0.8666666666666667,
+    "f1": 0.8387096774193549,
+    "support": 15
+   },
+   "hiphop": {
+    "precision": 0.9333333333333333,
+    "recall": 0.9333333333333333,
+    "f1": 0.9333333333333333,
+    "support": 15
+   },
+   "jazz": {
+    "precision": 0.8333333333333334,
+    "recall": 1.0,
+    "f1": 0.9090909090909091,
+    "support": 15
+   },
+   "metal": {
+    "precision": 0.8823529411764706,
+    "recall": 1.0,
+    "f1": 0.9375,
+    "support": 15
+   },
+   "pop": {
+    "precision": 0.7777777777777778,
+    "recall": 0.9333333333333333,
+    "f1": 0.8484848484848485,
+    "support": 15
+   },
+   "reggae": {
+    "precision": 0.9090909090909091,
+    "recall": 0.6666666666666666,
+    "f1": 0.7692307692307692,
+    "support": 15
+   },
+   "rock": {
+    "precision": 0.8,
+    "recall": 0.5333333333333333,
+    "f1": 0.64,
+    "support": 15
+   }
+  },
+  "confusion": [
+   [
+    13,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    15,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    13,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    14,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    14,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0,
+    10,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    1,
+    3,
+    0,
+    8
+   ]
+  ],
+  "n": 150
+ },
+ "test_errors": [
+  {
+   "file": "blues.00082.wav",
+   "true": "blues",
+   "pred": "country",
+   "p_pred": 0.43521738052368164
+  },
+  {
+   "file": "blues.00093.wav",
+   "true": "blues",
+   "pred": "jazz",
+   "p_pred": 0.349109947681427
+  },
+  {
+   "file": "country.00075.wav",
+   "true": "country",
+   "pred": "blues",
+   "p_pred": 0.4589439034461975
+  },
+  {
+   "file": "country.00014.wav",
+   "true": "country",
+   "pred": "disco",
+   "p_pred": 0.4749392867088318
+  },
+  {
+   "file": "disco.00027.wav",
+   "true": "disco",
+   "pred": "reggae",
+   "p_pred": 0.4723029136657715
+  },
+  {
+   "file": "disco.00061.wav",
+   "true": "disco",
+   "pred": "pop",
+   "p_pred": 0.4846511781215668
+  },
+  {
+   "file": "hiphop.00014.wav",
+   "true": "hiphop",
+   "pred": "metal",
+   "p_pred": 0.7636139392852783
+  },
+  {
+   "file": "pop.00006.wav",
+   "true": "pop",
+   "pred": "rock",
+   "p_pred": 0.6577946543693542
+  },
+  {
+   "file": "reggae.00083.wav",
+   "true": "reggae",
+   "pred": "country",
+   "p_pred": 0.461506187915802
+  },
+  {
+   "file": "reggae.00016.wav",
+   "true": "reggae",
+   "pred": "disco",
+   "p_pred": 0.5437577366828918
+  },
+  {
+   "file": "reggae.00074.wav",
+   "true": "reggae",
+   "pred": "hiphop",
+   "p_pred": 0.738287091255188
+  },
+  {
+   "file": "reggae.00055.wav",
+   "true": "reggae",
+   "pred": "disco",
+   "p_pred": 0.3591189384460449
+  },
+  {
+   "file": "reggae.00001.wav",
+   "true": "reggae",
+   "pred": "rock",
+   "p_pred": 0.5572282075881958
+  },
+  {
+   "file": "rock.00061.wav",
+   "true": "rock",
+   "pred": "pop",
+   "p_pred": 0.2772842347621918
+  },
+  {
+   "file": "rock.00062.wav",
+   "true": "rock",
+   "pred": "jazz",
+   "p_pred": 0.24548563361167908
+  },
+  {
+   "file": "rock.00070.wav",
+   "true": "rock",
+   "pred": "country",
+   "p_pred": 0.4178689420223236
+  },
+  {
+   "file": "rock.00058.wav",
+   "true": "rock",
+   "pred": "pop",
+   "p_pred": 0.5288707613945007
+  },
+  {
+   "file": "rock.00055.wav",
+   "true": "rock",
+   "pred": "pop",
+   "p_pred": 0.22344844043254852
+  },
+  {
+   "file": "rock.00016.wav",
+   "true": "rock",
+   "pred": "metal",
+   "p_pred": 0.7846107482910156
+  },
+  {
+   "file": "rock.00003.wav",
+   "true": "rock",
+   "pred": "jazz",
+   "p_pred": 0.4472024440765381
+  }
+ ],
+ "train_time_sec": 3204.436148405075,
+ "tracks": {
+  "train": 700,
+  "val": 149,
+  "test": 150
+ }
+}

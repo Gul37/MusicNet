@@ -1,6 +1,6 @@
 import unittest
 
-from src.kk_query import has_cyrillic, translate
+from src.kk_query import has_cyrillic, smart_translate, translate
 
 
 class KkQueryTest(unittest.TestCase):
@@ -23,6 +23,14 @@ class KkQueryTest(unittest.TestCase):
         self.assertEqual((r["prompt"], r["unknown"]), ("", ["абракадабра"]))
         self.assertTrue(has_cyrillic("Қаракөз"))
         self.assertFalse(has_cyrillic("piano"))
+
+    def test_nllb_dropped_words_restored(self):
+        fake = lambda text: "Music from a window on a rainy day."              # NLLB «мұңлы»-ны түсірді
+        r = smart_translate("жаңбырлы күні терезенің алдында отырып тыңдайтын мұңлы әуен", fake)
+        self.assertEqual((r["method"], r["restored"]), ("nllb", ["sad"]))
+        self.assertEqual(r["prompt"], "Music from a window on a rainy day, sad")
+        r = smart_translate("жаңбырлы күні терезенің алдында отырып тыңдайтын мұңлы әуен", lambda t: "a sad song on a rainy day")
+        self.assertEqual(r["restored"], [])                                     # бар сөз қайталанбайды
 
 
 if __name__ == "__main__":

@@ -1562,9 +1562,24 @@ def check_summary(res: dict | None) -> None:
             st.metric(t("Түпнұсқалық", "Оригинальность", "Originality"), "—")
             st.caption(t("Салыстыру кітапханасы жоқ.", "Нет библиотеки для сравнения.", "No comparison library."))
         elif res["match"]:
-            st.metric(t("Плагиат ықтималдығы", "Вероятность плагиата", "Plagiarism probability"), fmt_p(1.0))
-            st.badge(t(f"Дәл көшірме: {res['match']['name']}", f"Точная копия: {res['match']['name']}",
-                       f"Exact copy: {res['match']['name']}"), icon=":material/library_music:", color="red")
+            # Жазбаның өзі кітапханада бар (Shazam сияқты таныдық). Пайыз — сол әннің өзін есептемей, басқа әндермен.
+            name = res["match"]["name"]
+            others = [s for s in res["suspects"] if s.get("p_copy") is not None]
+            from src.plagiarism import nearest
+            other = others[0] if others else nearest(res)
+            st.metric(t("Басқа әндерден плагиат ықтималдығы", "Вероятность плагиата с других песен",
+                        "Plagiarism probability vs other songs"), "—" if other is None else fmt_p(other["p_copy"]))
+            st.badge(t(f"Кітапханада бар: {name}", f"Есть в библиотеке: {name}", f"In the library: {name}"),
+                     icon=":material/library_music:", color="blue")
+            if others:
+                st.badge(t(f"Күдікті: {others[0]['name']}", f"Подозрение: {others[0]['name']}",
+                           f"Suspected: {others[0]['name']}"), icon=":material/warning:", color="orange")
+            st.caption(t(f"Жүктелген файл — кітапханадағы «{name}» әнінің өзі (не толық көшірмесі). Пайыз сол әннің "
+                         f"өзін есептемей, қалған {res['library_size'] - 1} әнмен салыстырып шығарылды.",
+                         f"Загруженный файл — сама песня «{name}» из библиотеки (или её полная копия). Процент посчитан "
+                         f"без неё, по остальным {res['library_size'] - 1} песням.",
+                         f"The upload is the library song “{name}” itself (or a full copy). The percentage excludes it "
+                         f"and compares against the other {res['library_size'] - 1} songs."))
         elif res["suspects"]:
             s0 = res["suspects"][0]
             st.metric(t("Плагиат ықтималдығы", "Вероятность плагиата", "Plagiarism probability"),
@@ -1623,12 +1638,15 @@ def check_tab(res: dict | None) -> None:
     else:
         m = res["match"]
         if m:
-            st.success(t(f"**Бұл — «{m['name']}».** Жүктелген жазба осы әннің {mmss(m['offset_sec'])} "
-                         f"секундынан басталатын бөлігімен бірдей ({m['hits']} сәйкес белгі).",
-                         f"**Это «{m['name']}».** Загруженная запись совпадает с фрагментом этой песни, начиная "
-                         f"с {mmss(m['offset_sec'])} ({m['hits']} совпадающих меток).",
-                         f"**This is “{m['name']}”.** The upload matches this song from {mmss(m['offset_sec'])} "
-                         f"onwards ({m['hits']} matching landmarks)."))
+            st.info(t(f"**Бұл ән кітапханада бар: «{m['name']}».** Жүктелген жазба осы әннің {mmss(m['offset_sec'])} "
+                      f"секундынан басталатын бөлігімен бірдей ({m['hits']} сәйкес белгі) — яғни сол әннің өзі не "
+                      "толық көшірмесі. Төменде ол кітапхананың басқа әндерімен салыстырылды.",
+                      f"**Эта песня есть в библиотеке: «{m['name']}».** Запись совпадает с фрагментом этой песни, "
+                      f"начиная с {mmss(m['offset_sec'])} ({m['hits']} совпадающих меток) — то есть это сама песня "
+                      "или её полная копия. Ниже она сравнена с остальными песнями библиотеки.",
+                      f"**This song is in the library: “{m['name']}”.** The upload matches it from "
+                      f"{mmss(m['offset_sec'])} onwards ({m['hits']} matching landmarks), so it is the song itself or a "
+                      "full copy. Below it is compared with the other library songs."), icon=":material/library_music:")
             dups = [d["name"] for d in res.get("matches", [])[1:]]
             if dups:
                 st.caption(t("Кітапханада осы жазба басқа атпен де бар: ", "В библиотеке эта же запись есть и под "
@@ -1670,6 +1688,11 @@ def check_tab(res: dict | None) -> None:
         elif not m:
             st.info(t("Әуені ұқсас ән табылмады.", "Песен с похожей мелодией не найдено.",
                       "No song with a similar melody was found."))
+        else:
+            st.success(t("**Басқа әндердің ешқайсысына ұқсамайды** — бұл әннің әуені кітапханадағы басқа әндерден "
+                         "көшірілмеген.", "**Не похоже ни на одну другую песню** — мелодия не скопирована с других "
+                         "песен библиотеки.", "**Not similar to any other song** — the melody is not copied from other "
+                         "library songs."))
     if res["ai"] is None:
         st.caption(t("ЖИ детекторы әлі оқытылмаған: оған ЖИ жасаған және адам жазған әндердің деректері керек.",
                      "Детектор ИИ ещё не обучен: нужны данные с песнями ИИ и людей.",
@@ -3116,7 +3139,10 @@ def page_search():
             st.caption(t(f"Іздеу сұранысы ({how} аударылды): ", f"Запрос (переведён {how}): ", f"Query (translated {how}): ")
                        + f"*{query}*"
                        + (t(" · сөздікте жоқ сөздер: ", " · нет в словаре: ", " · not in the dictionary: ")
-                          + ", ".join(tr["unknown"]) if tr["unknown"] and tr["method"] == "dictionary" else ""))
+                          + ", ".join(tr["unknown"]) if tr["unknown"] and tr["method"] == "dictionary" else "")
+                       + (t(" · NLLB түсіріп тастаған сөздер сөздіктен қосылды: ", " · слова, пропущенные NLLB, добавлены "
+                            "из словаря: ", " · words NLLB dropped were added from the dictionary: ")
+                          + ", ".join(tr["restored"]) if tr.get("restored") else ""))
         else:
             query = free.strip()
     if not query:

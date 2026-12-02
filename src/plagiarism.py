@@ -129,20 +129,23 @@ def nearest(res: dict | None) -> dict | None:
 
 def summary(res: dict | None) -> dict | None:
     """Тексеру нәтижесінің бір жолдық қорытындысы (тарих, PDF, CSV үшін).
-    status: match — сол жазба; suspect — плагиатқа күдікті; none — ұқсас ән жоқ; no_library — кітапхана жоқ.
-    p — плагиат ықтималдығы (none жағдайында — ең жақын әннің ықтималдығы, ол DECISION-нан төмен)."""
+    status: match — сол жазба кітапханада бар; suspect — плагиатқа күдікті; none — ұқсас ән жоқ; no_library — кітапхана жоқ.
+    p — плагиат ықтималдығы (none жағдайында — ең жақын әннің ықтималдығы, ол DECISION-нан төмен).
+    match жағдайында others — сол жазбаның өзін есептемей, басқа әндермен салыстыру қорытындысы (suspect / none)."""
     if res is None:
         return None
     if res.get("no_library"):
         return {"status": "no_library"}
-    if res.get("match"):
-        return {"status": "match", "song": res["match"]["name"], "p": 1.0}
     if res.get("suspects"):
         s = res["suspects"][0]
-        return {"status": "suspect", "song": s["name"], "p": s.get("p_copy"), "share": s.get("copied_fraction")}
-    nb = nearest(res)
-    return {"status": "none", "library": res.get("library_size"),
-            "p": None if nb is None else nb["p_copy"], "song": None if nb is None else nb["name"]}
+        rest = {"status": "suspect", "song": s["name"], "p": s.get("p_copy"), "share": s.get("copied_fraction")}
+    else:
+        nb = nearest(res)
+        rest = {"status": "none", "library": res.get("library_size"),
+                "p": None if nb is None else nb["p_copy"], "song": None if nb is None else nb["name"]}
+    if res.get("match"):
+        return {"status": "match", "song": res["match"]["name"], "p": 1.0, "others": rest}
+    return rest
 
 
 def segment_matches(res: dict | None, n_seg: int, seg_sec: float = 3.0) -> list[tuple[str, float] | None]:

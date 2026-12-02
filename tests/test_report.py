@@ -53,6 +53,11 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(plagiarism.summary(CHECK)["status"], "suspect")
         self.assertEqual(plagiarism.summary({"no_library": True})["status"], "no_library")
         self.assertEqual(plagiarism.summary({"match": {"name": "A"}})["status"], "match")
+        sm = plagiarism.summary({"match": {"name": "A"}, "suspects": [], "library_size": 10,
+                                 "similar": [{"name": "B", "p_copy": 0.03}]})
+        self.assertEqual((sm["others"]["status"], sm["others"]["song"]), ("none", "B"))
+        txt = originality_text(sm)
+        self.assertIn("«A»", txt); self.assertIn("«B»", txt)
         self.assertEqual(plagiarism.summary({"suspects": [], "library_size": 5})["status"], "none")
 
     def test_none_still_has_percentage(self):

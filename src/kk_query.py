@@ -181,14 +181,31 @@ def coverage(r: dict) -> float:
     return n_ok / max(n_ok + n_bad, 1)
 
 
+_GENERIC = {"song", "melody", "music", "vocals", "a", "an", "the", "with", "and", "no", "of", "on", "folk", "piece"}
+
+
+def _lost(en: str, nmt: str) -> bool:
+    """Сөздік тапқан мағына («sad», «dombra, a two-string…») NLLB аудармасында жоқ па.
+    Бір мазмұнды сөзі болса да кездессе — бар деп есептеледі («happy cheerful» → «happy» жеткілікті)."""
+    words = [w for w in re.findall(r"[a-z]+", en.split(",")[0].lower()) if w not in _GENERIC]
+    have = set(re.findall(r"[a-z]+", nmt.lower()))
+    return bool(words) and not any(w in have or any(h.startswith(w[:5]) for h in have if len(w) >= 5) for w in words)
+
+
 def smart_translate(text: str, translator=None) -> dict:
-    """Алдымен сөздік; сөйлемнің көп бөлігі танылмаса — NLLB бүкіл сөйлемді аударады, ал сөздік тапқан
-    қазақ музыкасына тән сөздер (домбыра, қобыз, күй…) оған қосылады (NLLB оларды жиі бұрмалайды).
-    Нәтиже: {"prompt", "method": "dictionary" | "nllb", ...}."""
+    """Алдымен сөздік; сөйлемнің көп бөлігі танылмаса — NLLB бүкіл сөйлемді аударады. Сөздік сенімді тапқан
+    музыкалық сөздердің (көңіл-күй, темп, жанр, аспап, вокал) ішінен NLLB түсіріп тастағандары аудармаға қайта
+    қосылады: мыс. «…мұңлы әуен» → NLLB «music from a window on a rainy day» → «…, sad».
+    Нәтиже: {"prompt", "method": "dictionary" | "nllb", "restored": [...], ...}."""
     r = translate(text)
     r["method"] = "dictionary"
     if translator is None or coverage(r) >= COVERAGE:
         return r
+    nmt = translator(text)
+    extra = [en for en in dict.fromkeys(en for _, en in r["matched"]) if _lost(en, nmt)]
+    r.update({"prompt": nmt.rstrip(".") + (", " + ", ".join(extra) if extra else ""), "method": "nllb", "nllb": nmt,
+              "restored": extra})
+    return r
     nmt = translator(text)
     special = [en for _, en in r["matched"] if any(k in en for k in ("dombra", "kobyz", "sybyzgy", "kazakh", "zither",
                                                                       "jaw harp", "frame drum", "lullaby"))]

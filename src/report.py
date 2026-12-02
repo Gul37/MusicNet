@@ -50,8 +50,11 @@ def originality_text(summ: dict | None) -> str:
     if s == "no_library":
         return t("кітапхана жоқ", "нет библиотеки", "no library")
     if s == "match":
-        return t(f"дәл көшірме: «{summ['song']}» — {fmt_p(1.0)}", f"точная копия: «{summ['song']}» — {fmt_p(1.0)}",
-                 f"exact copy: “{summ['song']}” — {fmt_p(1.0)}")
+        head = t(f"кітапханада бар: «{summ['song']}» (сол жазбаның өзі не толық көшірмесі)",
+                 f"есть в библиотеке: «{summ['song']}» (та же запись или её полная копия)",
+                 f"in the library: “{summ['song']}” (the same recording or a full copy)")
+        rest = summ.get("others")
+        return head if not rest else head + t("; басқа әндермен: ", "; с другими песнями: ", "; vs other songs: ")             + originality_text(rest)
     if s == "suspect":
         p = f" — {fmt_p(summ['p'])}" if summ.get("p") is not None else ""
         return t(f"плагиатқа күдікті: «{summ['song']}»{p}", f"подозрение на плагиат: «{summ['song']}»{p}",
@@ -150,7 +153,7 @@ def _page_check(pdf, check: dict, start: float) -> None:
     y = 0.92
     summ = plagiarism.summary(check)
     y = _para(fig, 0.07, y, t("Түпнұсқалық: ", "Оригинальность: ", "Originality: ") + originality_text(summ),
-              size=10.5, weight="bold", color=WINE if summ and summ["status"] in ("match", "suspect") else INK)
+              size=10.5, weight="bold", color=WINE if summ and "suspect" in (summ["status"], (summ.get("others") or {}).get("status")) else INK)
     if check.get("match"):
         m = check["match"]
         y = _para(fig, 0.07, y, t(f"Жүктелген жазба «{m['name']}» әнінің {mmss(m['offset_sec'])} секундынан басталатын "

@@ -11,6 +11,7 @@ data/gtzan/
 # Өз деректер жинақтарым: git-ке жүктелмейді
 data/ai_detect/
 data/library/
+data/library_duplicates/
 data/library_index.npz
 data/real_music/
 data/melody_index.npz

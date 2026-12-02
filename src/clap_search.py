@@ -13,7 +13,7 @@ CLAP (Wu et al., 2023, LAION) екі кодерден тұрады: дыбыс �
 Ескерту: laion/larger_clap_music-тің HF нұсқасы бұзық (logit_scale ≈ 0,03, барлық мәтінге бірдей вектор) —
 сондықтан жалпы laion/clap-htsat-unfused қолданылады.
 
-    python -m src.clap_search build      → data/clap_index.npz (кітапхананың 513 әні)
+    python -m src.clap_search build      → data/clap_index.npz (кітапхананың барлық әндері)
 """
 from __future__ import annotations
 

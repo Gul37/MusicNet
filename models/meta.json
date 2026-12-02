@@ -1,0 +1,1341 @@
+{
+ "classes": [
+  "blues",
+  "classical",
+  "country",
+  "disco",
+  "hiphop",
+  "jazz",
+  "metal",
+  "pop",
+  "reggae",
+  "rock"
+ ],
+ "cfg": {
+  "sr": 16000,
+  "n_fft": 1024,
+  "hop_length": 256,
+  "n_mels": 64,
+  "fmin": 20.0,
+  "fmax": 8000.0
+ },
+ "widths": [
+  32,
+  64,
+  128,
+  128
+ ],
+ "params": 583594,
+ "data_dir": "data/gtzan",
+ "n_files": 1000,
+ "bad_files": [
+  [
+   "jazz.00054.wav",
+   "LibsndfileError"
+  ]
+ ],
+ "tracks": {
+  "train": 700,
+  "val": 150,
+  "test": 150
+ },
+ "n_train": 7000,
+ "n_val": 1490,
+ "n_test": 1500,
+ "epochs": 25,
+ "epochs_run": 25,
+ "lr": 0.002,
+ "batch": 32,
+ "augment": true,
+ "train_time_sec": 4084.0301971435547,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 1.8110441324907705,
+   "train_acc": 0.3841743119266055,
+   "val_loss": 1.9436166286468506,
+   "val_acc": 0.35503355704697986,
+   "val_f1": 0.29029490664928737,
+   "val_track_acc": 0.35570469798657717,
+   "sec": 150.3354377746582
+  },
+  {
+   "epoch": 2,
+   "train_loss": 1.4998983729869948,
+   "train_acc": 0.5137614678899083,
+   "val_loss": 3.711630344390869,
+   "val_acc": 0.3174496644295302,
+   "val_f1": 0.25945448828633466,
+   "val_track_acc": 0.3221476510067114,
+   "sec": 290.910391330719
+  },
+  {
+   "epoch": 3,
+   "train_loss": 1.3077395689596825,
+   "train_acc": 0.599197247706422,
+   "val_loss": 3.451301097869873,
+   "val_acc": 0.31476510067114094,
+   "val_f1": 0.2546030673410064,
+   "val_track_acc": 0.348993288590604,
+   "sec": 434.6109073162079
+  },
+  {
+   "epoch": 4,
+   "train_loss": 1.1952698498690895,
+   "train_acc": 0.6485091743119266,
+   "val_loss": 2.651732921600342,
+   "val_acc": 0.3691275167785235,
+   "val_f1": 0.28444248369499386,
+   "val_track_acc": 0.37583892617449666,
+   "sec": 582.400740146637
+  },
+  {
+   "epoch": 5,
+   "train_loss": 1.1039506041128702,
+   "train_acc": 0.6816227064220184,
+   "val_loss": 2.3100786209106445,
+   "val_acc": 0.40268456375838924,
+   "val_f1": 0.3984928268699801,
+   "val_track_acc": 0.4161073825503356,
+   "sec": 737.210565328598
+  },
+  {
+   "epoch": 6,
+   "train_loss": 1.0422709980689058,
+   "train_acc": 0.7094323394495413,
+   "val_loss": 1.6717157363891602,
+   "val_acc": 0.5328859060402684,
+   "val_f1": 0.49198836678460234,
+   "val_track_acc": 0.5637583892617449,
+   "sec": 891.5612967014313
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.9844228740132183,
+   "train_acc": 0.739822247706422,
+   "val_loss": 3.4132204055786133,
+   "val_acc": 0.4134228187919463,
+   "val_f1": 0.33760040986917184,
+   "val_track_acc": 0.44966442953020136,
+   "sec": 1045.458523273468
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.9285695891861522,
+   "train_acc": 0.7616112385321101,
+   "val_loss": 2.0548455715179443,
+   "val_acc": 0.548993288590604,
+   "val_f1": 0.5164220525010766,
+   "val_track_acc": 0.5906040268456376,
+   "sec": 1190.773185968399
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.8885852787472787,
+   "train_acc": 0.7776662844036697,
+   "val_loss": 1.191929578781128,
+   "val_acc": 0.6328859060402685,
+   "val_f1": 0.6278427473256378,
+   "val_track_acc": 0.6778523489932886,
+   "sec": 1335.5834846496582
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.8455015805062898,
+   "train_acc": 0.7932912844036697,
+   "val_loss": 1.6738754510879517,
+   "val_acc": 0.5389261744966443,
+   "val_f1": 0.5139496784657049,
+   "val_track_acc": 0.5838926174496645,
+   "sec": 1486.7999863624573
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.819998472655585,
+   "train_acc": 0.8049025229357798,
+   "val_loss": 3.3473029136657715,
+   "val_acc": 0.35771812080536913,
+   "val_f1": 0.34653864251528405,
+   "val_track_acc": 0.3624161073825503,
+   "sec": 1675.0066514015198
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.775953351631077,
+   "train_acc": 0.8274082568807339,
+   "val_loss": 1.3134151697158813,
+   "val_acc": 0.640268456375839,
+   "val_f1": 0.6344711441683304,
+   "val_track_acc": 0.7248322147651006,
+   "sec": 1902.0442843437195
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.7386940190004646,
+   "train_acc": 0.841026376146789,
+   "val_loss": 1.4521870613098145,
+   "val_acc": 0.6261744966442953,
+   "val_f1": 0.6115495615406695,
+   "val_track_acc": 0.6778523489932886,
+   "sec": 2050.6452000141144
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.7155602594854635,
+   "train_acc": 0.8527809633027523,
+   "val_loss": 0.9787001013755798,
+   "val_acc": 0.7174496644295302,
+   "val_f1": 0.7179924403200195,
+   "val_track_acc": 0.7785234899328859,
+   "sec": 2202.2810184955597
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.6851415200791228,
+   "train_acc": 0.8570814220183486,
+   "val_loss": 1.0336658954620361,
+   "val_acc": 0.6812080536912751,
+   "val_f1": 0.6811808335644548,
+   "val_track_acc": 0.785234899328859,
+   "sec": 2355.465311765671
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.6535369474953467,
+   "train_acc": 0.8785837155963303,
+   "val_loss": 0.9880488514900208,
+   "val_acc": 0.7127516778523489,
+   "val_f1": 0.7025823128221186,
+   "val_track_acc": 0.7315436241610739,
+   "sec": 2506.954038619995
+  },
+  {
+   "epoch": 17,
+   "train_loss": 0.631427235422878,
+   "train_acc": 0.8871846330275229,
+   "val_loss": 0.9083881378173828,
+   "val_acc": 0.751006711409396,
+   "val_f1": 0.7480340359887917,
+   "val_track_acc": 0.8187919463087249,
+   "sec": 2650.8886227607727
+  },
+  {
+   "epoch": 18,
+   "train_loss": 0.6000340388182106,
+   "train_acc": 0.9023795871559633,
+   "val_loss": 1.003519058227539,
+   "val_acc": 0.723489932885906,
+   "val_f1": 0.7217273802836233,
+   "val_track_acc": 0.7986577181208053,
+   "sec": 2945.385844230652
+  },
+  {
+   "epoch": 19,
+   "train_loss": 0.5804741422244168,
+   "train_acc": 0.9118405963302753,
+   "val_loss": 0.7875219583511353,
+   "val_acc": 0.7751677852348994,
+   "val_f1": 0.7708761695177063,
+   "val_track_acc": 0.8322147651006712,
+   "sec": 3205.7090649604797
+  },
+  {
+   "epoch": 20,
+   "train_loss": 0.5641732731270134,
+   "train_acc": 0.9174311926605505,
+   "val_loss": 0.7976340651512146,
+   "val_acc": 0.7791946308724832,
+   "val_f1": 0.7758132603831326,
+   "val_track_acc": 0.8523489932885906,
+   "sec": 3349.073849439621
+  },
+  {
+   "epoch": 21,
+   "train_loss": 0.5471282945860416,
+   "train_acc": 0.9250286697247706,
+   "val_loss": 0.8477580547332764,
+   "val_acc": 0.7583892617449665,
+   "val_f1": 0.7587162338947604,
+   "val_track_acc": 0.8187919463087249,
+   "sec": 3489.4727964401245
+  },
+  {
+   "epoch": 22,
+   "train_loss": 0.524737201836131,
+   "train_acc": 0.9357798165137615,
+   "val_loss": 0.7534833550453186,
+   "val_acc": 0.7771812080536913,
+   "val_f1": 0.7760155121841921,
+   "val_track_acc": 0.8456375838926175,
+   "sec": 3629.3137679100037
+  },
+  {
+   "epoch": 23,
+   "train_loss": 0.5222847422055148,
+   "train_acc": 0.9370699541284404,
+   "val_loss": 0.7505701780319214,
+   "val_acc": 0.789261744966443,
+   "val_f1": 0.7883052024064734,
+   "val_track_acc": 0.8657718120805369,
+   "sec": 3773.2955305576324
+  },
+  {
+   "epoch": 24,
+   "train_loss": 0.5221349324928511,
+   "train_acc": 0.9375,
+   "val_loss": 0.7435674667358398,
+   "val_acc": 0.7838926174496644,
+   "val_f1": 0.7834617799707662,
+   "val_track_acc": 0.87248322147651,
+   "sec": 3913.245297908783
+  },
+  {
+   "epoch": 25,
+   "train_loss": 0.5086100570379047,
+   "train_acc": 0.9409403669724771,
+   "val_loss": 0.7507761716842651,
+   "val_acc": 0.785234899328859,
+   "val_f1": 0.7855413612479789,
+   "val_track_acc": 0.87248322147651,
+   "sec": 4055.686252593994
+  }
+ ],
+ "val": {
+  "segment": {
+   "accuracy": 0.789261744966443,
+   "macro_f1": 0.7883052024064734,
+   "per_class": {
+    "blues": {
+     "precision": 0.8740157480314961,
+     "recall": 0.74,
+     "f1": 0.8014440433212997,
+     "support": 150
+    },
+    "classical": {
+     "precision": 0.922077922077922,
+     "recall": 0.9466666666666667,
+     "f1": 0.9342105263157895,
+     "support": 150
+    },
+    "country": {
+     "precision": 0.7518796992481203,
+     "recall": 0.6666666666666666,
+     "f1": 0.7067137809187278,
+     "support": 150
+    },
+    "disco": {
+     "precision": 0.6470588235294118,
+     "recall": 0.8066666666666666,
+     "f1": 0.7181008902077152,
+     "support": 150
+    },
+    "hiphop": {
+     "precision": 0.8709677419354839,
+     "recall": 0.9,
+     "f1": 0.8852459016393444,
+     "support": 150
+    },
+    "jazz": {
+     "precision": 0.8633093525179856,
+     "recall": 0.8571428571428571,
+     "f1": 0.8602150537634408,
+     "support": 140
+    },
+    "metal": {
+     "precision": 0.8910256410256411,
+     "recall": 0.9266666666666666,
+     "f1": 0.9084967320261438,
+     "support": 150
+    },
+    "pop": {
+     "precision": 0.7891566265060241,
+     "recall": 0.8733333333333333,
+     "f1": 0.8291139240506329,
+     "support": 150
+    },
+    "reggae": {
+     "precision": 0.7401574803149606,
+     "recall": 0.6266666666666667,
+     "f1": 0.6787003610108303,
+     "support": 150
+    },
+    "rock": {
+     "precision": 0.5684931506849316,
+     "recall": 0.5533333333333333,
+     "f1": 0.5608108108108109,
+     "support": 150
+    }
+   },
+   "confusion": [
+    [
+     111,
+     0,
+     3,
+     9,
+     1,
+     11,
+     1,
+     0,
+     6,
+     8
+    ],
+    [
+     0,
+     142,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     4,
+     2
+    ],
+    [
+     2,
+     1,
+     100,
+     7,
+     0,
+     2,
+     0,
+     2,
+     8,
+     28
+    ],
+    [
+     1,
+     0,
+     2,
+     121,
+     0,
+     0,
+     0,
+     22,
+     4,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     8,
+     135,
+     1,
+     0,
+     2,
+     4,
+     0
+    ],
+    [
+     0,
+     8,
+     7,
+     0,
+     0,
+     120,
+     0,
+     0,
+     0,
+     5
+    ],
+    [
+     2,
+     0,
+     0,
+     8,
+     1,
+     0,
+     139,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0,
+     6,
+     3,
+     0,
+     0,
+     131,
+     2,
+     6
+    ],
+    [
+     5,
+     1,
+     3,
+     13,
+     14,
+     0,
+     2,
+     4,
+     94,
+     14
+    ],
+    [
+     4,
+     2,
+     18,
+     15,
+     1,
+     3,
+     14,
+     5,
+     5,
+     83
+    ]
+   ],
+   "n": 1490
+  },
+  "track": {
+   "accuracy": 0.8657718120805369,
+   "macro_f1": 0.866437284691554,
+   "per_class": {
+    "blues": {
+     "precision": 0.9230769230769231,
+     "recall": 0.8,
+     "f1": 0.8571428571428571,
+     "support": 15
+    },
+    "classical": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "country": {
+     "precision": 0.9166666666666666,
+     "recall": 0.7333333333333333,
+     "f1": 0.8148148148148148,
+     "support": 15
+    },
+    "disco": {
+     "precision": 0.631578947368421,
+     "recall": 0.8,
+     "f1": 0.7058823529411765,
+     "support": 15
+    },
+    "hiphop": {
+     "precision": 0.9375,
+     "recall": 1.0,
+     "f1": 0.967741935483871,
+     "support": 15
+    },
+    "jazz": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 14
+    },
+    "metal": {
+     "precision": 0.9375,
+     "recall": 1.0,
+     "f1": 0.967741935483871,
+     "support": 15
+    },
+    "pop": {
+     "precision": 0.7777777777777778,
+     "recall": 0.9333333333333333,
+     "f1": 0.8484848484848485,
+     "support": 15
+    },
+    "reggae": {
+     "precision": 0.9090909090909091,
+     "recall": 0.6666666666666666,
+     "f1": 0.7692307692307692,
+     "support": 15
+    },
+    "rock": {
+     "precision": 0.7333333333333333,
+     "recall": 0.7333333333333333,
+     "f1": 0.7333333333333333,
+     "support": 15
+    }
+   },
+   "confusion": [
+    [
+     12,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     15,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     11,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     15,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     14,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     15,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     14,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     2,
+     1,
+     0,
+     0,
+     0,
+     10,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     11
+    ]
+   ],
+   "n": 149
+  },
+  "loss": 0.7505701780319214
+ },
+ "test": {
+  "segment": {
+   "accuracy": 0.7626666666666667,
+   "macro_f1": 0.759332741610168,
+   "per_class": {
+    "blues": {
+     "precision": 0.7517241379310344,
+     "recall": 0.7266666666666667,
+     "f1": 0.7389830508474577,
+     "support": 150
+    },
+    "classical": {
+     "precision": 0.9652777777777778,
+     "recall": 0.9266666666666666,
+     "f1": 0.9455782312925171,
+     "support": 150
+    },
+    "country": {
+     "precision": 0.7887323943661971,
+     "recall": 0.7466666666666667,
+     "f1": 0.767123287671233,
+     "support": 150
+    },
+    "disco": {
+     "precision": 0.58125,
+     "recall": 0.62,
+     "f1": 0.6000000000000001,
+     "support": 150
+    },
+    "hiphop": {
+     "precision": 0.8181818181818182,
+     "recall": 0.84,
+     "f1": 0.8289473684210527,
+     "support": 150
+    },
+    "jazz": {
+     "precision": 0.8228571428571428,
+     "recall": 0.96,
+     "f1": 0.8861538461538461,
+     "support": 150
+    },
+    "metal": {
+     "precision": 0.847953216374269,
+     "recall": 0.9666666666666667,
+     "f1": 0.9034267912772586,
+     "support": 150
+    },
+    "pop": {
+     "precision": 0.7555555555555555,
+     "recall": 0.68,
+     "f1": 0.7157894736842104,
+     "support": 150
+    },
+    "reggae": {
+     "precision": 0.7746478873239436,
+     "recall": 0.7333333333333333,
+     "f1": 0.7534246575342466,
+     "support": 150
+    },
+    "rock": {
+     "precision": 0.48484848484848486,
+     "recall": 0.4266666666666667,
+     "f1": 0.45390070921985815,
+     "support": 150
+    }
+   },
+   "confusion": [
+    [
+     109,
+     0,
+     7,
+     12,
+     1,
+     12,
+     1,
+     0,
+     2,
+     6
+    ],
+    [
+     3,
+     139,
+     0,
+     0,
+     0,
+     6,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     9,
+     3,
+     112,
+     4,
+     0,
+     2,
+     0,
+     4,
+     0,
+     16
+    ],
+    [
+     1,
+     0,
+     2,
+     93,
+     6,
+     0,
+     1,
+     14,
+     14,
+     19
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     126,
+     1,
+     10,
+     2,
+     10,
+     0
+    ],
+    [
+     0,
+     2,
+     3,
+     0,
+     0,
+     144,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     4,
+     0,
+     145,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     3,
+     23,
+     8,
+     1,
+     0,
+     102,
+     1,
+     9
+    ],
+    [
+     4,
+     0,
+     1,
+     10,
+     1,
+     5,
+     1,
+     2,
+     110,
+     16
+    ],
+    [
+     15,
+     0,
+     13,
+     18,
+     8,
+     4,
+     13,
+     10,
+     5,
+     64
+    ]
+   ],
+   "n": 1500
+  },
+  "track": {
+   "accuracy": 0.8266666666666667,
+   "macro_f1": 0.8249749133369824,
+   "per_class": {
+    "blues": {
+     "precision": 0.8,
+     "recall": 0.8,
+     "f1": 0.8000000000000002,
+     "support": 15
+    },
+    "classical": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "country": {
+     "precision": 0.9285714285714286,
+     "recall": 0.8666666666666667,
+     "f1": 0.896551724137931,
+     "support": 15
+    },
+    "disco": {
+     "precision": 0.6111111111111112,
+     "recall": 0.7333333333333333,
+     "f1": 0.6666666666666666,
+     "support": 15
+    },
+    "hiphop": {
+     "precision": 0.8666666666666667,
+     "recall": 0.8666666666666667,
+     "f1": 0.8666666666666667,
+     "support": 15
+    },
+    "jazz": {
+     "precision": 0.8823529411764706,
+     "recall": 1.0,
+     "f1": 0.9375,
+     "support": 15
+    },
+    "metal": {
+     "precision": 0.8823529411764706,
+     "recall": 1.0,
+     "f1": 0.9375,
+     "support": 15
+    },
+    "pop": {
+     "precision": 0.9166666666666666,
+     "recall": 0.7333333333333333,
+     "f1": 0.8148148148148148,
+     "support": 15
+    },
+    "reggae": {
+     "precision": 0.7857142857142857,
+     "recall": 0.7333333333333333,
+     "f1": 0.7586206896551724,
+     "support": 15
+    },
+    "rock": {
+     "precision": 0.6153846153846154,
+     "recall": 0.5333333333333333,
+     "f1": 0.5714285714285715,
+     "support": 15
+    }
+   },
+   "confusion": [
+    [
+     12,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     15,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     13,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     11,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     13,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     15,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     15,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     11,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     11,
+     2
+    ],
+    [
+     2,
+     0,
+     0,
+     2,
+     1,
+     0,
+     1,
+     0,
+     1,
+     8
+    ]
+   ],
+   "n": 150
+  },
+  "loss": 0.7436485886573792
+ },
+ "val_acc": 0.789261744966443,
+ "val_loss": 0.7505701780319214,
+ "confusion": [
+  [
+   12,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   15,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   13,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   11,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   13,
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   15,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   15,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   3,
+   0,
+   0,
+   0,
+   11,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   11,
+   2
+  ],
+  [
+   2,
+   0,
+   0,
+   2,
+   1,
+   0,
+   1,
+   0,
+   1,
+   8
+  ]
+ ],
+ "test_files": [
+  "data/gtzan/blues/blues.00082.wav",
+  "data/gtzan/blues/blues.00036.wav",
+  "data/gtzan/blues/blues.00020.wav",
+  "data/gtzan/blues/blues.00005.wav",
+  "data/gtzan/blues/blues.00093.wav",
+  "data/gtzan/blues/blues.00016.wav",
+  "data/gtzan/blues/blues.00094.wav",
+  "data/gtzan/blues/blues.00052.wav",
+  "data/gtzan/blues/blues.00072.wav",
+  "data/gtzan/blues/blues.00090.wav",
+  "data/gtzan/blues/blues.00083.wav",
+  "data/gtzan/blues/blues.00013.wav",
+  "data/gtzan/blues/blues.00081.wav",
+  "data/gtzan/blues/blues.00037.wav",
+  "data/gtzan/blues/blues.00011.wav",
+  "data/gtzan/classical/classical.00094.wav",
+  "data/gtzan/classical/classical.00098.wav",
+  "data/gtzan/classical/classical.00097.wav",
+  "data/gtzan/classical/classical.00068.wav",
+  "data/gtzan/classical/classical.00061.wav",
+  "data/gtzan/classical/classical.00020.wav",
+  "data/gtzan/classical/classical.00080.wav",
+  "data/gtzan/classical/classical.00054.wav",
+  "data/gtzan/classical/classical.00060.wav",
+  "data/gtzan/classical/classical.00058.wav",
+  "data/gtzan/classical/classical.00091.wav",
+  "data/gtzan/classical/classical.00004.wav",
+  "data/gtzan/classical/classical.00021.wav",
+  "data/gtzan/classical/classical.00000.wav",
+  "data/gtzan/classical/classical.00026.wav",
+  "data/gtzan/country/country.00089.wav",
+  "data/gtzan/country/country.00075.wav",
+  "data/gtzan/country/country.00014.wav",
+  "data/gtzan/country/country.00076.wav",
+  "data/gtzan/country/country.00074.wav",
+  "data/gtzan/country/country.00087.wav",
+  "data/gtzan/country/country.00005.wav",
+  "data/gtzan/country/country.00083.wav",
+  "data/gtzan/country/country.00064.wav",
+  "data/gtzan/country/country.00059.wav",
+  "data/gtzan/country/country.00023.wav",
+  "data/gtzan/country/country.00079.wav",
+  "data/gtzan/country/country.00052.wav",
+  "data/gtzan/country/country.00003.wav",
+  "data/gtzan/country/country.00036.wav",
+  "data/gtzan/disco/disco.00054.wav",
+  "data/gtzan/disco/disco.00091.wav",
+  "data/gtzan/disco/disco.00033.wav",
+  "data/gtzan/disco/disco.00017.wav",
+  "data/gtzan/disco/disco.00002.wav",
+  "data/gtzan/disco/disco.00080.wav",
+  "data/gtzan/disco/disco.00040.wav",
+  "data/gtzan/disco/disco.00086.wav",
+  "data/gtzan/disco/disco.00027.wav",
+  "data/gtzan/disco/disco.00018.wav",
+  "data/gtzan/disco/disco.00019.wav",
+  "data/gtzan/disco/disco.00074.wav",
+  "data/gtzan/disco/disco.00061.wav",
+  "data/gtzan/disco/disco.00011.wav",
+  "data/gtzan/disco/disco.00065.wav",
+  "data/gtzan/hiphop/hiphop.00096.wav",
+  "data/gtzan/hiphop/hiphop.00043.wav",
+  "data/gtzan/hiphop/hiphop.00091.wav",
+  "data/gtzan/hiphop/hiphop.00048.wav",
+  "data/gtzan/hiphop/hiphop.00071.wav",
+  "data/gtzan/hiphop/hiphop.00072.wav",
+  "data/gtzan/hiphop/hiphop.00054.wav",
+  "data/gtzan/hiphop/hiphop.00092.wav",
+  "data/gtzan/hiphop/hiphop.00026.wav",
+  "data/gtzan/hiphop/hiphop.00075.wav",
+  "data/gtzan/hiphop/hiphop.00051.wav",
+  "data/gtzan/hiphop/hiphop.00094.wav",
+  "data/gtzan/hiphop/hiphop.00063.wav",
+  "data/gtzan/hiphop/hiphop.00085.wav",
+  "data/gtzan/hiphop/hiphop.00014.wav",
+  "data/gtzan/jazz/jazz.00009.wav",
+  "data/gtzan/jazz/jazz.00076.wav",
+  "data/gtzan/jazz/jazz.00081.wav",
+  "data/gtzan/jazz/jazz.00028.wav",
+  "data/gtzan/jazz/jazz.00085.wav",
+  "data/gtzan/jazz/jazz.00004.wav",
+  "data/gtzan/jazz/jazz.00074.wav",
+  "data/gtzan/jazz/jazz.00019.wav",
+  "data/gtzan/jazz/jazz.00080.wav",
+  "data/gtzan/jazz/jazz.00062.wav",
+  "data/gtzan/jazz/jazz.00040.wav",
+  "data/gtzan/jazz/jazz.00099.wav",
+  "data/gtzan/jazz/jazz.00045.wav",
+  "data/gtzan/jazz/jazz.00036.wav",
+  "data/gtzan/jazz/jazz.00026.wav",
+  "data/gtzan/metal/metal.00055.wav",
+  "data/gtzan/metal/metal.00044.wav",
+  "data/gtzan/metal/metal.00031.wav",
+  "data/gtzan/metal/metal.00061.wav",
+  "data/gtzan/metal/metal.00099.wav",
+  "data/gtzan/metal/metal.00014.wav",
+  "data/gtzan/metal/metal.00095.wav",
+  "data/gtzan/metal/metal.00053.wav",
+  "data/gtzan/metal/metal.00046.wav",
+  "data/gtzan/metal/metal.00049.wav",
+  "data/gtzan/metal/metal.00060.wav",
+  "data/gtzan/metal/metal.00097.wav",
+  "data/gtzan/metal/metal.00085.wav",
+  "data/gtzan/metal/metal.00088.wav",
+  "data/gtzan/metal/metal.00034.wav",
+  "data/gtzan/pop/pop.00017.wav",
+  "data/gtzan/pop/pop.00071.wav",
+  "data/gtzan/pop/pop.00054.wav",
+  "data/gtzan/pop/pop.00004.wav",
+  "data/gtzan/pop/pop.00089.wav",
+  "data/gtzan/pop/pop.00092.wav",
+  "data/gtzan/pop/pop.00002.wav",
+  "data/gtzan/pop/pop.00006.wav",
+  "data/gtzan/pop/pop.00018.wav",
+  "data/gtzan/pop/pop.00074.wav",
+  "data/gtzan/pop/pop.00085.wav",
+  "data/gtzan/pop/pop.00052.wav",
+  "data/gtzan/pop/pop.00009.wav",
+  "data/gtzan/pop/pop.00097.wav",
+  "data/gtzan/pop/pop.00062.wav",
+  "data/gtzan/reggae/reggae.00039.wav",
+  "data/gtzan/reggae/reggae.00015.wav",
+  "data/gtzan/reggae/reggae.00083.wav",
+  "data/gtzan/reggae/reggae.00091.wav",
+  "data/gtzan/reggae/reggae.00016.wav",
+  "data/gtzan/reggae/reggae.00035.wav",
+  "data/gtzan/reggae/reggae.00092.wav",
+  "data/gtzan/reggae/reggae.00074.wav",
+  "data/gtzan/reggae/reggae.00030.wav",
+  "data/gtzan/reggae/reggae.00047.wav",
+  "data/gtzan/reggae/reggae.00055.wav",
+  "data/gtzan/reggae/reggae.00050.wav",
+  "data/gtzan/reggae/reggae.00046.wav",
+  "data/gtzan/reggae/reggae.00001.wav",
+  "data/gtzan/reggae/reggae.00012.wav",
+  "data/gtzan/rock/rock.00061.wav",
+  "data/gtzan/rock/rock.00012.wav",
+  "data/gtzan/rock/rock.00062.wav",
+  "data/gtzan/rock/rock.00001.wav",
+  "data/gtzan/rock/rock.00070.wav",
+  "data/gtzan/rock/rock.00002.wav",
+  "data/gtzan/rock/rock.00058.wav",
+  "data/gtzan/rock/rock.00092.wav",
+  "data/gtzan/rock/rock.00006.wav",
+  "data/gtzan/rock/rock.00026.wav",
+  "data/gtzan/rock/rock.00055.wav",
+  "data/gtzan/rock/rock.00016.wav",
+  "data/gtzan/rock/rock.00003.wav",
+  "data/gtzan/rock/rock.00098.wav",
+  "data/gtzan/rock/rock.00057.wav"
+ ]
+}

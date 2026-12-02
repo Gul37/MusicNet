@@ -1,0 +1,29 @@
+{
+ "decision": 0.5,
+ "fit_on": "validation pairs",
+ "config": "union_top50",
+ "qmax": {
+  "params": {
+   "w": [
+    8.475113073454473
+   ],
+   "b": -7.682049265518507
+  },
+  "features": [
+   "qmax/50"
+  ]
+ },
+ "verifier": {
+  "params": {
+   "w": [
+    1.201295539224267,
+    1.1687998617026185
+   ],
+   "b": -4.10943700447621
+  },
+  "features": [
+   "verifier_logit",
+   "qmax/50"
+  ]
+ }
+}

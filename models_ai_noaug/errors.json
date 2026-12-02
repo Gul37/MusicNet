@@ -1,0 +1,19 @@
+[
+ {
+  "file": "library__Игорь Барановский - Warm.ogg",
+  "true": "real",
+  "pred": "ai",
+  "p_pred": 0.6475762128829956,
+  "p_true": 0.3524238169193268
+ },
+ {
+  "file": "library__Алексей Христенко - Autumn.ogg",
+  "true": "real",
+  "pred": "ai",
+  "p_pred": 0.5137899518013,
+  "p_true": 0.48621001839637756
+ },
+ {
+  "track_accuracy_check": 0.9927007299270073
+ }
+]

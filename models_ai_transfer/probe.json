@@ -1,0 +1,86 @@
+{
+ "method": "EfficientAT mn10 (frozen, AudioSet) + LogReg",
+ "selected_on_val": {
+  "augment": true,
+  "C": 0.1,
+  "val_mean_acc": 0.968065693430657,
+  "val": {
+   "val/clean": 0.9854014598540146,
+   "val/noise20": 0.9452554744525548,
+   "val/lowpass4k": 0.9635036496350365,
+   "val/mp3_64k": 0.9744525547445255,
+   "val/pitch+2": 0.9343065693430657,
+   "val/speed1.1": 0.9781021897810219,
+   "val/aac_96k": 0.9854014598540146,
+   "val/reverb": 0.9781021897810219
+  }
+ },
+ "n_test": 274,
+ "test": {
+  "clean": {
+   "accuracy": 0.9781021897810219,
+   "roc_auc": 0.9876391922851511,
+   "unseen": false,
+   "speccnn_accuracy": 1.0,
+   "speccnn_auc": 1.0,
+   "speccnn_tta_accuracy": 0.9781021897810219
+  },
+  "noise20": {
+   "accuracy": 0.9306569343065694,
+   "roc_auc": 0.9728275347647717,
+   "unseen": false,
+   "speccnn_accuracy": 0.8613138686131386,
+   "speccnn_auc": 0.9319622782247322,
+   "speccnn_tta_accuracy": 0.8576642335766423
+  },
+  "lowpass4k": {
+   "accuracy": 0.9452554744525548,
+   "roc_auc": 0.9807661569609463,
+   "unseen": false,
+   "speccnn_accuracy": 0.7737226277372263,
+   "speccnn_auc": 0.8730353242048058,
+   "speccnn_tta_accuracy": 0.7591240875912408
+  },
+  "mp3_64k": {
+   "accuracy": 0.9744525547445255,
+   "roc_auc": 0.9851883424796206,
+   "unseen": false,
+   "speccnn_accuracy": 0.8394160583941606,
+   "speccnn_auc": 0.9135809046832544,
+   "speccnn_tta_accuracy": 0.8503649635036497
+  },
+  "pitch+2": {
+   "accuracy": 0.9416058394160584,
+   "roc_auc": 0.976024295380681,
+   "unseen": false,
+   "speccnn_accuracy": 0.7773722627737226,
+   "speccnn_auc": 0.8747935425435559,
+   "speccnn_tta_accuracy": 0.7700729927007299
+  },
+  "speed1.1": {
+   "accuracy": 0.9708029197080292,
+   "roc_auc": 0.9779956310938249,
+   "unseen": false,
+   "speccnn_accuracy": 0.5766423357664233,
+   "speccnn_auc": 0.8876871436943897,
+   "speccnn_tta_accuracy": 0.6532846715328468
+  },
+  "aac_96k": {
+   "accuracy": 0.9781021897810219,
+   "roc_auc": 0.9848153870744312,
+   "unseen": true,
+   "speccnn_accuracy": 1.0,
+   "speccnn_auc": 1.0,
+   "speccnn_tta_accuracy": 0.9744525547445255
+  },
+  "reverb": {
+   "accuracy": 0.9744525547445255,
+   "roc_auc": 0.9824178166124993,
+   "unseen": true,
+   "speccnn_accuracy": 1.0,
+   "speccnn_auc": 1.0,
+   "speccnn_tta_accuracy": 0.9744525547445255
+  }
+ },
+ "tta_mode": "undo_mean"
+}

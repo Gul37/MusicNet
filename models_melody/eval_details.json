@@ -1,0 +1,4272 @@
+{
+ "pos": [
+  {
+   "song": "2271_2017",
+   "semitones": 2,
+   "rate": 0.996,
+   "cnn_rank": 37,
+   "classical": {
+    "pred": "2271_2017",
+    "qmax": 68.0
+   },
+   "hybrid@20": {
+    "pred": "Лесьяр - Овсень",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "KATSEYE - Debut",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "2271_2017",
+    "qmax": 68.0
+   }
+  },
+  {
+   "song": "2748_2017",
+   "semitones": 1,
+   "rate": 0.967,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "2748_2017",
+    "qmax": 58.0
+   },
+   "hybrid@20": {
+    "pred": "2748_2017",
+    "qmax": 58.0
+   },
+   "hybrid@30": {
+    "pred": "2748_2017",
+    "qmax": 58.0
+   },
+   "hybrid@50": {
+    "pred": "2748_2017",
+    "qmax": 58.0
+   }
+  },
+  {
+   "song": "2Rar_Nege",
+   "semitones": 3,
+   "rate": 0.977,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "2Rar_Nege",
+    "qmax": 80.0
+   },
+   "hybrid@20": {
+    "pred": "2Rar_Nege",
+    "qmax": 80.0
+   },
+   "hybrid@30": {
+    "pred": "2Rar_Nege",
+    "qmax": 80.0
+   },
+   "hybrid@50": {
+    "pred": "2Rar_Nege",
+    "qmax": 80.0
+   }
+  },
+  {
+   "song": "2Rar_Tunmen",
+   "semitones": -1,
+   "rate": 1.001,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "2Rar_Tunmen",
+    "qmax": 33.0
+   },
+   "hybrid@20": {
+    "pred": "2Rar_Tunmen",
+    "qmax": 33.0
+   },
+   "hybrid@30": {
+    "pred": "2Rar_Tunmen",
+    "qmax": 33.0
+   },
+   "hybrid@50": {
+    "pred": "2Rar_Tunmen",
+    "qmax": 33.0
+   }
+  },
+  {
+   "song": "2pac Feat. Dr. Dre - California Love",
+   "semitones": -1,
+   "rate": 0.94,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "2pac Feat. Dr. Dre - California Love",
+    "qmax": 30.0
+   },
+   "hybrid@20": {
+    "pred": "2pac Feat. Dr. Dre - California Love",
+    "qmax": 30.0
+   },
+   "hybrid@30": {
+    "pred": "2pac Feat. Dr. Dre - California Love",
+    "qmax": 30.0
+   },
+   "hybrid@50": {
+    "pred": "2pac Feat. Dr. Dre - California Love",
+    "qmax": 30.0
+   }
+  },
+  {
+   "song": "3961_2017",
+   "semitones": 3,
+   "rate": 0.959,
+   "cnn_rank": 5,
+   "classical": {
+    "pred": "Beyonce Feat Jay Z - Deja Vu",
+    "qmax": 15.0
+   },
+   "hybrid@20": {
+    "pred": "3961_2017",
+    "qmax": 14.0
+   },
+   "hybrid@30": {
+    "pred": "3961_2017",
+    "qmax": 14.0
+   },
+   "hybrid@50": {
+    "pred": "3961_2017",
+    "qmax": 14.0
+   }
+  },
+  {
+   "song": "4417_2017",
+   "semitones": -3,
+   "rate": 1.035,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "4417_2017",
+    "qmax": 77.0
+   },
+   "hybrid@20": {
+    "pred": "4417_2017",
+    "qmax": 77.0
+   },
+   "hybrid@30": {
+    "pred": "4417_2017",
+    "qmax": 77.0
+   },
+   "hybrid@50": {
+    "pred": "4417_2017",
+    "qmax": 77.0
+   }
+  },
+  {
+   "song": "5 Seconds Of Summer - Easier",
+   "semitones": -1,
+   "rate": 1.01,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "5 Seconds Of Summer - Easier",
+    "qmax": 78.0
+   },
+   "hybrid@20": {
+    "pred": "5 Seconds Of Summer - Easier",
+    "qmax": 78.0
+   },
+   "hybrid@30": {
+    "pred": "5 Seconds Of Summer - Easier",
+    "qmax": 78.0
+   },
+   "hybrid@50": {
+    "pred": "5 Seconds Of Summer - Easier",
+    "qmax": 78.0
+   }
+  },
+  {
+   "song": "A.C. Reed - She's Fine",
+   "semitones": 1,
+   "rate": 0.922,
+   "cnn_rank": 2,
+   "classical": {
+    "pred": "A.C. Reed - She's Fine",
+    "qmax": 66.0
+   },
+   "hybrid@20": {
+    "pred": "A.C. Reed - She's Fine",
+    "qmax": 66.0
+   },
+   "hybrid@30": {
+    "pred": "A.C. Reed - She's Fine",
+    "qmax": 66.0
+   },
+   "hybrid@50": {
+    "pred": "A.C. Reed - She's Fine",
+    "qmax": 66.0
+   }
+  },
+  {
+   "song": "ALEM_Kuiim",
+   "semitones": 2,
+   "rate": 1.059,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "ALEM_Kuiim",
+    "qmax": 65.0
+   },
+   "hybrid@20": {
+    "pred": "ALEM_Kuiim",
+    "qmax": 65.0
+   },
+   "hybrid@30": {
+    "pred": "ALEM_Kuiim",
+    "qmax": 65.0
+   },
+   "hybrid@50": {
+    "pred": "ALEM_Kuiim",
+    "qmax": 65.0
+   }
+  },
+  {
+   "song": "AURORA — Nod-Krai Main Theme (Genshin Impact) (www.lightaudio.ru)",
+   "semitones": 3,
+   "rate": 0.908,
+   "cnn_rank": 2,
+   "classical": {
+    "pred": "AURORA — Nod-Krai Main Theme (Genshin Impact) (www.lightaudio.ru)",
+    "qmax": 81.0
+   },
+   "hybrid@20": {
+    "pred": "AURORA — Nod-Krai (www.lightaudio.ru)",
+    "qmax": 81.0
+   },
+   "hybrid@30": {
+    "pred": "AURORA — Nod-Krai (www.lightaudio.ru)",
+    "qmax": 81.0
+   },
+   "hybrid@50": {
+    "pred": "AURORA — Nod-Krai (www.lightaudio.ru)",
+    "qmax": 81.0
+   }
+  },
+  {
+   "song": "AZIIa_Qanay_Qandaisyn_Qandai",
+   "semitones": 1,
+   "rate": 0.903,
+   "cnn_rank": 3,
+   "classical": {
+    "pred": "AZIIa_Qanay_Qandaisyn_Qandai",
+    "qmax": 31.0
+   },
+   "hybrid@20": {
+    "pred": "AZIIa_Qanay_Qandaisyn_Qandai",
+    "qmax": 31.0
+   },
+   "hybrid@30": {
+    "pred": "AZIIa_Qanay_Qandaisyn_Qandai",
+    "qmax": 31.0
+   },
+   "hybrid@50": {
+    "pred": "AZIIa_Qanay_Qandaisyn_Qandai",
+    "qmax": 31.0
+   }
+  },
+  {
+   "song": "Abdizappar_Alqoza_Qyzdarga_asemdik_zarasady",
+   "semitones": -3,
+   "rate": 0.958,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Abdizappar_Alqoza_Qyzdarga_asemdik_zarasady",
+    "qmax": 81.0
+   },
+   "hybrid@20": {
+    "pred": "Abdizappar_Alqoza_Qyzdarga_asemdik_zarasady",
+    "qmax": 81.0
+   },
+   "hybrid@30": {
+    "pred": "Abdizappar_Alqoza_Qyzdarga_asemdik_zarasady",
+    "qmax": 81.0
+   },
+   "hybrid@50": {
+    "pred": "Abdizappar_Alqoza_Qyzdarga_asemdik_zarasady",
+    "qmax": 81.0
+   }
+  },
+  {
+   "song": "Akmal' — Вечный Великий Любящий (www.lightaudio.ru)",
+   "semitones": 3,
+   "rate": 0.975,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Akmal' — Вечный Великий Любящий (www.lightaudio.ru)",
+    "qmax": 59.0
+   },
+   "hybrid@20": {
+    "pred": "Akmal' — Вечный Великий Любящий (www.lightaudio.ru)",
+    "qmax": 59.0
+   },
+   "hybrid@30": {
+    "pred": "Akmal' — Вечный Великий Любящий (www.lightaudio.ru)",
+    "qmax": 59.0
+   },
+   "hybrid@50": {
+    "pred": "Akmal' — Вечный Великий Любящий (www.lightaudio.ru)",
+    "qmax": 59.0
+   }
+  },
+  {
+   "song": "Almaty - Shiraz Nuratdinov, Inabat Jumaniyazova",
+   "semitones": -3,
+   "rate": 0.951,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Almaty - Shiraz Nuratdinov, Inabat Jumaniyazova",
+    "qmax": 18.0
+   },
+   "hybrid@20": {
+    "pred": "Almaty - Shiraz Nuratdinov, Inabat Jumaniyazova",
+    "qmax": 18.0
+   },
+   "hybrid@30": {
+    "pred": "Almaty - Shiraz Nuratdinov, Inabat Jumaniyazova",
+    "qmax": 18.0
+   },
+   "hybrid@50": {
+    "pred": "Almaty - Shiraz Nuratdinov, Inabat Jumaniyazova",
+    "qmax": 18.0
+   }
+  },
+  {
+   "song": "Aqbota_Kerimbekova_Anamyn",
+   "semitones": -3,
+   "rate": 0.972,
+   "cnn_rank": 4,
+   "classical": {
+    "pred": "Aqbota_Kerimbekova_Anamyn",
+    "qmax": 27.0
+   },
+   "hybrid@20": {
+    "pred": "Aqbota_Kerimbekova_Anamyn",
+    "qmax": 27.0
+   },
+   "hybrid@30": {
+    "pred": "Aqbota_Kerimbekova_Anamyn",
+    "qmax": 27.0
+   },
+   "hybrid@50": {
+    "pred": "Aqbota_Kerimbekova_Anamyn",
+    "qmax": 27.0
+   }
+  },
+  {
+   "song": "Asxat_Targyn_Mariia_Magdalena_Toi_xit",
+   "semitones": -1,
+   "rate": 0.982,
+   "cnn_rank": 5,
+   "classical": {
+    "pred": "Asxat_Targyn_Mariia_Magdalena_Toi_xit",
+    "qmax": 36.0
+   },
+   "hybrid@20": {
+    "pred": "Asxat_Targyn_Mariia_Magdalena_Toi_xit",
+    "qmax": 36.0
+   },
+   "hybrid@30": {
+    "pred": "Asxat_Targyn_Mariia_Magdalena_Toi_xit",
+    "qmax": 36.0
+   },
+   "hybrid@50": {
+    "pred": "Asxat_Targyn_Mariia_Magdalena_Toi_xit",
+    "qmax": 36.0
+   }
+  },
+  {
+   "song": "Bagym_Muhitdenova_Rimma_Ozinmen_gana",
+   "semitones": -2,
+   "rate": 1.091,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Bagym_Muhitdenova_Rimma_Ozinmen_gana",
+    "qmax": 73.0
+   },
+   "hybrid@20": {
+    "pred": "Bagym_Muhitdenova_Rimma_Ozinmen_gana",
+    "qmax": 73.0
+   },
+   "hybrid@30": {
+    "pred": "Bagym_Muhitdenova_Rimma_Ozinmen_gana",
+    "qmax": 73.0
+   },
+   "hybrid@50": {
+    "pred": "Bagym_Muhitdenova_Rimma_Ozinmen_gana",
+    "qmax": 73.0
+   }
+  },
+  {
+   "song": "Bamboleo - Con un Canto en el Pecho",
+   "semitones": 2,
+   "rate": 1.047,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Bamboleo - Con un Canto en el Pecho",
+    "qmax": 76.0
+   },
+   "hybrid@20": {
+    "pred": "Bamboleo - Con un Canto en el Pecho",
+    "qmax": 76.0
+   },
+   "hybrid@30": {
+    "pred": "Bamboleo - Con un Canto en el Pecho",
+    "qmax": 76.0
+   },
+   "hybrid@50": {
+    "pred": "Bamboleo - Con un Canto en el Pecho",
+    "qmax": 76.0
+   }
+  },
+  {
+   "song": "Beyonce Feat. Shakira - Beautiful Liar",
+   "semitones": 3,
+   "rate": 1.038,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Beyonce Feat. Shakira - Beautiful Liar",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "Beyonce Feat. Shakira - Beautiful Liar",
+    "qmax": 16.0
+   },
+   "hybrid@30": {
+    "pred": "Beyonce Feat. Shakira - Beautiful Liar",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "Beyonce Feat. Shakira - Beautiful Liar",
+    "qmax": 16.0
+   }
+  },
+  {
+   "song": "Blur - Song 2",
+   "semitones": -3,
+   "rate": 0.931,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Blur - Song 2",
+    "qmax": 73.0
+   },
+   "hybrid@20": {
+    "pred": "Blur - Song 2",
+    "qmax": 73.0
+   },
+   "hybrid@30": {
+    "pred": "Blur - Song 2",
+    "qmax": 73.0
+   },
+   "hybrid@50": {
+    "pred": "Blur - Song 2",
+    "qmax": 73.0
+   }
+  },
+  {
+   "song": "Britney Spears - Baby One More Time",
+   "semitones": 3,
+   "rate": 1.083,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Britney Spears - Baby One More Time",
+    "qmax": 67.0
+   },
+   "hybrid@20": {
+    "pred": "Britney Spears - Baby One More Time",
+    "qmax": 67.0
+   },
+   "hybrid@30": {
+    "pred": "Britney Spears - Baby One More Time",
+    "qmax": 67.0
+   },
+   "hybrid@50": {
+    "pred": "Britney Spears - Baby One More Time",
+    "qmax": 67.0
+   }
+  },
+  {
+   "song": "Chase Atlantic - Friends",
+   "semitones": -2,
+   "rate": 1.016,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Chase Atlantic - Friends",
+    "qmax": 70.0
+   },
+   "hybrid@20": {
+    "pred": "Chase Atlantic - Friends",
+    "qmax": 70.0
+   },
+   "hybrid@30": {
+    "pred": "Chase Atlantic - Friends",
+    "qmax": 70.0
+   },
+   "hybrid@50": {
+    "pred": "Chase Atlantic - Friends",
+    "qmax": 70.0
+   }
+  },
+  {
+   "song": "Daft Punk & Pharrell Williams - Get Lucky",
+   "semitones": 2,
+   "rate": 1.049,
+   "cnn_rank": 6,
+   "classical": {
+    "pred": "Daft Punk & Pharrell Williams - Get Lucky",
+    "qmax": 34.0
+   },
+   "hybrid@20": {
+    "pred": "Daft Punk & Pharrell Williams - Get Lucky",
+    "qmax": 34.0
+   },
+   "hybrid@30": {
+    "pred": "Daft Punk & Pharrell Williams - Get Lucky",
+    "qmax": 34.0
+   },
+   "hybrid@50": {
+    "pred": "Daft Punk & Pharrell Williams - Get Lucky",
+    "qmax": 34.0
+   }
+  },
+  {
+   "song": "Diana_Ismail_Mahabbat_kerek",
+   "semitones": 1,
+   "rate": 0.935,
+   "cnn_rank": 160,
+   "classical": {
+    "pred": "Diana_Ismail_Mahabbat_kerek",
+    "qmax": 32.0
+   },
+   "hybrid@20": {
+    "pred": "3961_2017",
+    "qmax": 11.0
+   },
+   "hybrid@30": {
+    "pred": "3961_2017",
+    "qmax": 11.0
+   },
+   "hybrid@50": {
+    "pred": "SANZHAR_Juptar",
+    "qmax": 13.0
+   }
+  },
+  {
+   "song": "Dosymzan_Tanatarov_Balausa_daurenim",
+   "semitones": 3,
+   "rate": 1.018,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Dosymzan_Tanatarov_Balausa_daurenim",
+    "qmax": 61.0
+   },
+   "hybrid@20": {
+    "pred": "Dosymzan_Tanatarov_Balausa_daurenim",
+    "qmax": 61.0
+   },
+   "hybrid@30": {
+    "pred": "Dosymzan_Tanatarov_Balausa_daurenim",
+    "qmax": 61.0
+   },
+   "hybrid@50": {
+    "pred": "Dosymzan_Tanatarov_Balausa_daurenim",
+    "qmax": 61.0
+   }
+  },
+  {
+   "song": "Dustin Lynch & Ashley Cooke - How You Been",
+   "semitones": 1,
+   "rate": 1.026,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Dustin Lynch & Ashley Cooke - How You Been",
+    "qmax": 77.0
+   },
+   "hybrid@20": {
+    "pred": "Dustin Lynch & Ashley Cooke - How You Been",
+    "qmax": 77.0
+   },
+   "hybrid@30": {
+    "pred": "Dustin Lynch & Ashley Cooke - How You Been",
+    "qmax": 77.0
+   },
+   "hybrid@50": {
+    "pred": "Dustin Lynch & Ashley Cooke - How You Been",
+    "qmax": 77.0
+   }
+  },
+  {
+   "song": "Emin - Нежная",
+   "semitones": 3,
+   "rate": 0.907,
+   "cnn_rank": 2,
+   "classical": {
+    "pred": "Emin - Нежная",
+    "qmax": 67.0
+   },
+   "hybrid@20": {
+    "pred": "Emin - Нежная",
+    "qmax": 67.0
+   },
+   "hybrid@30": {
+    "pred": "Emin - Нежная",
+    "qmax": 67.0
+   },
+   "hybrid@50": {
+    "pred": "Emin - Нежная",
+    "qmax": 67.0
+   }
+  },
+  {
+   "song": "Erika Scherlin - Do They Know It's Christmas",
+   "semitones": 3,
+   "rate": 1.008,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Erika Scherlin - Do They Know It's Christmas",
+    "qmax": 79.0
+   },
+   "hybrid@20": {
+    "pred": "Erika Scherlin - Do They Know It's Christmas",
+    "qmax": 79.0
+   },
+   "hybrid@30": {
+    "pred": "Erika Scherlin - Do They Know It's Christmas",
+    "qmax": 79.0
+   },
+   "hybrid@50": {
+    "pred": "Erika Scherlin - Do They Know It's Christmas",
+    "qmax": 79.0
+   }
+  },
+  {
+   "song": "Ernar_Aidar_Suiikti_zarym",
+   "semitones": 3,
+   "rate": 0.936,
+   "cnn_rank": 46,
+   "classical": {
+    "pred": "Saiat_Medeuov_Solai",
+    "qmax": 14.0
+   },
+   "hybrid@20": {
+    "pred": "4553_2017",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "4553_2017",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "4553_2017",
+    "qmax": 13.0
+   }
+  },
+  {
+   "song": "Ernar_Amandyq_Zalgyz_gul",
+   "semitones": 3,
+   "rate": 1.066,
+   "cnn_rank": 2,
+   "classical": {
+    "pred": "Ernar_Amandyq_Zalgyz_gul",
+    "qmax": 68.0
+   },
+   "hybrid@20": {
+    "pred": "Ernar_Amandyq_Zalgyz_gul",
+    "qmax": 68.0
+   },
+   "hybrid@30": {
+    "pred": "Ernar_Amandyq_Zalgyz_gul",
+    "qmax": 68.0
+   },
+   "hybrid@50": {
+    "pred": "Ernar_Amandyq_Zalgyz_gul",
+    "qmax": 68.0
+   }
+  },
+  {
+   "song": "Gazizxan_Sekerbekov_Sen_zetispei_turasyn_2018",
+   "semitones": -2,
+   "rate": 1.085,
+   "cnn_rank": 4,
+   "classical": {
+    "pred": "Gazizxan_Sekerbekov_Sen_zetispei_turasyn_2018",
+    "qmax": 30.0
+   },
+   "hybrid@20": {
+    "pred": "Gazizxan_Sekerbekov_Sen_zetispei_turasyn_2018",
+    "qmax": 30.0
+   },
+   "hybrid@30": {
+    "pred": "Gazizxan_Sekerbekov_Sen_zetispei_turasyn_2018",
+    "qmax": 30.0
+   },
+   "hybrid@50": {
+    "pred": "Gazizxan_Sekerbekov_Sen_zetispei_turasyn_2018",
+    "qmax": 30.0
+   }
+  },
+  {
+   "song": "Gitano - Chiquita Corazon",
+   "semitones": 3,
+   "rate": 1.062,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Gitano - Chiquita Corazon",
+    "qmax": 71.0
+   },
+   "hybrid@20": {
+    "pred": "Gitano - Chiquita Corazon",
+    "qmax": 71.0
+   },
+   "hybrid@30": {
+    "pred": "Gitano - Chiquita Corazon",
+    "qmax": 71.0
+   },
+   "hybrid@50": {
+    "pred": "Gitano - Chiquita Corazon",
+    "qmax": 71.0
+   }
+  },
+  {
+   "song": "Gov't Mule - Gonna Send You Back To Georgia",
+   "semitones": -1,
+   "rate": 0.913,
+   "cnn_rank": 2,
+   "classical": {
+    "pred": "Gov't Mule - Gonna Send You Back To Georgia",
+    "qmax": 71.0
+   },
+   "hybrid@20": {
+    "pred": "Gov't Mule - Gonna Send You Back To Georgia",
+    "qmax": 71.0
+   },
+   "hybrid@30": {
+    "pred": "Gov't Mule - Gonna Send You Back To Georgia",
+    "qmax": 71.0
+   },
+   "hybrid@50": {
+    "pred": "Gov't Mule - Gonna Send You Back To Georgia",
+    "qmax": 71.0
+   }
+  },
+  {
+   "song": "Grimes - Go",
+   "semitones": -2,
+   "rate": 1.072,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Grimes - Go",
+    "qmax": 67.0
+   },
+   "hybrid@20": {
+    "pred": "Grimes - Go",
+    "qmax": 67.0
+   },
+   "hybrid@30": {
+    "pred": "Grimes - Go",
+    "qmax": 67.0
+   },
+   "hybrid@50": {
+    "pred": "Grimes - Go",
+    "qmax": 67.0
+   }
+  },
+  {
+   "song": "HammAli And Navai - Пустите Меня На Танцпол",
+   "semitones": 3,
+   "rate": 1.014,
+   "cnn_rank": 10,
+   "classical": {
+    "pred": "HammAli And Navai - Пустите Меня На Танцпол",
+    "qmax": 24.0
+   },
+   "hybrid@20": {
+    "pred": "HammAli And Navai - Пустите Меня На Танцпол",
+    "qmax": 24.0
+   },
+   "hybrid@30": {
+    "pred": "HammAli And Navai - Пустите Меня На Танцпол",
+    "qmax": 24.0
+   },
+   "hybrid@50": {
+    "pred": "HammAli And Navai - Пустите Меня На Танцпол",
+    "qmax": 24.0
+   }
+  },
+  {
+   "song": "Joan Osborne - One Of Us",
+   "semitones": 1,
+   "rate": 0.921,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Joan Osborne - One Of Us",
+    "qmax": 80.0
+   },
+   "hybrid@20": {
+    "pred": "Joan Osborne - One Of Us",
+    "qmax": 80.0
+   },
+   "hybrid@30": {
+    "pred": "Joan Osborne - One Of Us",
+    "qmax": 80.0
+   },
+   "hybrid@50": {
+    "pred": "Joan Osborne - One Of Us",
+    "qmax": 80.0
+   }
+  },
+  {
+   "song": "Jordana Bryant - Rearview",
+   "semitones": -3,
+   "rate": 1.066,
+   "cnn_rank": 22,
+   "classical": {
+    "pred": "Jordana Bryant - Rearview",
+    "qmax": 36.0
+   },
+   "hybrid@20": {
+    "pred": "1404_2016",
+    "qmax": 11.0
+   },
+   "hybrid@30": {
+    "pred": "Jordana Bryant - Rearview",
+    "qmax": 36.0
+   },
+   "hybrid@50": {
+    "pred": "Jordana Bryant - Rearview",
+    "qmax": 36.0
+   }
+  },
+  {
+   "song": "Justin Bieber - Sorry",
+   "semitones": -2,
+   "rate": 1.02,
+   "cnn_rank": 122,
+   "classical": {
+    "pred": "Justin Bieber - Sorry",
+    "qmax": 21.0
+   },
+   "hybrid@20": {
+    "pred": "PinkPantheress feat. Zara Larsson - Stateside",
+    "qmax": 18.0
+   },
+   "hybrid@30": {
+    "pred": "PinkPantheress feat. Zara Larsson - Stateside",
+    "qmax": 18.0
+   },
+   "hybrid@50": {
+    "pred": "PinkPantheress feat. Zara Larsson - Stateside",
+    "qmax": 18.0
+   }
+  },
+  {
+   "song": "KANT - Burn (Original Mix)",
+   "semitones": -3,
+   "rate": 0.943,
+   "cnn_rank": 10,
+   "classical": {
+    "pred": "Zuldyzai_Duisenbieva_Bul_omir",
+    "qmax": 14.0
+   },
+   "hybrid@20": {
+    "pred": "Beat & Bang - Break it Down (Kroyclub Remix)",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Beat & Bang - Break it Down (Kroyclub Remix)",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Beat & Bang - Break it Down (Kroyclub Remix)",
+    "qmax": 13.0
+   }
+  },
+  {
+   "song": "KATSEYE - Gnarly",
+   "semitones": 2,
+   "rate": 1.093,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 50.0
+   },
+   "hybrid@20": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 50.0
+   },
+   "hybrid@30": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 50.0
+   },
+   "hybrid@50": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 50.0
+   }
+  },
+  {
+   "song": "Kalifarniya_Miras_Zugunusov_Qymbattym",
+   "semitones": 3,
+   "rate": 0.909,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Kalifarniya_Miras_Zugunusov_Qymbattym",
+    "qmax": 64.0
+   },
+   "hybrid@20": {
+    "pred": "Kalifarniya_Miras_Zugunusov_Qymbattym",
+    "qmax": 64.0
+   },
+   "hybrid@30": {
+    "pred": "Kalifarniya_Miras_Zugunusov_Qymbattym",
+    "qmax": 64.0
+   },
+   "hybrid@50": {
+    "pred": "Kalifarniya_Miras_Zugunusov_Qymbattym",
+    "qmax": 64.0
+   }
+  },
+  {
+   "song": "La Liga Habanera feat. Maikel Dinza - Mezcla perfecta",
+   "semitones": -2,
+   "rate": 1.081,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "La Liga Habanera feat. Maikel Dinza - Mezcla perfecta",
+    "qmax": 73.0
+   },
+   "hybrid@20": {
+    "pred": "La Liga Habanera feat. Maikel Dinza - Mezcla perfecta",
+    "qmax": 73.0
+   },
+   "hybrid@30": {
+    "pred": "La Liga Habanera feat. Maikel Dinza - Mezcla perfecta",
+    "qmax": 73.0
+   },
+   "hybrid@50": {
+    "pred": "La Liga Habanera feat. Maikel Dinza - Mezcla perfecta",
+    "qmax": 73.0
+   }
+  },
+  {
+   "song": "Lady Gaga - Abracadabra",
+   "semitones": 2,
+   "rate": 0.981,
+   "cnn_rank": 17,
+   "classical": {
+    "pred": "Lady Gaga - Abracadabra",
+    "qmax": 30.0
+   },
+   "hybrid@20": {
+    "pred": "Lady Gaga - Abracadabra",
+    "qmax": 30.0
+   },
+   "hybrid@30": {
+    "pred": "Lady Gaga - Abracadabra",
+    "qmax": 30.0
+   },
+   "hybrid@50": {
+    "pred": "Lady Gaga - Abracadabra",
+    "qmax": 30.0
+   }
+  },
+  {
+   "song": "Lady Gaga - Poker Face",
+   "semitones": -2,
+   "rate": 1.09,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Lady Gaga - Poker Face",
+    "qmax": 33.0
+   },
+   "hybrid@20": {
+    "pred": "Lady Gaga - Poker Face",
+    "qmax": 33.0
+   },
+   "hybrid@30": {
+    "pred": "Lady Gaga - Poker Face",
+    "qmax": 33.0
+   },
+   "hybrid@50": {
+    "pred": "Lady Gaga - Poker Face",
+    "qmax": 33.0
+   }
+  },
+  {
+   "song": "Lana Del Rey - Young And Beautiful (OST Великий Гэтсби)",
+   "semitones": -2,
+   "rate": 1.033,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Lana Del Rey - Young And Beautiful (OST Великий Гэтсби)",
+    "qmax": 77.0
+   },
+   "hybrid@20": {
+    "pred": "Lana Del Rey - Young And Beautiful (OST Великий Гэтсби)",
+    "qmax": 77.0
+   },
+   "hybrid@30": {
+    "pred": "Lana Del Rey - Young And Beautiful (OST Великий Гэтсби)",
+    "qmax": 77.0
+   },
+   "hybrid@50": {
+    "pred": "Lana Del Rey - Young And Beautiful (OST Великий Гэтсби)",
+    "qmax": 77.0
+   }
+  },
+  {
+   "song": "Laurie Torres - Grace 2",
+   "semitones": -1,
+   "rate": 0.983,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Laurie Torres - Grace 2",
+    "qmax": 81.0
+   },
+   "hybrid@20": {
+    "pred": "Laurie Torres - Grace 2",
+    "qmax": 81.0
+   },
+   "hybrid@30": {
+    "pred": "Laurie Torres - Grace 2",
+    "qmax": 81.0
+   },
+   "hybrid@50": {
+    "pred": "Laurie Torres - Grace 2",
+    "qmax": 81.0
+   }
+  },
+  {
+   "song": "Lounge All Stars - White Christmas",
+   "semitones": 2,
+   "rate": 0.98,
+   "cnn_rank": 4,
+   "classical": {
+    "pred": "Lounge All Stars - White Christmas",
+    "qmax": 53.0
+   },
+   "hybrid@20": {
+    "pred": "Lounge All Stars - White Christmas",
+    "qmax": 53.0
+   },
+   "hybrid@30": {
+    "pred": "Lounge All Stars - White Christmas",
+    "qmax": 53.0
+   },
+   "hybrid@50": {
+    "pred": "Lounge All Stars - White Christmas",
+    "qmax": 53.0
+   }
+  },
+  {
+   "song": "MYNBAY_Ozgeer",
+   "semitones": 2,
+   "rate": 1.054,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "MYNBAY_Ozgeer",
+    "qmax": 69.0
+   },
+   "hybrid@20": {
+    "pred": "MYNBAY_Ozgeer",
+    "qmax": 69.0
+   },
+   "hybrid@30": {
+    "pred": "MYNBAY_Ozgeer",
+    "qmax": 69.0
+   },
+   "hybrid@50": {
+    "pred": "MYNBAY_Ozgeer",
+    "qmax": 69.0
+   }
+  },
+  {
+   "song": "Madina_Saduaqasova_Ozdi_ozinmen_bol",
+   "semitones": -2,
+   "rate": 0.938,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Madina_Saduaqasova_Ozdi_ozinmen_bol",
+    "qmax": 55.0
+   },
+   "hybrid@20": {
+    "pred": "Madina_Saduaqasova_Ozdi_ozinmen_bol",
+    "qmax": 55.0
+   },
+   "hybrid@30": {
+    "pred": "Madina_Saduaqasova_Ozdi_ozinmen_bol",
+    "qmax": 55.0
+   },
+   "hybrid@50": {
+    "pred": "Madina_Saduaqasova_Ozdi_ozinmen_bol",
+    "qmax": 55.0
+   }
+  },
+  {
+   "song": "Madina_Saduaqasova_Suigen_zurek",
+   "semitones": 2,
+   "rate": 0.921,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Madina_Saduaqasova_Suigen_zurek",
+    "qmax": 80.0
+   },
+   "hybrid@20": {
+    "pred": "Madina_Saduaqasova_Suigen_zurek",
+    "qmax": 80.0
+   },
+   "hybrid@30": {
+    "pred": "Madina_Saduaqasova_Suigen_zurek",
+    "qmax": 80.0
+   },
+   "hybrid@50": {
+    "pred": "Madina_Saduaqasova_Suigen_zurek",
+    "qmax": 80.0
+   }
+  },
+  {
+   "song": "Makpal_Isabekova_Onaldyn",
+   "semitones": -3,
+   "rate": 1.074,
+   "cnn_rank": 18,
+   "classical": {
+    "pred": "Makpal_Isabekova_Onaldyn",
+    "qmax": 48.0
+   },
+   "hybrid@20": {
+    "pred": "Makpal_Isabekova_Onaldyn",
+    "qmax": 48.0
+   },
+   "hybrid@30": {
+    "pred": "Makpal_Isabekova_Onaldyn",
+    "qmax": 48.0
+   },
+   "hybrid@50": {
+    "pred": "Makpal_Isabekova_Onaldyn",
+    "qmax": 48.0
+   }
+  },
+  {
+   "song": "Mark_rod - Жизнь – театр",
+   "semitones": 3,
+   "rate": 1.056,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Mark_rod - Жизнь – театр",
+    "qmax": 75.0
+   },
+   "hybrid@20": {
+    "pred": "Mark_rod - Жизнь – театр",
+    "qmax": 75.0
+   },
+   "hybrid@30": {
+    "pred": "Mark_rod - Жизнь – театр",
+    "qmax": 75.0
+   },
+   "hybrid@50": {
+    "pred": "Mark_rod - Жизнь – театр",
+    "qmax": 75.0
+   }
+  },
+  {
+   "song": "Maroon 5 - Animals",
+   "semitones": -3,
+   "rate": 1.009,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Maroon 5 - Animals",
+    "qmax": 40.0
+   },
+   "hybrid@20": {
+    "pred": "Maroon 5 - Animals",
+    "qmax": 40.0
+   },
+   "hybrid@30": {
+    "pred": "Maroon 5 - Animals",
+    "qmax": 40.0
+   },
+   "hybrid@50": {
+    "pred": "Maroon 5 - Animals",
+    "qmax": 40.0
+   }
+  },
+  {
+   "song": "Masala Quartet - Im Ahava",
+   "semitones": -3,
+   "rate": 1.029,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Masala Quartet - Im Ahava",
+    "qmax": 71.0
+   },
+   "hybrid@20": {
+    "pred": "Masala Quartet - Im Ahava",
+    "qmax": 71.0
+   },
+   "hybrid@30": {
+    "pred": "Masala Quartet - Im Ahava",
+    "qmax": 71.0
+   },
+   "hybrid@50": {
+    "pred": "Masala Quartet - Im Ahava",
+    "qmax": 71.0
+   }
+  },
+  {
+   "song": "Melania - What A Wonderful World",
+   "semitones": 3,
+   "rate": 1.001,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Melania - What A Wonderful World",
+    "qmax": 79.0
+   },
+   "hybrid@20": {
+    "pred": "Melania - What A Wonderful World",
+    "qmax": 79.0
+   },
+   "hybrid@30": {
+    "pred": "Melania - What A Wonderful World",
+    "qmax": 79.0
+   },
+   "hybrid@50": {
+    "pred": "Melania - What A Wonderful World",
+    "qmax": 79.0
+   }
+  },
+  {
+   "song": "Michael Burks - Strange Feeling",
+   "semitones": -3,
+   "rate": 1.083,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Michael Burks - Strange Feeling",
+    "qmax": 67.0
+   },
+   "hybrid@20": {
+    "pred": "Michael Burks - Strange Feeling",
+    "qmax": 67.0
+   },
+   "hybrid@30": {
+    "pred": "Michael Burks - Strange Feeling",
+    "qmax": 67.0
+   },
+   "hybrid@50": {
+    "pred": "Michael Burks - Strange Feeling",
+    "qmax": 67.0
+   }
+  },
+  {
+   "song": "Michael Jackson - They Don't Care About Us",
+   "semitones": -2,
+   "rate": 1.071,
+   "cnn_rank": 86,
+   "classical": {
+    "pred": "Michael Jackson - They Don't Care About Us",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "El Gran Combo - La Muerte (Salsa Remix)",
+    "qmax": 10.0
+   },
+   "hybrid@30": {
+    "pred": "El Gran Combo - La Muerte (Salsa Remix)",
+    "qmax": 10.0
+   },
+   "hybrid@50": {
+    "pred": "Мот feat. Zivert - Паруса",
+    "qmax": 12.0
+   }
+  },
+  {
+   "song": "Miras_Zugunusov_BAQYT",
+   "semitones": -3,
+   "rate": 1.063,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Miras_Zugunusov_BAQYT",
+    "qmax": 74.0
+   },
+   "hybrid@20": {
+    "pred": "Miras_Zugunusov_BAQYT",
+    "qmax": 74.0
+   },
+   "hybrid@30": {
+    "pred": "Miras_Zugunusov_BAQYT",
+    "qmax": 74.0
+   },
+   "hybrid@50": {
+    "pred": "Miras_Zugunusov_BAQYT",
+    "qmax": 74.0
+   }
+  },
+  {
+   "song": "Miras_Zugunusov_Tungi_qala",
+   "semitones": 3,
+   "rate": 0.965,
+   "cnn_rank": 31,
+   "classical": {
+    "pred": "Топольников Оркестр - Люси",
+    "qmax": 19.0
+   },
+   "hybrid@20": {
+    "pred": "Maroon 5 - This Love",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Maroon 5 - This Love",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Emin - Нежная",
+    "qmax": 14.0
+   }
+  },
+  {
+   "song": "MiyaGi & Andy Panda - Minor",
+   "semitones": -1,
+   "rate": 1.025,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "MiyaGi & Andy Panda - Minor",
+    "qmax": 64.0
+   },
+   "hybrid@20": {
+    "pred": "MiyaGi & Andy Panda - Minor",
+    "qmax": 64.0
+   },
+   "hybrid@30": {
+    "pred": "MiyaGi & Andy Panda - Minor",
+    "qmax": 64.0
+   },
+   "hybrid@50": {
+    "pred": "MiyaGi & Andy Panda - Minor",
+    "qmax": 64.0
+   }
+  },
+  {
+   "song": "Nicki Minaj feat. Christopher S & Mike Candys - Starships (Dj Kirillich Mashup)",
+   "semitones": -1,
+   "rate": 0.995,
+   "cnn_rank": 49,
+   "classical": {
+    "pred": "DJ Snake feat. Justin Bieber - Let Me Love You",
+    "qmax": 17.0
+   },
+   "hybrid@20": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Adele - Rolling In The Deep",
+    "qmax": 17.0
+   }
+  },
+  {
+   "song": "Nico - Round Midnight",
+   "semitones": -2,
+   "rate": 0.936,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Nico - Round Midnight",
+    "qmax": 78.0
+   },
+   "hybrid@20": {
+    "pred": "Nico - Round Midnight",
+    "qmax": 78.0
+   },
+   "hybrid@30": {
+    "pred": "Nico - Round Midnight",
+    "qmax": 78.0
+   },
+   "hybrid@50": {
+    "pred": "Nico - Round Midnight",
+    "qmax": 78.0
+   }
+  },
+  {
+   "song": "Nurbullin_Sen_18_edin",
+   "semitones": -2,
+   "rate": 1.028,
+   "cnn_rank": 269,
+   "classical": {
+    "pred": "Duman_Sagynyp_ulgerdim",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "Zhanar_Dugalova_Uaiymdama",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "AURORA — Nod-Krai (www.lightaudio.ru)",
+    "qmax": 15.0
+   },
+   "hybrid@50": {
+    "pred": "AURORA — Nod-Krai (www.lightaudio.ru)",
+    "qmax": 15.0
+   }
+  },
+  {
+   "song": "Qairat_Nurtas_Gazizxan_Sekerbekov_Bota_kozderin_2016",
+   "semitones": 2,
+   "rate": 1.086,
+   "cnn_rank": 2,
+   "classical": {
+    "pred": "Qairat_Nurtas_Gazizxan_Sekerbekov_Bota_kozderin_2016",
+    "qmax": 56.0
+   },
+   "hybrid@20": {
+    "pred": "Qairat_Nurtas_Gazizxan_Sekerbekov_Bota_kozderin_2016",
+    "qmax": 56.0
+   },
+   "hybrid@30": {
+    "pred": "Qairat_Nurtas_Gazizxan_Sekerbekov_Bota_kozderin_2016",
+    "qmax": 56.0
+   },
+   "hybrid@50": {
+    "pred": "Qairat_Nurtas_Gazizxan_Sekerbekov_Bota_kozderin_2016",
+    "qmax": 56.0
+   }
+  },
+  {
+   "song": "Qanat_Umbetov_Aliia_Abiken_Menin_altynym",
+   "semitones": -2,
+   "rate": 1.042,
+   "cnn_rank": 15,
+   "classical": {
+    "pred": "Qanat_Umbetov_Aliia_Abiken_Menin_altynym",
+    "qmax": 23.0
+   },
+   "hybrid@20": {
+    "pred": "Qanat_Umbetov_Aliia_Abiken_Menin_altynym",
+    "qmax": 23.0
+   },
+   "hybrid@30": {
+    "pred": "Qanat_Umbetov_Aliia_Abiken_Menin_altynym",
+    "qmax": 23.0
+   },
+   "hybrid@50": {
+    "pred": "Qanat_Umbetov_Aliia_Abiken_Menin_altynym",
+    "qmax": 23.0
+   }
+  },
+  {
+   "song": "Qap-Qara - 6ellucci",
+   "semitones": 3,
+   "rate": 0.999,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Qap-Qara - 6ellucci",
+    "qmax": 39.0
+   },
+   "hybrid@20": {
+    "pred": "Qap-Qara - 6ellucci",
+    "qmax": 39.0
+   },
+   "hybrid@30": {
+    "pred": "Qap-Qara - 6ellucci",
+    "qmax": 39.0
+   },
+   "hybrid@50": {
+    "pred": "Qap-Qara - 6ellucci",
+    "qmax": 39.0
+   }
+  },
+  {
+   "song": "RAYE - Where Is My Husband!",
+   "semitones": -1,
+   "rate": 0.994,
+   "cnn_rank": 6,
+   "classical": {
+    "pred": "RAYE - Where Is My Husband!",
+    "qmax": 29.0
+   },
+   "hybrid@20": {
+    "pred": "RAYE - Where Is My Husband!",
+    "qmax": 29.0
+   },
+   "hybrid@30": {
+    "pred": "RAYE - Where Is My Husband!",
+    "qmax": 29.0
+   },
+   "hybrid@50": {
+    "pred": "RAYE - Where Is My Husband!",
+    "qmax": 29.0
+   }
+  },
+  {
+   "song": "Roza_Alqoza_Iygyna_suiep_edim_basymdy",
+   "semitones": -1,
+   "rate": 0.957,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Roza_Alqoza_Iygyna_suiep_edim_basymdy",
+    "qmax": 62.0
+   },
+   "hybrid@20": {
+    "pred": "Roza_Alqoza_Iygyna_suiep_edim_basymdy",
+    "qmax": 62.0
+   },
+   "hybrid@30": {
+    "pred": "Roza_Alqoza_Iygyna_suiep_edim_basymdy",
+    "qmax": 62.0
+   },
+   "hybrid@50": {
+    "pred": "Roza_Alqoza_Iygyna_suiep_edim_basymdy",
+    "qmax": 62.0
+   }
+  },
+  {
+   "song": "Roza_Alqoza_Moldir_Muqanova_Baqyttymyn_men",
+   "semitones": -1,
+   "rate": 0.987,
+   "cnn_rank": 3,
+   "classical": {
+    "pred": "Roza_Alqoza_Moldir_Muqanova_Baqyttymyn_men",
+    "qmax": 27.0
+   },
+   "hybrid@20": {
+    "pred": "Roza_Alqoza_Moldir_Muqanova_Baqyttymyn_men",
+    "qmax": 27.0
+   },
+   "hybrid@30": {
+    "pred": "Roza_Alqoza_Moldir_Muqanova_Baqyttymyn_men",
+    "qmax": 27.0
+   },
+   "hybrid@50": {
+    "pred": "Roza_Alqoza_Moldir_Muqanova_Baqyttymyn_men",
+    "qmax": 27.0
+   }
+  },
+  {
+   "song": "Rumi & Jinu & EJAE & Andrew Choi & KPop Demon Hunters Cast - Free",
+   "semitones": 2,
+   "rate": 0.95,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Rumi & Jinu & EJAE & Andrew Choi & KPop Demon Hunters Cast - Free",
+    "qmax": 80.0
+   },
+   "hybrid@20": {
+    "pred": "Rumi & Jinu & EJAE & Andrew Choi & KPop Demon Hunters Cast - Free",
+    "qmax": 80.0
+   },
+   "hybrid@30": {
+    "pred": "Rumi & Jinu & EJAE & Andrew Choi & KPop Demon Hunters Cast - Free",
+    "qmax": 80.0
+   },
+   "hybrid@50": {
+    "pred": "Rumi & Jinu & EJAE & Andrew Choi & KPop Demon Hunters Cast - Free",
+    "qmax": 80.0
+   }
+  },
+  {
+   "song": "Sadraddin_Andro_Radost",
+   "semitones": 3,
+   "rate": 1.085,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Sadraddin_Andro_Radost",
+    "qmax": 73.0
+   },
+   "hybrid@20": {
+    "pred": "Sadraddin_Andro_Radost",
+    "qmax": 73.0
+   },
+   "hybrid@30": {
+    "pred": "Sadraddin_Andro_Radost",
+    "qmax": 73.0
+   },
+   "hybrid@50": {
+    "pred": "Sadraddin_Andro_Radost",
+    "qmax": 73.0
+   }
+  },
+  {
+   "song": "Saiat_Medeuov_Xansaiymym",
+   "semitones": -3,
+   "rate": 1.03,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Saiat_Medeuov_Xansaiymym",
+    "qmax": 77.0
+   },
+   "hybrid@20": {
+    "pred": "Saiat_Medeuov_Xansaiymym",
+    "qmax": 77.0
+   },
+   "hybrid@30": {
+    "pred": "Saiat_Medeuov_Xansaiymym",
+    "qmax": 77.0
+   },
+   "hybrid@50": {
+    "pred": "Saiat_Medeuov_Xansaiymym",
+    "qmax": 77.0
+   }
+  },
+  {
+   "song": "Serik_Ibragimov_Guldengen_Zanaqorgan_2018",
+   "semitones": 1,
+   "rate": 1.024,
+   "cnn_rank": 15,
+   "classical": {
+    "pred": "Serik_Ibragimov_Guldengen_Zanaqorgan_2018",
+    "qmax": 52.0
+   },
+   "hybrid@20": {
+    "pred": "Serik_Ibragimov_Guldengen_Zanaqorgan_2018",
+    "qmax": 52.0
+   },
+   "hybrid@30": {
+    "pred": "Serik_Ibragimov_Guldengen_Zanaqorgan_2018",
+    "qmax": 52.0
+   },
+   "hybrid@50": {
+    "pred": "Serik_Ibragimov_Guldengen_Zanaqorgan_2018",
+    "qmax": 52.0
+   }
+  },
+  {
+   "song": "Serik_Ibragimov_Janbo",
+   "semitones": -1,
+   "rate": 0.906,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Serik_Ibragimov_Janbo",
+    "qmax": 80.0
+   },
+   "hybrid@20": {
+    "pred": "Serik_Ibragimov_Janbo",
+    "qmax": 80.0
+   },
+   "hybrid@30": {
+    "pred": "Serik_Ibragimov_Janbo",
+    "qmax": 80.0
+   },
+   "hybrid@50": {
+    "pred": "Serik_Ibragimov_Janbo",
+    "qmax": 80.0
+   }
+  },
+  {
+   "song": "Shakira - Whenever Wherever",
+   "semitones": 1,
+   "rate": 0.943,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Shakira - Whenever Wherever",
+    "qmax": 63.0
+   },
+   "hybrid@20": {
+    "pred": "Shakira - Whenever Wherever",
+    "qmax": 63.0
+   },
+   "hybrid@30": {
+    "pred": "Shakira - Whenever Wherever",
+    "qmax": 63.0
+   },
+   "hybrid@50": {
+    "pred": "Shakira - Whenever Wherever",
+    "qmax": 63.0
+   }
+  },
+  {
+   "song": "The Weeknd - Blinding Lights",
+   "semitones": 3,
+   "rate": 1.05,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "The Weeknd - Blinding Lights",
+    "qmax": 54.0
+   },
+   "hybrid@20": {
+    "pred": "The Weeknd - Blinding Lights",
+    "qmax": 54.0
+   },
+   "hybrid@30": {
+    "pred": "The Weeknd - Blinding Lights",
+    "qmax": 54.0
+   },
+   "hybrid@50": {
+    "pred": "The Weeknd - Blinding Lights",
+    "qmax": 54.0
+   }
+  },
+  {
+   "song": "The Weeknd - The Hills",
+   "semitones": 1,
+   "rate": 1.062,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "The Weeknd - The Hills",
+    "qmax": 69.0
+   },
+   "hybrid@20": {
+    "pred": "The Weeknd - The Hills",
+    "qmax": 69.0
+   },
+   "hybrid@30": {
+    "pred": "The Weeknd - The Hills",
+    "qmax": 69.0
+   },
+   "hybrid@50": {
+    "pred": "The Weeknd - The Hills",
+    "qmax": 69.0
+   }
+  },
+  {
+   "song": "Three Days Grace - Expectations",
+   "semitones": 2,
+   "rate": 0.992,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Three Days Grace - Expectations",
+    "qmax": 73.0
+   },
+   "hybrid@20": {
+    "pred": "Three Days Grace - Expectations",
+    "qmax": 73.0
+   },
+   "hybrid@30": {
+    "pred": "Three Days Grace - Expectations",
+    "qmax": 73.0
+   },
+   "hybrid@50": {
+    "pred": "Three Days Grace - Expectations",
+    "qmax": 73.0
+   }
+  },
+  {
+   "song": "Three Days Grace - Happiness",
+   "semitones": -2,
+   "rate": 1.06,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Three Days Grace - Happiness",
+    "qmax": 66.0
+   },
+   "hybrid@20": {
+    "pred": "Three Days Grace - Happiness",
+    "qmax": 66.0
+   },
+   "hybrid@30": {
+    "pred": "Three Days Grace - Happiness",
+    "qmax": 66.0
+   },
+   "hybrid@50": {
+    "pred": "Three Days Grace - Happiness",
+    "qmax": 66.0
+   }
+  },
+  {
+   "song": "Toregali_Toreali_Baiqonyr",
+   "semitones": -1,
+   "rate": 1.047,
+   "cnn_rank": 16,
+   "classical": {
+    "pred": "Toregali_Toreali_Baiqonyr",
+    "qmax": 39.0
+   },
+   "hybrid@20": {
+    "pred": "Toregali_Toreali_Baiqonyr",
+    "qmax": 39.0
+   },
+   "hybrid@30": {
+    "pred": "Toregali_Toreali_Baiqonyr",
+    "qmax": 39.0
+   },
+   "hybrid@50": {
+    "pred": "Toregali_Toreali_Baiqonyr",
+    "qmax": 39.0
+   }
+  },
+  {
+   "song": "Yes Man - Going Down",
+   "semitones": 2,
+   "rate": 1.092,
+   "cnn_rank": 2,
+   "classical": {
+    "pred": "Yes Man - Going Down",
+    "qmax": 45.0
+   },
+   "hybrid@20": {
+    "pred": "Yes Man - Going Down",
+    "qmax": 45.0
+   },
+   "hybrid@30": {
+    "pred": "Yes Man - Going Down",
+    "qmax": 45.0
+   },
+   "hybrid@50": {
+    "pred": "Yes Man - Going Down",
+    "qmax": 45.0
+   }
+  },
+  {
+   "song": "Yungblud & Halsey feat. Travis Barker - 11 Minutes",
+   "semitones": 1,
+   "rate": 0.933,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Yungblud & Halsey feat. Travis Barker - 11 Minutes",
+    "qmax": 69.0
+   },
+   "hybrid@20": {
+    "pred": "Yungblud & Halsey feat. Travis Barker - 11 Minutes",
+    "qmax": 69.0
+   },
+   "hybrid@30": {
+    "pred": "Yungblud & Halsey feat. Travis Barker - 11 Minutes",
+    "qmax": 69.0
+   },
+   "hybrid@50": {
+    "pred": "Yungblud & Halsey feat. Travis Barker - 11 Minutes",
+    "qmax": 69.0
+   }
+  },
+  {
+   "song": "Zara Larsson - Lush Life",
+   "semitones": -1,
+   "rate": 1.073,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Zara Larsson - Lush Life",
+    "qmax": 58.0
+   },
+   "hybrid@20": {
+    "pred": "Zara Larsson - Lush Life",
+    "qmax": 58.0
+   },
+   "hybrid@30": {
+    "pred": "Zara Larsson - Lush Life",
+    "qmax": 58.0
+   },
+   "hybrid@50": {
+    "pred": "Zara Larsson - Lush Life",
+    "qmax": 58.0
+   }
+  },
+  {
+   "song": "Zazira_Baiyrbekova_Aldi_Aldi",
+   "semitones": 2,
+   "rate": 0.964,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Zazira_Baiyrbekova_Aldi_Aldi",
+    "qmax": 80.0
+   },
+   "hybrid@20": {
+    "pred": "Zazira_Baiyrbekova_Aldi_Aldi",
+    "qmax": 80.0
+   },
+   "hybrid@30": {
+    "pred": "Zazira_Baiyrbekova_Aldi_Aldi",
+    "qmax": 80.0
+   },
+   "hybrid@50": {
+    "pred": "Zazira_Baiyrbekova_Aldi_Aldi",
+    "qmax": 80.0
+   }
+  },
+  {
+   "song": "Zazira_Baiyrbekova_Qazaq_Aruy",
+   "semitones": -1,
+   "rate": 1.053,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Zazira_Baiyrbekova_Qazaq_Aruy",
+    "qmax": 75.0
+   },
+   "hybrid@20": {
+    "pred": "Zazira_Baiyrbekova_Qazaq_Aruy",
+    "qmax": 75.0
+   },
+   "hybrid@30": {
+    "pred": "Zazira_Baiyrbekova_Qazaq_Aruy",
+    "qmax": 75.0
+   },
+   "hybrid@50": {
+    "pred": "Zazira_Baiyrbekova_Qazaq_Aruy",
+    "qmax": 75.0
+   }
+  },
+  {
+   "song": "Zubanys_Zeksenuly_Qazaqstanym",
+   "semitones": -2,
+   "rate": 1.016,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Zubanys_Zeksenuly_Qazaqstanym",
+    "qmax": 78.0
+   },
+   "hybrid@20": {
+    "pred": "Zubanys_Zeksenuly_Qazaqstanym",
+    "qmax": 78.0
+   },
+   "hybrid@30": {
+    "pred": "Zubanys_Zeksenuly_Qazaqstanym",
+    "qmax": 78.0
+   },
+   "hybrid@50": {
+    "pred": "Zubanys_Zeksenuly_Qazaqstanym",
+    "qmax": 78.0
+   }
+  },
+  {
+   "song": "Zubanys_Zeksenuly_feat_D_Nuraxmet_Adasyp_qalma",
+   "semitones": -3,
+   "rate": 0.91,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Zubanys_Zeksenuly_feat_D_Nuraxmet_Adasyp_qalma",
+    "qmax": 80.0
+   },
+   "hybrid@20": {
+    "pred": "Zubanys_Zeksenuly_feat_D_Nuraxmet_Adasyp_qalma",
+    "qmax": 80.0
+   },
+   "hybrid@30": {
+    "pred": "Zubanys_Zeksenuly_feat_D_Nuraxmet_Adasyp_qalma",
+    "qmax": 80.0
+   },
+   "hybrid@50": {
+    "pred": "Zubanys_Zeksenuly_feat_D_Nuraxmet_Adasyp_qalma",
+    "qmax": 80.0
+   }
+  },
+  {
+   "song": "Анасы жоқ адамдар - Үкітай Ерниязов",
+   "semitones": -3,
+   "rate": 1.011,
+   "cnn_rank": 2,
+   "classical": {
+    "pred": "Анасы жоқ адамдар - Үкітай Ерниязов",
+    "qmax": 78.0
+   },
+   "hybrid@20": {
+    "pred": "Ukitai_Erniiazov_Anasy_zoq_adamdar",
+    "qmax": 78.0
+   },
+   "hybrid@30": {
+    "pred": "Ukitai_Erniiazov_Anasy_zoq_adamdar",
+    "qmax": 78.0
+   },
+   "hybrid@50": {
+    "pred": "Ukitai_Erniiazov_Anasy_zoq_adamdar",
+    "qmax": 78.0
+   }
+  },
+  {
+   "song": "Анна Немченко - Танцпол везде",
+   "semitones": -1,
+   "rate": 0.952,
+   "cnn_rank": 38,
+   "classical": {
+    "pred": "Анна Немченко - Танцпол везде",
+    "qmax": 28.0
+   },
+   "hybrid@20": {
+    "pred": "El Gran Combo - La Muerte (Salsa Remix)",
+    "qmax": 17.0
+   },
+   "hybrid@30": {
+    "pred": "El Gran Combo - La Muerte (Salsa Remix)",
+    "qmax": 17.0
+   },
+   "hybrid@50": {
+    "pred": "Анна Немченко - Танцпол везде",
+    "qmax": 28.0
+   }
+  },
+  {
+   "song": "Досым бар менің Ақтауда - Рахымжан Жақайым",
+   "semitones": -2,
+   "rate": 1.015,
+   "cnn_rank": 5,
+   "classical": {
+    "pred": "Turar_B_NDA_OZINE_SEN",
+    "qmax": 15.0
+   },
+   "hybrid@20": {
+    "pred": "КешYOU - Қазақ Қыздары",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "КешYOU - Қазақ Қыздары",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "КешYOU - Қазақ Қыздары",
+    "qmax": 12.0
+   }
+  },
+  {
+   "song": "ЕГОР КРИД — Надо ли (www.lightaudio.ru)",
+   "semitones": 2,
+   "rate": 1.079,
+   "cnn_rank": 2,
+   "classical": {
+    "pred": "ЕГОР КРИД — Надо ли (www.lightaudio.ru)",
+    "qmax": 73.0
+   },
+   "hybrid@20": {
+    "pred": "ЕГОР КРИД — Надо ли (www.lightaudio.ru)",
+    "qmax": 73.0
+   },
+   "hybrid@30": {
+    "pred": "ЕГОР КРИД — Надо ли (www.lightaudio.ru)",
+    "qmax": 73.0
+   },
+   "hybrid@50": {
+    "pred": "ЕГОР КРИД — Надо ли (www.lightaudio.ru)",
+    "qmax": 73.0
+   }
+  },
+  {
+   "song": "Егор Крид — Будильник (willmusic.ru) (www.lightaudio.ru)",
+   "semitones": 3,
+   "rate": 0.976,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Егор Крид — Будильник (willmusic.ru) (www.lightaudio.ru)",
+    "qmax": 47.0
+   },
+   "hybrid@20": {
+    "pred": "Егор Крид — Будильник (willmusic.ru) (www.lightaudio.ru)",
+    "qmax": 47.0
+   },
+   "hybrid@30": {
+    "pred": "Егор Крид — Будильник (willmusic.ru) (www.lightaudio.ru)",
+    "qmax": 47.0
+   },
+   "hybrid@50": {
+    "pred": "Егор Крид — Будильник (willmusic.ru) (www.lightaudio.ru)",
+    "qmax": 47.0
+   }
+  },
+  {
+   "song": "Есте сақта - Nurzhan Kermenbayev",
+   "semitones": -2,
+   "rate": 1.029,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Есте сақта - Nurzhan Kermenbayev",
+    "qmax": 77.0
+   },
+   "hybrid@20": {
+    "pred": "Есте сақта - Nurzhan Kermenbayev",
+    "qmax": 77.0
+   },
+   "hybrid@30": {
+    "pred": "Есте сақта - Nurzhan Kermenbayev",
+    "qmax": 77.0
+   },
+   "hybrid@50": {
+    "pred": "Есте сақта - Nurzhan Kermenbayev",
+    "qmax": 77.0
+   }
+  },
+  {
+   "song": "Жылайды жапырақ (жаңа нұсқа) (2015) - Aikerim Kalaubaeva",
+   "semitones": 1,
+   "rate": 1.097,
+   "cnn_rank": 8,
+   "classical": {
+    "pred": "Doctor Werewolf - Just Go",
+    "qmax": 13.0
+   },
+   "hybrid@20": {
+    "pred": "Next of Kin - Dimestore Jesus",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "Next of Kin - Dimestore Jesus",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "Doctor Werewolf - Just Go",
+    "qmax": 13.0
+   }
+  },
+  {
+   "song": "КешYOU - Ризамын",
+   "semitones": 3,
+   "rate": 0.957,
+   "cnn_rank": 6,
+   "classical": {
+    "pred": "Doctor Werewolf - Just Go",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "KATSEYE - Debut",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "KATSEYE - Debut",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Madison Beer - Dead",
+    "qmax": 19.0
+   }
+  },
+  {
+   "song": "Көреалмайтындар - Мұхтар Түнқатар",
+   "semitones": -1,
+   "rate": 0.936,
+   "cnn_rank": 6,
+   "classical": {
+    "pred": "AURORA — Nod-Krai Main Theme (Genshin Impact) (www.lightaudio.ru)",
+    "qmax": 19.0
+   },
+   "hybrid@20": {
+    "pred": "3742_2017",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "3742_2017",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "3742_2017",
+    "qmax": 13.0
+   }
+  },
+  {
+   "song": "Лесьяр - Овсень",
+   "semitones": 1,
+   "rate": 0.947,
+   "cnn_rank": 2,
+   "classical": {
+    "pred": "Лесьяр - Овсень",
+    "qmax": 76.0
+   },
+   "hybrid@20": {
+    "pred": "Лесьяр - Овсень",
+    "qmax": 76.0
+   },
+   "hybrid@30": {
+    "pred": "Лесьяр - Овсень",
+    "qmax": 76.0
+   },
+   "hybrid@50": {
+    "pred": "Лесьяр - Овсень",
+    "qmax": 76.0
+   }
+  },
+  {
+   "song": "Ләйләм менің - Әбдіжаппар Әлқожа",
+   "semitones": 3,
+   "rate": 1.004,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Ләйләм менің - Әбдіжаппар Әлқожа",
+    "qmax": 79.0
+   },
+   "hybrid@20": {
+    "pred": "Ләйләм менің - Әбдіжаппар Әлқожа",
+    "qmax": 79.0
+   },
+   "hybrid@30": {
+    "pred": "Ләйләм менің - Әбдіжаппар Әлқожа",
+    "qmax": 79.0
+   },
+   "hybrid@50": {
+    "pred": "Ләйләм менің - Әбдіжаппар Әлқожа",
+    "qmax": 79.0
+   }
+  },
+  {
+   "song": "Николай Басков & Михаил Казаков - Oh meschina! Tu che a Dio spiegasti l'ali (Lucia di Lammermoor)",
+   "semitones": 2,
+   "rate": 0.926,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Николай Басков & Михаил Казаков - Oh meschina! Tu che a Dio spiegasti l'ali (Lucia di Lammermoor)",
+    "qmax": 80.0
+   },
+   "hybrid@20": {
+    "pred": "Николай Басков & Михаил Казаков - Oh meschina! Tu che a Dio spiegasti l'ali (Lucia di Lammermoor)",
+    "qmax": 80.0
+   },
+   "hybrid@30": {
+    "pred": "Николай Басков & Михаил Казаков - Oh meschina! Tu che a Dio spiegasti l'ali (Lucia di Lammermoor)",
+    "qmax": 80.0
+   },
+   "hybrid@50": {
+    "pred": "Николай Басков & Михаил Казаков - Oh meschina! Tu che a Dio spiegasti l'ali (Lucia di Lammermoor)",
+    "qmax": 80.0
+   }
+  },
+  {
+   "song": "Нюша - Выше",
+   "semitones": -3,
+   "rate": 0.906,
+   "cnn_rank": 21,
+   "classical": {
+    "pred": "Dilnaz_Axmadieva_feat_Makpal_Isabekova_Qimadyn",
+    "qmax": 14.0
+   },
+   "hybrid@20": {
+    "pred": "Yenlik_Miras_Zugunusov_ZAQ_Sapar_AteM_Aqsunkar_JOL",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "Yenlik_Miras_Zugunusov_ZAQ_Sapar_AteM_Aqsunkar_JOL",
+    "qmax": 15.0
+   },
+   "hybrid@50": {
+    "pred": "Yenlik_Miras_Zugunusov_ZAQ_Sapar_AteM_Aqsunkar_JOL",
+    "qmax": 15.0
+   }
+  },
+  {
+   "song": "Сенсің - Gazizkhan Shekerbekov, Бота Алимхан",
+   "semitones": 2,
+   "rate": 1.037,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "Сенсің - Gazizkhan Shekerbekov, Бота Алимхан",
+    "qmax": 68.0
+   },
+   "hybrid@20": {
+    "pred": "Сенсің - Gazizkhan Shekerbekov, Бота Алимхан",
+    "qmax": 68.0
+   },
+   "hybrid@30": {
+    "pred": "Сенсің - Gazizkhan Shekerbekov, Бота Алимхан",
+    "qmax": 68.0
+   },
+   "hybrid@50": {
+    "pred": "Сенсің - Gazizkhan Shekerbekov, Бота Алимхан",
+    "qmax": 68.0
+   }
+  },
+  {
+   "song": "Қолымнан ұста - RAMANTAY, BAKONAY",
+   "semitones": 1,
+   "rate": 0.919,
+   "cnn_rank": 1,
+   "classical": {
+    "pred": "RAMANTAY_BAKONAY_Qolymnan_usta",
+    "qmax": 80.0
+   },
+   "hybrid@20": {
+    "pred": "Қолымнан ұста - RAMANTAY, BAKONAY",
+    "qmax": 80.0
+   },
+   "hybrid@30": {
+    "pred": "Қолымнан ұста - RAMANTAY, BAKONAY",
+    "qmax": 80.0
+   },
+   "hybrid@50": {
+    "pred": "Қолымнан ұста - RAMANTAY, BAKONAY",
+    "qmax": 80.0
+   }
+  }
+ ],
+ "neg": [
+  {
+   "file": "blues.00072.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Aziia_Qanay_Aisanam_menin",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "Николай Басков - Recitar! Vesti la giubba (Pagliacci)",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "Николай Басков - Recitar! Vesti la giubba (Pagliacci)",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "Николай Басков - Recitar! Vesti la giubba (Pagliacci)",
+    "qmax": 12.0
+   }
+  },
+  {
+   "file": "blues.00028.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Puerto - DARICORN",
+    "qmax": 13.0
+   },
+   "hybrid@20": {
+    "pred": "Speakin' 4 - Jingle Bells",
+    "qmax": 11.0
+   },
+   "hybrid@30": {
+    "pred": "Speakin' 4 - Jingle Bells",
+    "qmax": 11.0
+   },
+   "hybrid@50": {
+    "pred": "Speakin' 4 - Jingle Bells",
+    "qmax": 11.0
+   }
+  },
+  {
+   "file": "reggae.00030.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "G-Eazy & Halsey - Him & I",
+    "qmax": 12.0
+   },
+   "hybrid@20": {
+    "pred": "Akmal' — Вечный Великий Любящий (www.lightaudio.ru)",
+    "qmax": 10.0
+   },
+   "hybrid@30": {
+    "pred": "AURORA — Nod-Krai Main Theme (Genshin Impact) (www.lightaudio.ru)",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "AURORA — Nod-Krai Main Theme (Genshin Impact) (www.lightaudio.ru)",
+    "qmax": 12.0
+   }
+  },
+  {
+   "file": "reggae.00008.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Aqbota_Kerimbekova_Dostar_ai",
+    "qmax": 11.0
+   },
+   "hybrid@20": {
+    "pred": "Ernar_Amandyq_Aru",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "Ernar_Amandyq_Aru",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "Ernar_Amandyq_Aru",
+    "qmax": 12.0
+   }
+  },
+  {
+   "file": "pop.00004.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Britney Spears - Born To Make You Happy",
+    "qmax": 19.0
+   },
+   "hybrid@20": {
+    "pred": "Gov't Mule - Gonna Send You Back To Georgia",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Gov't Mule - Gonna Send You Back To Georgia",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Yungblud & Halsey feat. Travis Barker - 11 Minutes",
+    "qmax": 14.0
+   }
+  },
+  {
+   "file": "reggae.00036.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Sadraddin_Suraq",
+    "qmax": 10.0
+   },
+   "hybrid@20": {
+    "pred": "Yes Man - Going Down",
+    "qmax": 10.0
+   },
+   "hybrid@30": {
+    "pred": "Madina_Saduaqasova_Ata_Dastur",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "BAYANSULU_Aua_rai",
+    "qmax": 14.0
+   }
+  },
+  {
+   "file": "blues.00087.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Zazira_Baiyrbekova_Aldi_Aldi",
+    "qmax": 21.0
+   },
+   "hybrid@20": {
+    "pred": "Anime OST - Nana — a little pain (www.lightaudio.ru)",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "Мот & Jony - Лилии",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Мот & Jony - Лилии",
+    "qmax": 13.0
+   }
+  },
+  {
+   "file": "hiphop.00087.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Beyonce Feat. Shakira - Beautiful Liar",
+    "qmax": 12.0
+   },
+   "hybrid@20": {
+    "pred": "Wolf Rahm - Старый мельник и ячмень",
+    "qmax": 9.0
+   },
+   "hybrid@30": {
+    "pred": "Wolf Rahm - Старый мельник и ячмень",
+    "qmax": 9.0
+   },
+   "hybrid@50": {
+    "pred": "Wolf Rahm - Старый мельник и ячмень",
+    "qmax": 9.0
+   }
+  },
+  {
+   "file": "blues.00079.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "KANT - Burn (Original Mix)",
+    "qmax": 15.0
+   },
+   "hybrid@20": {
+    "pred": "Masala Quartet - Im Ahava",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "Masala Quartet - Im Ahava",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "KANT - Burn (Original Mix)",
+    "qmax": 15.0
+   }
+  },
+  {
+   "file": "country.00057.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Jony - Комета",
+    "qmax": 23.0
+   },
+   "hybrid@20": {
+    "pred": "Maroon 5 feat. Cardi B - Girls Like You (CRAY Remix)",
+    "qmax": 21.0
+   },
+   "hybrid@30": {
+    "pred": "Jony - Комета",
+    "qmax": 23.0
+   },
+   "hybrid@50": {
+    "pred": "Jony - Комета",
+    "qmax": 23.0
+   }
+  },
+  {
+   "file": "hiphop.00084.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Speakin' 4 - Jingle Bells",
+    "qmax": 11.0
+   },
+   "hybrid@20": {
+    "pred": "KATSEYE - Debut",
+    "qmax": 9.0
+   },
+   "hybrid@30": {
+    "pred": "KATSEYE - Debut",
+    "qmax": 9.0
+   },
+   "hybrid@50": {
+    "pred": "Roza_Alqoza_Aiauly_asyl_ana",
+    "qmax": 11.0
+   }
+  },
+  {
+   "file": "pop.00080.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Tate McRae - You Broke Me First",
+    "qmax": 15.0
+   },
+   "hybrid@20": {
+    "pred": "AURORA — Nod-Krai (www.lightaudio.ru)",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "AURORA — Nod-Krai (www.lightaudio.ru)",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "AURORA — Nod-Krai (www.lightaudio.ru)",
+    "qmax": 12.0
+   }
+  },
+  {
+   "file": "jazz.00026.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 19.0
+   },
+   "hybrid@20": {
+    "pred": "4341_2017",
+    "qmax": 19.0
+   },
+   "hybrid@30": {
+    "pred": "4341_2017",
+    "qmax": 19.0
+   },
+   "hybrid@50": {
+    "pred": "4341_2017",
+    "qmax": 19.0
+   }
+  },
+  {
+   "file": "country.00069.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 20.0
+   },
+   "hybrid@20": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 20.0
+   },
+   "hybrid@30": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 20.0
+   },
+   "hybrid@50": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 20.0
+   }
+  },
+  {
+   "file": "pop.00048.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "3244_Ninety_One_Su_A",
+    "qmax": 15.0
+   },
+   "hybrid@20": {
+    "pred": "Gitano - Chiquita Corazon",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Three Days Grace - Chalk Outline",
+    "qmax": 14.0
+   },
+   "hybrid@50": {
+    "pred": "Three Days Grace - Chalk Outline",
+    "qmax": 14.0
+   }
+  },
+  {
+   "file": "disco.00084.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "AYREE_Show",
+    "qmax": 12.0
+   },
+   "hybrid@20": {
+    "pred": "AYREE_Show",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "AYREE_Show",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "AYREE_Show",
+    "qmax": 12.0
+   }
+  },
+  {
+   "file": "blues.00039.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Qanat_Umbetov_Aliia_Abiken_Kelem_desi",
+    "qmax": 21.0
+   },
+   "hybrid@20": {
+    "pred": "Николай Басков & Михаил Казаков - Oh meschina! Tu che a Dio spiegasti l'ali (Lucia di Lammermoor)",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Beyonce - Runnin' (Lose It All) [Feat. Beyonce & Arrow Benjamin]",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "Arman_Konyr_Unaidy_magan",
+    "qmax": 17.0
+   }
+  },
+  {
+   "file": "blues.00021.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Alan Walker feat. Sabrina Carpenter & Farruko - On My Way",
+    "qmax": 17.0
+   },
+   "hybrid@20": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 18.0
+   },
+   "hybrid@30": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 18.0
+   },
+   "hybrid@50": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 18.0
+   }
+  },
+  {
+   "file": "metal.00024.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "PinkPantheress feat. Zara Larsson - Stateside",
+    "qmax": 18.0
+   },
+   "hybrid@20": {
+    "pred": "Chase Atlantic - Friends",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "Chase Atlantic - Friends",
+    "qmax": 15.0
+   },
+   "hybrid@50": {
+    "pred": "Chase Atlantic - Friends",
+    "qmax": 15.0
+   }
+  },
+  {
+   "file": "metal.00067.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Нюша - Выбирать Чудо",
+    "qmax": 18.0
+   },
+   "hybrid@20": {
+    "pred": "Aziia_BIBI_Aziia_Bibi",
+    "qmax": 17.0
+   },
+   "hybrid@30": {
+    "pred": "Aziia_BIBI_Aziia_Bibi",
+    "qmax": 17.0
+   },
+   "hybrid@50": {
+    "pred": "Aziia_BIBI_Aziia_Bibi",
+    "qmax": 17.0
+   }
+  },
+  {
+   "file": "blues.00015.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "1404_2016",
+    "qmax": 17.0
+   },
+   "hybrid@20": {
+    "pred": "Анна Немченко - Ретровейв",
+    "qmax": 16.0
+   },
+   "hybrid@30": {
+    "pred": "Анна Немченко - Ретровейв",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "Tate McRae - Greedy",
+    "qmax": 17.0
+   }
+  },
+  {
+   "file": "jazz.00033.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Richard Marx & Chris Botti - All I Ever Needed",
+    "qmax": 13.0
+   },
+   "hybrid@20": {
+    "pred": "Николай Басков - Recitar! Vesti la giubba (Pagliacci)",
+    "qmax": 11.0
+   },
+   "hybrid@30": {
+    "pred": "Николай Басков & Паата Бурчуладзе - Giunto sul passo estremo (Mefistofele)",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "Richard Marx & Chris Botti - All I Ever Needed",
+    "qmax": 13.0
+   }
+  },
+  {
+   "file": "pop.00093.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Gazizxan_Sekerbekov_Uilenu_kerek_2018",
+    "qmax": 21.0
+   },
+   "hybrid@20": {
+    "pred": "Gazizxan_Sekerbekov_Uilenu_kerek_2018",
+    "qmax": 21.0
+   },
+   "hybrid@30": {
+    "pred": "Gazizxan_Sekerbekov_Uilenu_kerek_2018",
+    "qmax": 21.0
+   },
+   "hybrid@50": {
+    "pred": "Gazizxan_Sekerbekov_Uilenu_kerek_2018",
+    "qmax": 21.0
+   }
+  },
+  {
+   "file": "metal.00006.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Wolf Rahm - Сновидение",
+    "qmax": 27.0
+   },
+   "hybrid@20": {
+    "pred": "Wolf Rahm - Сновидение",
+    "qmax": 27.0
+   },
+   "hybrid@30": {
+    "pred": "Wolf Rahm - Сновидение",
+    "qmax": 27.0
+   },
+   "hybrid@50": {
+    "pred": "Wolf Rahm - Сновидение",
+    "qmax": 27.0
+   }
+  },
+  {
+   "file": "metal.00045.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Saiat_Medeuov_Xansaiymym",
+    "qmax": 22.0
+   },
+   "hybrid@20": {
+    "pred": "Julia Cole - Love You To Death",
+    "qmax": 18.0
+   },
+   "hybrid@30": {
+    "pred": "Julia Cole - Love You To Death",
+    "qmax": 18.0
+   },
+   "hybrid@50": {
+    "pred": "Julia Cole - Love You To Death",
+    "qmax": 18.0
+   }
+  },
+  {
+   "file": "rock.00098.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Rumi & Jinu & EJAE & Andrew Choi & KPop Demon Hunters Cast - Free",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "Rumi & Jinu & EJAE & Andrew Choi & KPop Demon Hunters Cast - Free",
+    "qmax": 16.0
+   },
+   "hybrid@30": {
+    "pred": "Rumi & Jinu & EJAE & Andrew Choi & KPop Demon Hunters Cast - Free",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "Rumi & Jinu & EJAE & Andrew Choi & KPop Demon Hunters Cast - Free",
+    "qmax": 16.0
+   }
+  },
+  {
+   "file": "jazz.00084.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Уәде Қайда？ - Төреғали Төреәлі",
+    "qmax": 15.0
+   },
+   "hybrid@20": {
+    "pred": "Meirambek_Besbaev_Surady_seni_qustar",
+    "qmax": 21.0
+   },
+   "hybrid@30": {
+    "pred": "Meirambek_Besbaev_Surady_seni_qustar",
+    "qmax": 21.0
+   },
+   "hybrid@50": {
+    "pred": "Meirambek_Besbaev_Surady_seni_qustar",
+    "qmax": 21.0
+   }
+  },
+  {
+   "file": "blues.00005.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Zazira_Baiyrbekova_Aldi_Aldi",
+    "qmax": 17.0
+   },
+   "hybrid@20": {
+    "pred": "Griz & Leo Napier - Barrel Of A Gun",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Griz & Leo Napier - Barrel Of A Gun",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Griz & Leo Napier - Barrel Of A Gun",
+    "qmax": 13.0
+   }
+  },
+  {
+   "file": "classical.00068.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Ómіr-Ózen - Taspay",
+    "qmax": 22.0
+   },
+   "hybrid@20": {
+    "pred": "Ómіr-Ózen - Taspay",
+    "qmax": 22.0
+   },
+   "hybrid@30": {
+    "pred": "Ómіr-Ózen - Taspay",
+    "qmax": 22.0
+   },
+   "hybrid@50": {
+    "pred": "Ómіr-Ózen - Taspay",
+    "qmax": 22.0
+   }
+  },
+  {
+   "file": "reggae.00078.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Toregali_Toreali_Bol_zanymda_Toi_xit",
+    "qmax": 12.0
+   },
+   "hybrid@20": {
+    "pred": "KATSEYE - Debut",
+    "qmax": 11.0
+   },
+   "hybrid@30": {
+    "pred": "KATSEYE - Debut",
+    "qmax": 11.0
+   },
+   "hybrid@50": {
+    "pred": "Kane Scott, Lune - Love Is You",
+    "qmax": 12.0
+   }
+  },
+  {
+   "file": "classical.00023.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "WEI & Cotton Duck - Revisit",
+    "qmax": 20.0
+   },
+   "hybrid@20": {
+    "pred": "Николай Басков - Recitar! Vesti la giubba (Pagliacci)",
+    "qmax": 19.0
+   },
+   "hybrid@30": {
+    "pred": "Николай Басков - Recitar! Vesti la giubba (Pagliacci)",
+    "qmax": 19.0
+   },
+   "hybrid@50": {
+    "pred": "Николай Басков - Recitar! Vesti la giubba (Pagliacci)",
+    "qmax": 19.0
+   }
+  },
+  {
+   "file": "blues.00032.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Moldir_Auelbekova_Sirkin_ai",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "Нюша - Цунами",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Нюша - Цунами",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Нюша - Цунами",
+    "qmax": 13.0
+   }
+  },
+  {
+   "file": "blues.00002.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Erin Kinsey & Dylan Marlowe - Say I'm Wrong",
+    "qmax": 14.0
+   },
+   "hybrid@20": {
+    "pred": "Mark_rod - Жизнь – театр",
+    "qmax": 14.0
+   },
+   "hybrid@30": {
+    "pred": "Mark_rod - Жизнь – театр",
+    "qmax": 14.0
+   },
+   "hybrid@50": {
+    "pred": "Mark_rod - Жизнь – театр",
+    "qmax": 14.0
+   }
+  },
+  {
+   "file": "rock.00007.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Miras_Zugunusov_Son",
+    "qmax": 17.0
+   },
+   "hybrid@20": {
+    "pred": "Blur - Song 2",
+    "qmax": 16.0
+   },
+   "hybrid@30": {
+    "pred": "Blur - Song 2",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "Blur - Song 2",
+    "qmax": 16.0
+   }
+  },
+  {
+   "file": "country.00093.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Emin & JONY - Камин",
+    "qmax": 20.0
+   },
+   "hybrid@20": {
+    "pred": "Miley Cyrus - Flowers",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "Emin & JONY - Камин",
+    "qmax": 20.0
+   },
+   "hybrid@50": {
+    "pred": "Emin & JONY - Камин",
+    "qmax": 20.0
+   }
+  },
+  {
+   "file": "classical.00072.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Aerosmith - What Could Have Been Love_",
+    "qmax": 17.0
+   },
+   "hybrid@20": {
+    "pred": "Milky Chance - Fairytale",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "Erika Scherlin - Do They Know It's Christmas",
+    "qmax": 17.0
+   },
+   "hybrid@50": {
+    "pred": "Erika Scherlin - Do They Know It's Christmas",
+    "qmax": 17.0
+   }
+  },
+  {
+   "file": "rock.00036.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Tumar_Toby_Zhanbolat_Erbatyrov_Zhazira_Baiyrbekova_Tugan_zer",
+    "qmax": 20.0
+   },
+   "hybrid@20": {
+    "pred": "Сол бір сезім - Syrym Isabaev",
+    "qmax": 18.0
+   },
+   "hybrid@30": {
+    "pred": "Сол бір сезім - Syrym Isabaev",
+    "qmax": 18.0
+   },
+   "hybrid@50": {
+    "pred": "Tumar_Toby_Zhanbolat_Erbatyrov_Zhazira_Baiyrbekova_Tugan_zer",
+    "qmax": 20.0
+   }
+  },
+  {
+   "file": "metal.00015.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Tate McRae - You Broke Me First",
+    "qmax": 17.0
+   },
+   "hybrid@20": {
+    "pred": "Toregali_Toreali_Qazaqstan_2014",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "Toregali_Toreali_Qazaqstan_2014",
+    "qmax": 15.0
+   },
+   "hybrid@50": {
+    "pred": "Toregali_Toreali_Qazaqstan_2014",
+    "qmax": 15.0
+   }
+  },
+  {
+   "file": "disco.00099.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Toregali_Toreali_Bol_zanymda_Toi_xit",
+    "qmax": 13.0
+   },
+   "hybrid@20": {
+    "pred": "Julia Cole - Love You To Death",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Julia Cole - Love You To Death",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Julia Cole - Love You To Death",
+    "qmax": 13.0
+   }
+  },
+  {
+   "file": "reggae.00049.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Bagym_Muhitdenova_Rimma_Ozinmen_gana",
+    "qmax": 15.0
+   },
+   "hybrid@20": {
+    "pred": "ROSE feat. Bruno Mars - Apt",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "ROSE feat. Bruno Mars - Apt",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "ROSE feat. Bruno Mars - Apt",
+    "qmax": 12.0
+   }
+  },
+  {
+   "file": "jazz.00041.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Julia Cole - Love You To Death",
+    "qmax": 18.0
+   },
+   "hybrid@20": {
+    "pred": "Jordana Bryant - Rearview",
+    "qmax": 10.0
+   },
+   "hybrid@30": {
+    "pred": "4553_2017",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "Rihanna — RB (www.lightaudio.ru)",
+    "qmax": 17.0
+   }
+  },
+  {
+   "file": "hiphop.00018.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "PinkPantheress feat. Zara Larsson - Stateside",
+    "qmax": 11.0
+   },
+   "hybrid@20": {
+    "pred": "Лесьяр - Овсень",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "Лесьяр - Овсень",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "Лесьяр - Овсень",
+    "qmax": 12.0
+   }
+  },
+  {
+   "file": "pop.00015.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Britney Spears - Born To Make You Happy",
+    "qmax": 14.0
+   },
+   "hybrid@20": {
+    "pred": "Britney Spears - Born To Make You Happy",
+    "qmax": 14.0
+   },
+   "hybrid@30": {
+    "pred": "Britney Spears - Born To Make You Happy",
+    "qmax": 14.0
+   },
+   "hybrid@50": {
+    "pred": "Britney Spears - Born To Make You Happy",
+    "qmax": 14.0
+   }
+  },
+  {
+   "file": "metal.00011.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "HUNTRIX - What It Sounds Like (STARLYTE Remix)",
+    "qmax": 21.0
+   },
+   "hybrid@20": {
+    "pred": "Dosymzan_Tanatarov_DJ_DAKE_B_Zeldirbaev_Appaq_qyz",
+    "qmax": 14.0
+   },
+   "hybrid@30": {
+    "pred": "Dosymzan_Tanatarov_DJ_DAKE_B_Zeldirbaev_Appaq_qyz",
+    "qmax": 14.0
+   },
+   "hybrid@50": {
+    "pred": "Dosymzan_Tanatarov_DJ_DAKE_B_Zeldirbaev_Appaq_qyz",
+    "qmax": 14.0
+   }
+  },
+  {
+   "file": "blues.00008.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Chancha Via Circuito - Sueno en Paraguay",
+    "qmax": 12.0
+   },
+   "hybrid@20": {
+    "pred": "Gitano - Chiquita Corazon",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Gitano - Chiquita Corazon",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Gitano - Chiquita Corazon",
+    "qmax": 13.0
+   }
+  },
+  {
+   "file": "country.00096.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "3826_2017",
+    "qmax": 19.0
+   },
+   "hybrid@20": {
+    "pred": "Isatay_La_La_Gul",
+    "qmax": 16.0
+   },
+   "hybrid@30": {
+    "pred": "Isatay_La_La_Gul",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "Isatay_La_La_Gul",
+    "qmax": 16.0
+   }
+  },
+  {
+   "file": "jazz.00024.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Muse - Madness",
+    "qmax": 17.0
+   },
+   "hybrid@20": {
+    "pred": "Ariana Grande - Thank U, Next",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Muse - Madness",
+    "qmax": 17.0
+   }
+  },
+  {
+   "file": "metal.00052.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Saja Boys & Andrew Choi & Neckwav & Danny Chung & Kevin Woo & SamUIL Lee & KPop Demon Hunters Cast - Your Idol",
+    "qmax": 17.0
+   },
+   "hybrid@20": {
+    "pred": "Tate McRae - Sports Car",
+    "qmax": 18.0
+   },
+   "hybrid@30": {
+    "pred": "Tate McRae - Sports Car",
+    "qmax": 18.0
+   },
+   "hybrid@50": {
+    "pred": "Tate McRae - Sports Car",
+    "qmax": 18.0
+   }
+  },
+  {
+   "file": "jazz.00042.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Saja Boys & Andrew Choi & Neckwav & Danny Chung & Kevin Woo & SamUIL Lee & KPop Demon Hunters Cast - Your Idol",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "Griz & Leo Napier - Barrel Of A Gun",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "Griz & Leo Napier - Barrel Of A Gun",
+    "qmax": 15.0
+   },
+   "hybrid@50": {
+    "pred": "Griz & Leo Napier - Barrel Of A Gun",
+    "qmax": 15.0
+   }
+  },
+  {
+   "file": "hiphop.00075.wav",
+   "source": "gtzan",
+   "classical": {
+    "pred": "Saja Boys & Andrew Choi & Neckwav & Danny Chung & Kevin Woo & SamUIL Lee & KPop Demon Hunters Cast - Your Idol",
+    "qmax": 13.0
+   },
+   "hybrid@20": {
+    "pred": "Cardi B - Money",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "Cardi B - Money",
+    "qmax": 15.0
+   },
+   "hybrid@50": {
+    "pred": "Cardi B - Money",
+    "qmax": 15.0
+   }
+  },
+  {
+   "file": "fake_43746_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Tate McRae - You Broke Me First",
+    "qmax": 21.0
+   },
+   "hybrid@20": {
+    "pred": "Miras_Zugunusov_Sen_gana",
+    "qmax": 16.0
+   },
+   "hybrid@30": {
+    "pred": "Qanat_Umbetov_Aiym",
+    "qmax": 18.0
+   },
+   "hybrid@50": {
+    "pred": "Qanat_Umbetov_Aiym",
+    "qmax": 18.0
+   }
+  },
+  {
+   "file": "fake_10520_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Bruno Mars - Talking To The Moon ",
+    "qmax": 26.0
+   },
+   "hybrid@20": {
+    "pred": "Bruno Mars - Talking To The Moon ",
+    "qmax": 26.0
+   },
+   "hybrid@30": {
+    "pred": "Bruno Mars - Talking To The Moon ",
+    "qmax": 26.0
+   },
+   "hybrid@50": {
+    "pred": "Bruno Mars - Talking To The Moon ",
+    "qmax": 26.0
+   }
+  },
+  {
+   "file": "fake_49970_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Doja Cat & Tyga - Juicy",
+    "qmax": 12.0
+   },
+   "hybrid@20": {
+    "pred": "3742_2017",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "3742_2017",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "Saja Boys & Andrew Choi & Neckwav & Danny Chung & Kevin Woo & SamUIL Lee & KPop Demon Hunters Cast - Your Idol",
+    "qmax": 13.0
+   }
+  },
+  {
+   "file": "fake_17276_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Pluko - Never Fade",
+    "qmax": 23.0
+   },
+   "hybrid@20": {
+    "pred": "Pluko - Never Fade",
+    "qmax": 23.0
+   },
+   "hybrid@30": {
+    "pred": "Pluko - Never Fade",
+    "qmax": 23.0
+   },
+   "hybrid@50": {
+    "pred": "Tate McRae - Greedy",
+    "qmax": 27.0
+   }
+  },
+  {
+   "file": "fake_48645_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "ROSE feat. Bruno Mars - Apt",
+    "qmax": 23.0
+   },
+   "hybrid@20": {
+    "pred": "The Eagles - Hotel California",
+    "qmax": 18.0
+   },
+   "hybrid@30": {
+    "pred": "The Eagles - Hotel California",
+    "qmax": 18.0
+   },
+   "hybrid@50": {
+    "pred": "The Eagles - Hotel California",
+    "qmax": 18.0
+   }
+  },
+  {
+   "file": "fake_49487_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Maroon 5 feat. Cardi B - Girls Like You (CRAY Remix)",
+    "qmax": 14.0
+   },
+   "hybrid@20": {
+    "pred": "AYREE_Baraber",
+    "qmax": 14.0
+   },
+   "hybrid@30": {
+    "pred": "AYREE_Baraber",
+    "qmax": 14.0
+   },
+   "hybrid@50": {
+    "pred": "Richard Marx & Chris Botti - All I Ever Needed",
+    "qmax": 15.0
+   }
+  },
+  {
+   "file": "fake_04917_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "ALEM_Kuiim",
+    "qmax": 22.0
+   },
+   "hybrid@20": {
+    "pred": "Adele - Rolling In The Deep",
+    "qmax": 16.0
+   },
+   "hybrid@30": {
+    "pred": "Adele - Rolling In The Deep",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "ALEM_Kuiim",
+    "qmax": 22.0
+   }
+  },
+  {
+   "file": "fake_02726_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Britney Spears - Born To Make You Happy",
+    "qmax": 25.0
+   },
+   "hybrid@20": {
+    "pred": "Taylor Room - Home Is You",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "Qanay_Auka_Baiagydan",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "AYREE_Show",
+    "qmax": 18.0
+   }
+  },
+  {
+   "file": "fake_19955_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Miley Cyrus - Flowers",
+    "qmax": 21.0
+   },
+   "hybrid@20": {
+    "pred": "Forbidden Sounds - Contact",
+    "qmax": 18.0
+   },
+   "hybrid@30": {
+    "pred": "Forbidden Sounds - Contact",
+    "qmax": 18.0
+   },
+   "hybrid@50": {
+    "pred": "Forbidden Sounds - Contact",
+    "qmax": 18.0
+   }
+  },
+  {
+   "file": "fake_36827_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Tate McRae - You Broke Me First",
+    "qmax": 17.0
+   },
+   "hybrid@20": {
+    "pred": "Пламя в нас - Суеверие",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "Пламя в нас - Суеверие",
+    "qmax": 15.0
+   },
+   "hybrid@50": {
+    "pred": "Пламя в нас - Суеверие",
+    "qmax": 15.0
+   }
+  },
+  {
+   "file": "fake_42395_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Adele - Rolling In The Deep",
+    "qmax": 17.0
+   },
+   "hybrid@20": {
+    "pred": "Three Days Grace - Happiness",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "Three Days Grace - Happiness",
+    "qmax": 15.0
+   },
+   "hybrid@50": {
+    "pred": "Three Days Grace - Happiness",
+    "qmax": 15.0
+   }
+  },
+  {
+   "file": "fake_18346_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Aziia_BIBI_Aziia_Bibi",
+    "qmax": 18.0
+   },
+   "hybrid@20": {
+    "pred": "Saja Boys & Andrew Choi & Neckwav & Danny Chung & Kevin Woo & SamUIL Lee & KPop Demon Hunters Cast - Your Idol",
+    "qmax": 20.0
+   },
+   "hybrid@30": {
+    "pred": "Saja Boys & Andrew Choi & Neckwav & Danny Chung & Kevin Woo & SamUIL Lee & KPop Demon Hunters Cast - Your Idol",
+    "qmax": 20.0
+   },
+   "hybrid@50": {
+    "pred": "Saja Boys & Andrew Choi & Neckwav & Danny Chung & Kevin Woo & SamUIL Lee & KPop Demon Hunters Cast - Your Idol",
+    "qmax": 20.0
+   }
+  },
+  {
+   "file": "fake_21931_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "The Weeknd - Blinding Lights",
+    "qmax": 15.0
+   },
+   "hybrid@20": {
+    "pred": "Qap-Qara - 6ellucci",
+    "qmax": 11.0
+   },
+   "hybrid@30": {
+    "pred": "Anime OST - Nana — a little pain (www.lightaudio.ru)",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "HUNTRIX - What It Sounds Like (STARLYTE Remix)",
+    "qmax": 16.0
+   }
+  },
+  {
+   "file": "fake_05670_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "1404_2016",
+    "qmax": 12.0
+   },
+   "hybrid@20": {
+    "pred": "Angelucho Copacabana - A Papa No Se Le Hace Eso",
+    "qmax": 11.0
+   },
+   "hybrid@30": {
+    "pred": "Angelucho Copacabana - A Papa No Se Le Hace Eso",
+    "qmax": 11.0
+   },
+   "hybrid@50": {
+    "pred": "Saja Boys & Andrew Choi & Neckwav & Danny Chung & Kevin Woo & SamUIL Lee & KPop Demon Hunters Cast - Your Idol",
+    "qmax": 12.0
+   }
+  },
+  {
+   "file": "fake_47720_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Miras_Zugunusov_2RAR_Oilai_berem",
+    "qmax": 28.0
+   },
+   "hybrid@20": {
+    "pred": "Tate McRae - You Broke Me First",
+    "qmax": 20.0
+   },
+   "hybrid@30": {
+    "pred": "Ninety_One_Qaitadan_2016",
+    "qmax": 22.0
+   },
+   "hybrid@50": {
+    "pred": "Ninety_One_Qaitadan_2016",
+    "qmax": 22.0
+   }
+  },
+  {
+   "file": "fake_52329_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Miras_Zugunusov_Kazybek_Kuraiysh_Gasyqpyn",
+    "qmax": 25.0
+   },
+   "hybrid@20": {
+    "pred": "Ulangasyr_Qami_Maxabbat_mangi_ertegi_OST_Qyzyl_rausan",
+    "qmax": 17.0
+   },
+   "hybrid@30": {
+    "pred": "Anime OST - Nana — a little pain (www.lightaudio.ru)",
+    "qmax": 19.0
+   },
+   "hybrid@50": {
+    "pred": "Anime OST - Nana — a little pain (www.lightaudio.ru)",
+    "qmax": 19.0
+   }
+  },
+  {
+   "file": "fake_31402_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Баяғы - MYNBAY",
+    "qmax": 15.0
+   },
+   "hybrid@20": {
+    "pred": "Julia Cole - Love You To Death",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Julia Cole - Love You To Death",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Julia Cole - Love You To Death",
+    "qmax": 13.0
+   }
+  },
+  {
+   "file": "fake_44011_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Abdizappar_Alqoza_Men_seni_sagyngandai",
+    "qmax": 19.0
+   },
+   "hybrid@20": {
+    "pred": "Qalai_ - ALEM",
+    "qmax": 16.0
+   },
+   "hybrid@30": {
+    "pred": "Qalai_ - ALEM",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "Qalai_ - ALEM",
+    "qmax": 16.0
+   }
+  },
+  {
+   "file": "fake_50134_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Maroon 5 - Sugar",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "PinkPantheress - Just For Me",
+    "qmax": 14.0
+   },
+   "hybrid@30": {
+    "pred": "PinkPantheress - Just For Me",
+    "qmax": 14.0
+   },
+   "hybrid@50": {
+    "pred": "Turar_B_NDA_OZINE_SEN",
+    "qmax": 16.0
+   }
+  },
+  {
+   "file": "fake_10716_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Alan Walker feat. Sabrina Carpenter & Farruko - On My Way",
+    "qmax": 21.0
+   },
+   "hybrid@20": {
+    "pred": "Alan Walker feat. Sabrina Carpenter & Farruko - On My Way",
+    "qmax": 21.0
+   },
+   "hybrid@30": {
+    "pred": "Alan Walker feat. Sabrina Carpenter & Farruko - On My Way",
+    "qmax": 21.0
+   },
+   "hybrid@50": {
+    "pred": "Alan Walker feat. Sabrina Carpenter & Farruko - On My Way",
+    "qmax": 21.0
+   }
+  },
+  {
+   "file": "fake_31216_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Zach Bryan & Lana Del Rey - Lies",
+    "qmax": 22.0
+   },
+   "hybrid@20": {
+    "pred": "Angelucho Copacabana - A Papa No Se Le Hace Eso",
+    "qmax": 14.0
+   },
+   "hybrid@30": {
+    "pred": "Angelucho Copacabana - A Papa No Se Le Hace Eso",
+    "qmax": 14.0
+   },
+   "hybrid@50": {
+    "pred": "Three Days Grace - Expectations",
+    "qmax": 19.0
+   }
+  },
+  {
+   "file": "fake_16289_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "WEI & Cotton Duck - Revisit",
+    "qmax": 19.0
+   },
+   "hybrid@20": {
+    "pred": "Николай Басков & Михаил Казаков - Oh meschina! Tu che a Dio spiegasti l'ali (Lucia di Lammermoor)",
+    "qmax": 14.0
+   },
+   "hybrid@30": {
+    "pred": "WEI & Cotton Duck - Revisit",
+    "qmax": 19.0
+   },
+   "hybrid@50": {
+    "pred": "WEI & Cotton Duck - Revisit",
+    "qmax": 19.0
+   }
+  },
+  {
+   "file": "fake_12991_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Tate McRae - You Broke Me First",
+    "qmax": 18.0
+   },
+   "hybrid@20": {
+    "pred": "Akmal' — Вечный Великий Любящий (www.lightaudio.ru)",
+    "qmax": 16.0
+   },
+   "hybrid@30": {
+    "pred": "Akmal' — Вечный Великий Любящий (www.lightaudio.ru)",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "Akmal' — Вечный Великий Любящий (www.lightaudio.ru)",
+    "qmax": 16.0
+   }
+  },
+  {
+   "file": "fake_22176_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Bagym_Muhitdenova_Rimma_Ozinmen_gana",
+    "qmax": 14.0
+   },
+   "hybrid@20": {
+    "pred": "Ariana Grande - Break Up With Your Girlfriend, I'm Bored",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "HUNTRIX - What It Sounds Like (STARLYTE Remix)",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Akmal' — Вечный Великий Любящий (www.lightaudio.ru)",
+    "qmax": 16.0
+   }
+  },
+  {
+   "file": "fake_54223_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Raye - Natalie Don't",
+    "qmax": 15.0
+   },
+   "hybrid@20": {
+    "pred": "Raye - Natalie Don't",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "ROSE feat. Bruno Mars - Apt",
+    "qmax": 17.0
+   },
+   "hybrid@50": {
+    "pred": "ROSE feat. Bruno Mars - Apt",
+    "qmax": 17.0
+   }
+  },
+  {
+   "file": "fake_28060_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "HammAli & Navai - Как Тебя Забыть",
+    "qmax": 20.0
+   },
+   "hybrid@20": {
+    "pred": "HammAli & Navai - Как Тебя Забыть",
+    "qmax": 20.0
+   },
+   "hybrid@30": {
+    "pred": "HammAli & Navai - Как Тебя Забыть",
+    "qmax": 20.0
+   },
+   "hybrid@50": {
+    "pred": "HammAli & Navai - Как Тебя Забыть",
+    "qmax": 20.0
+   }
+  },
+  {
+   "file": "fake_34117_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 26.0
+   },
+   "hybrid@20": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 26.0
+   },
+   "hybrid@30": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 26.0
+   },
+   "hybrid@50": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 26.0
+   }
+  },
+  {
+   "file": "fake_26110_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Ernar_Amandyq_Zalgyz_gul",
+    "qmax": 26.0
+   },
+   "hybrid@20": {
+    "pred": "The Eagles - Hotel California",
+    "qmax": 17.0
+   },
+   "hybrid@30": {
+    "pred": "The Eagles - Hotel California",
+    "qmax": 17.0
+   },
+   "hybrid@50": {
+    "pred": "Ernar_Amandyq_Zalgyz_gul",
+    "qmax": 26.0
+   }
+  },
+  {
+   "file": "fake_03265_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 34.0
+   },
+   "hybrid@20": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 34.0
+   },
+   "hybrid@30": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 34.0
+   },
+   "hybrid@50": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 34.0
+   }
+  },
+  {
+   "file": "fake_07973_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Ariana Grande - Thank U, Next",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "Dua Lipa - New Rules",
+    "qmax": 11.0
+   },
+   "hybrid@30": {
+    "pred": "Aziia_BIBI_Aziia_Bibi",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "Kalifarniya_Miras_Zugunusov_Qymbattym",
+    "qmax": 15.0
+   }
+  },
+  {
+   "file": "fake_53088_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Мот & Jony - Лилии",
+    "qmax": 24.0
+   },
+   "hybrid@20": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 21.0
+   },
+   "hybrid@30": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 21.0
+   },
+   "hybrid@50": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 21.0
+   }
+  },
+  {
+   "file": "fake_34497_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Yes Man - Going Down",
+    "qmax": 25.0
+   },
+   "hybrid@20": {
+    "pred": "Aerosmith - What Could Have Been Love_",
+    "qmax": 17.0
+   },
+   "hybrid@30": {
+    "pred": "Aerosmith - What Could Have Been Love_",
+    "qmax": 17.0
+   },
+   "hybrid@50": {
+    "pred": "Lana Del Rey - Young And Beautiful (OST Великий Гэтсби)",
+    "qmax": 18.0
+   }
+  },
+  {
+   "file": "fake_04331_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Arman_Konyr_Unaidy_magan",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "Speakin' 4 - I'll Be Home For Christmas",
+    "qmax": 16.0
+   },
+   "hybrid@30": {
+    "pred": "Speakin' 4 - I'll Be Home For Christmas",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "Speakin' 4 - I'll Be Home For Christmas",
+    "qmax": 16.0
+   }
+  },
+  {
+   "file": "fake_41909_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "AURORA — Nod-Krai (www.lightaudio.ru)",
+    "qmax": 14.0
+   },
+   "hybrid@20": {
+    "pred": "5 Seconds Of Summer - Teeth",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "5 Seconds Of Summer - Teeth",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "Aktoty_Bolshova_Aqbota_Kerimbekova_Otkendi_qozgamai_aq",
+    "qmax": 13.0
+   }
+  },
+  {
+   "file": "fake_24713_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Miras_Zugunusov_BAQYT",
+    "qmax": 37.0
+   },
+   "hybrid@20": {
+    "pred": "Miras_Zugunusov_BAQYT",
+    "qmax": 37.0
+   },
+   "hybrid@30": {
+    "pred": "Miras_Zugunusov_BAQYT",
+    "qmax": 37.0
+   },
+   "hybrid@50": {
+    "pred": "Miras_Zugunusov_BAQYT",
+    "qmax": 37.0
+   }
+  },
+  {
+   "file": "fake_38800_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Alan Walker - Faded (Sep Remix)",
+    "qmax": 25.0
+   },
+   "hybrid@20": {
+    "pred": "Alan Walker - Faded (Sep Remix)",
+    "qmax": 25.0
+   },
+   "hybrid@30": {
+    "pred": "Alan Walker - Faded (Sep Remix)",
+    "qmax": 25.0
+   },
+   "hybrid@50": {
+    "pred": "Alan Walker - Faded (Sep Remix)",
+    "qmax": 25.0
+   }
+  },
+  {
+   "file": "fake_24158_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Ninety_One_Qaitadan_2016",
+    "qmax": 29.0
+   },
+   "hybrid@20": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 29.0
+   },
+   "hybrid@30": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 29.0
+   },
+   "hybrid@50": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 29.0
+   }
+  },
+  {
+   "file": "fake_22465_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Beyonce Feat. Shakira - Beautiful Liar",
+    "qmax": 19.0
+   },
+   "hybrid@20": {
+    "pred": "Егор Крид — Серцеедка (www.lightaudio.ru)",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "джаз дилла - Дама",
+    "qmax": 14.0
+   },
+   "hybrid@50": {
+    "pred": "джаз дилла - Дама",
+    "qmax": 14.0
+   }
+  },
+  {
+   "file": "fake_36906_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Tate McRae - You Broke Me First",
+    "qmax": 25.0
+   },
+   "hybrid@20": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 21.0
+   },
+   "hybrid@30": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 21.0
+   },
+   "hybrid@50": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 21.0
+   }
+  },
+  {
+   "file": "fake_12474_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Kairat_Nurtas_Zanar_Dugalova_Sen_meni_tusinbedin",
+    "qmax": 14.0
+   },
+   "hybrid@20": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 12.0
+   },
+   "hybrid@50": {
+    "pred": "Ninety_One_Kaiyrly_tun_2016",
+    "qmax": 12.0
+   }
+  },
+  {
+   "file": "fake_46048_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Tamara_Asar_Suisi_meni_gana_2019",
+    "qmax": 19.0
+   },
+   "hybrid@20": {
+    "pred": "4628_2017",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "4628_2017",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Moldir_Auelbekova_Sirkin_ai",
+    "qmax": 19.0
+   }
+  },
+  {
+   "file": "fake_34906_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "2Rar_Nege",
+    "qmax": 24.0
+   },
+   "hybrid@20": {
+    "pred": "PinkPantheress - Just For Me",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "PinkPantheress - Just For Me",
+    "qmax": 15.0
+   },
+   "hybrid@50": {
+    "pred": "PinkPantheress - Just For Me",
+    "qmax": 15.0
+   }
+  },
+  {
+   "file": "fake_52550_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "3669_Ninety_One_201",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "ROSE feat. Bruno Mars - Apt",
+    "qmax": 16.0
+   },
+   "hybrid@30": {
+    "pred": "ROSE feat. Bruno Mars - Apt",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "ROSE feat. Bruno Mars - Apt",
+    "qmax": 16.0
+   }
+  },
+  {
+   "file": "fake_42263_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Alan Walker feat. Sabrina Carpenter & Farruko - On My Way",
+    "qmax": 18.0
+   },
+   "hybrid@20": {
+    "pred": "Shakira - Waka Waka (Freemasons Club Mix)",
+    "qmax": 17.0
+   },
+   "hybrid@30": {
+    "pred": "Shakira - Waka Waka (Freemasons Club Mix)",
+    "qmax": 17.0
+   },
+   "hybrid@50": {
+    "pred": "Shakira - Waka Waka (Freemasons Club Mix)",
+    "qmax": 17.0
+   }
+  },
+  {
+   "file": "fake_49695_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Miras_Zugunusov_Sen_gana",
+    "qmax": 16.0
+   },
+   "hybrid@20": {
+    "pred": "Николай Басков & Михаил Казаков - Oh meschina! Tu che a Dio spiegasti l'ali (Lucia di Lammermoor)",
+    "qmax": 12.0
+   },
+   "hybrid@30": {
+    "pred": "AURORA — Nod-Krai (www.lightaudio.ru)",
+    "qmax": 15.0
+   },
+   "hybrid@50": {
+    "pred": "AURORA — Nod-Krai (www.lightaudio.ru)",
+    "qmax": 15.0
+   }
+  },
+  {
+   "file": "fake_31788_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Basement - Covet",
+    "qmax": 18.0
+   },
+   "hybrid@20": {
+    "pred": "Michael Jackson - Smooth Criminal",
+    "qmax": 15.0
+   },
+   "hybrid@30": {
+    "pred": "Chancha Via Circuito - Sueno en Paraguay",
+    "qmax": 16.0
+   },
+   "hybrid@50": {
+    "pred": "Nickelback - When We Stand Together",
+    "qmax": 19.0
+   }
+  },
+  {
+   "file": "fake_51491_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Tamara_Asar_Suisi_meni_gana_2019",
+    "qmax": 24.0
+   },
+   "hybrid@20": {
+    "pred": "Madina_Saduaqasova_Suigen_zurek",
+    "qmax": 18.0
+   },
+   "hybrid@30": {
+    "pred": "Madina_Saduaqasova_Suigen_zurek",
+    "qmax": 18.0
+   },
+   "hybrid@50": {
+    "pred": "Madina_Saduaqasova_Suigen_zurek",
+    "qmax": 18.0
+   }
+  },
+  {
+   "file": "fake_02906_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 14.0
+   },
+   "hybrid@20": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 14.0
+   },
+   "hybrid@30": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 14.0
+   },
+   "hybrid@50": {
+    "pred": "KATSEYE - Gnarly",
+    "qmax": 14.0
+   }
+  },
+  {
+   "file": "fake_43467_udio_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Madina_Saduaqasova_Suigen_zurek",
+    "qmax": 13.0
+   },
+   "hybrid@20": {
+    "pred": "Christina Aguilera feat. C-Mos & Axwell - Something's Got A Hold On Me (Dj Kirillich Mashup)",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Aqbota_Kerimbekova_Zan_azabym",
+    "qmax": 14.0
+   },
+   "hybrid@50": {
+    "pred": "Aqbota_Kerimbekova_Zan_azabym",
+    "qmax": 14.0
+   }
+  },
+  {
+   "file": "fake_10664_suno_0.mp3",
+   "source": "sonics",
+   "classical": {
+    "pred": "Smokie - What Can I Do",
+    "qmax": 15.0
+   },
+   "hybrid@20": {
+    "pred": "Emin & JONY - Камин",
+    "qmax": 13.0
+   },
+   "hybrid@30": {
+    "pred": "Emin & JONY - Камин",
+    "qmax": 13.0
+   },
+   "hybrid@50": {
+    "pred": "Emin & JONY - Камин",
+    "qmax": 13.0
+   }
+  }
+ ]
+}

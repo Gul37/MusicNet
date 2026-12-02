@@ -1,0 +1,581 @@
+{
+ "classes": [
+  "bass",
+  "drums",
+  "lead",
+  "pad",
+  "pluck"
+ ],
+ "cfg": {
+  "sr": 16000,
+  "n_fft": 1024,
+  "hop_length": 256,
+  "n_mels": 64,
+  "fmin": 20.0,
+  "fmax": 8000.0
+ },
+ "widths": [
+  32,
+  64,
+  128,
+  128
+ ],
+ "params": 582949,
+ "data_dir": "data/demo",
+ "n_files": 500,
+ "bad_files": [],
+ "tracks": {
+  "train": 350,
+  "val": 75,
+  "test": 75
+ },
+ "n_train": 350,
+ "n_val": 75,
+ "n_test": 75,
+ "epochs": 12,
+ "epochs_run": 12,
+ "lr": 0.002,
+ "batch": 32,
+ "augment": true,
+ "train_time_sec": 273.1807265281677,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 1.004683941602707,
+   "train_acc": 0.709375,
+   "val_loss": 2.796552896499634,
+   "val_acc": 0.2,
+   "val_f1": 0.06666666666666668,
+   "val_track_acc": 0.2,
+   "sec": 22.1477108001709
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.4802515059709549,
+   "train_acc": 0.959375,
+   "val_loss": 4.067606449127197,
+   "val_acc": 0.2,
+   "val_f1": 0.06666666666666668,
+   "val_track_acc": 0.2,
+   "sec": 38.82303166389465
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.37649233639240265,
+   "train_acc": 0.971875,
+   "val_loss": 1.8746438026428223,
+   "val_acc": 0.4533333333333333,
+   "val_f1": 0.43383859305566014,
+   "val_track_acc": 0.4533333333333333,
+   "sec": 61.325751543045044
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.38353062272071836,
+   "train_acc": 0.959375,
+   "val_loss": 0.666135311126709,
+   "val_acc": 0.64,
+   "val_f1": 0.6134798534798535,
+   "val_track_acc": 0.64,
+   "sec": 85.34726881980896
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.3029609352350235,
+   "train_acc": 0.9875,
+   "val_loss": 0.11958976835012436,
+   "val_acc": 0.9733333333333334,
+   "val_f1": 0.9732142857142858,
+   "val_track_acc": 0.9733333333333334,
+   "sec": 109.76765966415405
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.3142898142337799,
+   "train_acc": 0.984375,
+   "val_loss": 0.042743418365716934,
+   "val_acc": 1.0,
+   "val_f1": 1.0,
+   "val_track_acc": 1.0,
+   "sec": 128.3882794380188
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.2754215657711029,
+   "train_acc": 1.0,
+   "val_loss": 0.020271042361855507,
+   "val_acc": 1.0,
+   "val_f1": 1.0,
+   "val_track_acc": 1.0,
+   "sec": 148.9765808582306
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.27042134404182433,
+   "train_acc": 1.0,
+   "val_loss": 0.07438687980175018,
+   "val_acc": 0.9866666666666667,
+   "val_f1": 0.9866518353726363,
+   "val_track_acc": 0.9866666666666667,
+   "sec": 173.28785014152527
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.26934594213962554,
+   "train_acc": 0.990625,
+   "val_loss": 0.015010624192655087,
+   "val_acc": 1.0,
+   "val_f1": 1.0,
+   "val_track_acc": 1.0,
+   "sec": 198.51431488990784
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.2637201175093651,
+   "train_acc": 0.996875,
+   "val_loss": 0.012768913991749287,
+   "val_acc": 1.0,
+   "val_f1": 1.0,
+   "val_track_acc": 1.0,
+   "sec": 222.91898441314697
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.268193981051445,
+   "train_acc": 1.0,
+   "val_loss": 0.011117015965282917,
+   "val_acc": 1.0,
+   "val_f1": 1.0,
+   "val_track_acc": 1.0,
+   "sec": 246.79545211791992
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.26560421884059904,
+   "train_acc": 0.996875,
+   "val_loss": 0.01010366715490818,
+   "val_acc": 1.0,
+   "val_f1": 1.0,
+   "val_track_acc": 1.0,
+   "sec": 270.7384886741638
+  }
+ ],
+ "val": {
+  "segment": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "per_class": {
+    "bass": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "drums": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "lead": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "pad": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "pluck": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    }
+   },
+   "confusion": [
+    [
+     15,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     15,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     15,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     15,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     15
+    ]
+   ],
+   "n": 75
+  },
+  "track": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "per_class": {
+    "bass": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "drums": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "lead": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "pad": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "pluck": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    }
+   },
+   "confusion": [
+    [
+     15,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     15,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     15,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     15,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     15
+    ]
+   ],
+   "n": 75
+  },
+  "loss": 0.042743418365716934
+ },
+ "test": {
+  "segment": {
+   "accuracy": 0.9866666666666667,
+   "macro_f1": 0.9866518353726363,
+   "per_class": {
+    "bass": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "drums": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "lead": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "pad": {
+     "precision": 0.9375,
+     "recall": 1.0,
+     "f1": 0.967741935483871,
+     "support": 15
+    },
+    "pluck": {
+     "precision": 1.0,
+     "recall": 0.9333333333333333,
+     "f1": 0.9655172413793104,
+     "support": 15
+    }
+   },
+   "confusion": [
+    [
+     15,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     15,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     15,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     15,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     14
+    ]
+   ],
+   "n": 75
+  },
+  "track": {
+   "accuracy": 0.9866666666666667,
+   "macro_f1": 0.9866518353726363,
+   "per_class": {
+    "bass": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "drums": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "lead": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 15
+    },
+    "pad": {
+     "precision": 0.9375,
+     "recall": 1.0,
+     "f1": 0.967741935483871,
+     "support": 15
+    },
+    "pluck": {
+     "precision": 1.0,
+     "recall": 0.9333333333333333,
+     "f1": 0.9655172413793104,
+     "support": 15
+    }
+   },
+   "confusion": [
+    [
+     15,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     15,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     15,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     15,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     14
+    ]
+   ],
+   "n": 75
+  },
+  "loss": 0.05183758586645126
+ },
+ "val_acc": 1.0,
+ "val_loss": 0.042743418365716934,
+ "confusion": [
+  [
+   15,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   15,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   15,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   15,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   14
+  ]
+ ],
+ "test_files": [
+  "data/demo/bass/bass_082.wav",
+  "data/demo/bass/bass_036.wav",
+  "data/demo/bass/bass_020.wav",
+  "data/demo/bass/bass_005.wav",
+  "data/demo/bass/bass_093.wav",
+  "data/demo/bass/bass_016.wav",
+  "data/demo/bass/bass_094.wav",
+  "data/demo/bass/bass_052.wav",
+  "data/demo/bass/bass_072.wav",
+  "data/demo/bass/bass_090.wav",
+  "data/demo/bass/bass_083.wav",
+  "data/demo/bass/bass_013.wav",
+  "data/demo/bass/bass_081.wav",
+  "data/demo/bass/bass_037.wav",
+  "data/demo/bass/bass_011.wav",
+  "data/demo/drums/drums_094.wav",
+  "data/demo/drums/drums_098.wav",
+  "data/demo/drums/drums_097.wav",
+  "data/demo/drums/drums_068.wav",
+  "data/demo/drums/drums_061.wav",
+  "data/demo/drums/drums_020.wav",
+  "data/demo/drums/drums_080.wav",
+  "data/demo/drums/drums_054.wav",
+  "data/demo/drums/drums_060.wav",
+  "data/demo/drums/drums_058.wav",
+  "data/demo/drums/drums_091.wav",
+  "data/demo/drums/drums_004.wav",
+  "data/demo/drums/drums_021.wav",
+  "data/demo/drums/drums_000.wav",
+  "data/demo/drums/drums_026.wav",
+  "data/demo/lead/lead_089.wav",
+  "data/demo/lead/lead_075.wav",
+  "data/demo/lead/lead_014.wav",
+  "data/demo/lead/lead_076.wav",
+  "data/demo/lead/lead_074.wav",
+  "data/demo/lead/lead_087.wav",
+  "data/demo/lead/lead_005.wav",
+  "data/demo/lead/lead_083.wav",
+  "data/demo/lead/lead_064.wav",
+  "data/demo/lead/lead_059.wav",
+  "data/demo/lead/lead_023.wav",
+  "data/demo/lead/lead_079.wav",
+  "data/demo/lead/lead_052.wav",
+  "data/demo/lead/lead_003.wav",
+  "data/demo/lead/lead_036.wav",
+  "data/demo/pad/pad_054.wav",
+  "data/demo/pad/pad_091.wav",
+  "data/demo/pad/pad_033.wav",
+  "data/demo/pad/pad_017.wav",
+  "data/demo/pad/pad_002.wav",
+  "data/demo/pad/pad_080.wav",
+  "data/demo/pad/pad_040.wav",
+  "data/demo/pad/pad_086.wav",
+  "data/demo/pad/pad_027.wav",
+  "data/demo/pad/pad_018.wav",
+  "data/demo/pad/pad_019.wav",
+  "data/demo/pad/pad_074.wav",
+  "data/demo/pad/pad_061.wav",
+  "data/demo/pad/pad_011.wav",
+  "data/demo/pad/pad_065.wav",
+  "data/demo/pluck/pluck_096.wav",
+  "data/demo/pluck/pluck_043.wav",
+  "data/demo/pluck/pluck_091.wav",
+  "data/demo/pluck/pluck_048.wav",
+  "data/demo/pluck/pluck_071.wav",
+  "data/demo/pluck/pluck_072.wav",
+  "data/demo/pluck/pluck_054.wav",
+  "data/demo/pluck/pluck_092.wav",
+  "data/demo/pluck/pluck_026.wav",
+  "data/demo/pluck/pluck_075.wav",
+  "data/demo/pluck/pluck_051.wav",
+  "data/demo/pluck/pluck_094.wav",
+  "data/demo/pluck/pluck_063.wav",
+  "data/demo/pluck/pluck_085.wav",
+  "data/demo/pluck/pluck_014.wav"
+ ]
+}

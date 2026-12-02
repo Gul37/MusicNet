@@ -107,6 +107,7 @@ src/transfer.py        EfficientAT трансферлік оқыту (жанр):
 src/ai_transfer.py     ЖИ детекторы: EfficientAT белгілері + LogReg, SpecCNN-мен бірігу (EnsembleAI)
 src/ai_tta.py          ЖИ детекторы: жылдамдық TTA (val-да таңдау, test-те тексеру)
 src/clap_search.py     CLAP: мәтінмен музыка іздеу және тректі сөзбен сипаттау
+src/name_search.py     Орындаушы/ән атауы бойынша іздеу (кирилл↔латын) және CLAP бойынша дыбысы ұқсас әндер
 src/arch_zoo.py        Төрт жанр архитектурасын бір интерфейспен жүктеу (сайттағы салыстыру)
 src/arch_compare.py    Архитектураларды бірдей test тректерінде бағалау және McNemar
 src/train.py           Оқыту (AdamW, warmup+cosine, ерте тоқтату), метрикалар

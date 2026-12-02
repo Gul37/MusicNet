@@ -195,3 +195,23 @@ def smart_translate(text: str, translator=None) -> dict:
     extra = [s for s in dict.fromkeys(special) if s.split(",")[0].lower() not in nmt.lower()]
     r.update({"prompt": nmt + (" — " + "; ".join(extra) if extra else ""), "method": "nllb", "nllb": nmt})
     return r
+
+
+# Ағылшынша музыкалық сипаттама сөздері: «rock», «sad piano» — сипаттама, ал «the weeknd» — орындаушы аты
+_EN_WORDS = ({w for d in CATS.values() for en in d.values() for w in re.findall(r"[a-z]+", en)}
+             | {w for _, en in PHRASES.values() for w in re.findall(r"[a-z]+", en)}
+             | set("music song songs melody chill lofi beat beats vocal vocals singer singing sung instrumental "
+                   "upbeat melancholic relaxing relaxed soft quiet loud acoustic electric guitar guitars drum drums "
+                   "piano strings orchestral classical hip hop rap pop rock metal jazz blues edm dance dancing "
+                   "ambient synth synths female male girl boy voice voices kazakh dombra kobyz sad happy calm "
+                   "romantic energetic dark slow fast heavy bass sleep sleeping study workout party night "
+                   "morning summer rain by of and in for an to like some".split()))
+
+
+def is_description(text: str) -> bool:
+    """Сұраныс музыкалық сипаттама ма (көңіл-күй, аспап, жанр…) — әйтпесе орындаушы не ән атауы деп есептеледі."""
+    if has_cyrillic(text):
+        r = translate(text)
+        return bool(r["matched"]) and coverage(r) >= COVERAGE
+    words = re.findall(r"[a-z]+", text.lower())
+    return bool(words) and all(w in _EN_WORDS or w in STOP for w in words)

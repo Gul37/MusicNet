@@ -3060,13 +3060,16 @@ def page_search():
     st.header(t("Мәтінмен іздеу", "Поиск по описанию", "Search by description"))
     st.caption(t("Әннің атауын білмесеңіз, оны сипаттаңыз. CLAP моделі дыбыс пен мәтінді бір кеңістікке түсіреді: "
                  "сипаттамаға ең жақын әндер кітапханадан табылады. Модель ағылшынша оқытылған, сондықтан қазақша не "
-                 "орысша сұраныс музыкалық сөздік арқылы ағылшыншаға аударылады.",
+                 "орысша сұраныс музыкалық сөздік арқылы ағылшыншаға аударылады. Орындаушының атын жазсаңыз — оның "
+                 "әндері және дыбысы соларға ұқсас басқа әндер шығады.",
                  "Не знаете название — опишите песню. Модель CLAP переводит звук и текст в одно пространство и находит "
                  "в библиотеке самые близкие к описанию песни. Модель обучена на английском, поэтому запрос на казахском "
-                 "или русском переводится музыкальным словарём.",
+                 "или русском переводится музыкальным словарём. Напишите имя исполнителя — появятся его песни и "
+                 "похожие на них по звучанию.",
                  "Don't know the title? Describe the song. The CLAP model maps audio and text into one space and finds "
                  "the library songs closest to your description. It was trained in English, so Kazakh or Russian "
-                 "queries are translated with a music dictionary."))
+                 "queries are translated with a music dictionary. Type an artist name to get their songs and "
+                 "similar-sounding ones."))
     clap, index = clap_model(), clap_index()
     if clap is None or index is None:
         st.info(t("Іздеу индексі әлі жасалмаған: `python -m src.clap_search build`.",
@@ -3078,14 +3081,21 @@ def page_search():
     with st.container(key="card_search"):
         pick = st.pills(t("Дайын сұраныстар", "Готовые запросы", "Ready-made queries"), list(labels),
                         format_func=labels.get, key="srch_pick")
-        free = st.text_input(t("Не өз сипаттамаңыз (қазақша, орысша не ағылшынша)",
-                               "Или своё описание (по-казахски, по-русски или по-английски)",
-                               "Or your own description (Kazakh, Russian or English)"),
+        free = st.text_input(t("Не өз сипаттамаңыз, не орындаушы аты (қазақша, орысша не ағылшынша)",
+                               "Или своё описание, или имя исполнителя (по-казахски, по-русски или по-английски)",
+                               "Or your own description, or an artist name (Kazakh, Russian or English)"),
                              placeholder=t("мысалы: домбырамен айтылған мұңды баяу ән", "например: грустная песня с гитарой",
                                            "e.g. slow dreamy song with female vocals and piano"), key="srch_text")
     query = PRESETS[pick][1] if pick is not None and not free.strip() else ""
+    name_hits, described = [], True
     if free.strip():
-        from src.kk_query import COVERAGE, coverage, has_cyrillic, smart_translate, translate
+        from src.kk_query import COVERAGE, coverage, has_cyrillic, is_description, smart_translate, translate
+        from src.name_search import find_by_name
+        name_hits = find_by_name(index, free)
+        described = is_description(free)
+        if name_hits and not described:                  # орындаушы не ән атауы: «ninety one», «Бритни Спирс»
+            search_by_name(index, free, name_hits)
+            return
         if has_cyrillic(free):
             # сөздік сөйлемнің көп бөлігін танымаса ғана NLLB жүктеледі (≈ 1 ГБ жад, бірінші рет ≈ 30–60 с)
             need_nmt = coverage(translate(free)) < COVERAGE
@@ -3093,9 +3103,12 @@ def page_search():
             with st.spinner(t("Аударылуда (NLLB)…", "Перевод (NLLB)…", "Translating (NLLB)…")) if nmt else nullcontext():
                 tr = smart_translate(free, nmt)
             if not tr["prompt"]:
-                st.warning(t("Сөздер танылмады. Музыкалық сөздермен жазып көріңіз: мұңды, баяу, домбыра, әйел дауысы, рок…",
-                             "Слова не распознаны. Попробуйте музыкальные слова: грустная, медленная, гитара, рок…",
-                             "No words recognised. Try music words: sad, slow, dombra, female vocals, rock…"))
+                st.warning(t("Сөздер танылмады. Музыкалық сөздермен (мұңды, баяу, домбыра, әйел дауысы, рок…) "
+                             "не орындаушының атымен жазып көріңіз.",
+                             "Слова не распознаны. Попробуйте музыкальные слова (грустная, медленная, гитара, рок…) "
+                             "или имя исполнителя.",
+                             "No words recognised. Try music words (sad, slow, dombra, female vocals, rock…) "
+                             "or an artist name."))
                 return
             query = tr["prompt"]
             how = (t("NLLB нейрондық аудармасы арқылы", "нейросетевым переводом NLLB", "with NLLB neural translation")
@@ -3112,22 +3125,64 @@ def page_search():
     st.markdown("**" + t(f"«{query}» — ең жақын {len(hits)} ән", f"«{query}» — {len(hits)} самых близких песен",
                          f"“{query}” — the {len(hits)} closest songs") + "**")
     for name, path, score in hits:
-        with st.container(border=True):
-            a, b = st.columns([3, 1], vertical_alignment="center")
-            a.markdown(f"**{md_escape(name)}**")
-            b.progress(float(min(max((score + 0.1) / 0.7, 0.0), 1.0)),
-                       text=t(f"ұқсастық {score:.2f}", f"сходство {score:.2f}", f"similarity {score:.2f}"))
-            if Path(path).exists():
-                st.audio(path)
+        song_card(name, path, score, lo=-0.1, hi=0.6)
     st.caption(t(f"Ұқсастық — дыбыс пен мәтін векторларының косинусы (CLAP-та әдетте 0,1–0,5). Кітапханада "
                  f"{len(index['names'])} ән бар; модель жалпы сипаттамаларды (көңіл-күй, аспап, темп) жақсы табады, "
-                 "бірақ нақты орындаушы не ән атауын білмейді.",
+                 "ал орындаушыны атымен іздеу үшін оның атын жазыңыз.",
                  f"Сходство — косинус векторов звука и текста (в CLAP обычно 0,1–0,5). В библиотеке "
-                 f"{len(index['names'])} песен; модель хорошо находит общие описания (настроение, инструмент, темп), но "
-                 "не знает конкретных исполнителей и названий.",
+                 f"{len(index['names'])} песен; модель хорошо находит общие описания (настроение, инструмент, темп), а "
+                 "чтобы найти исполнителя, напишите его имя.",
                  f"Similarity is the cosine of the audio and text vectors (usually 0.1–0.5 in CLAP). The library has "
-                 f"{len(index['names'])} songs; the model handles general descriptions (mood, instrument, tempo) well "
-                 "but does not know specific artists or titles."))
+                 f"{len(index['names'])} songs; the model handles general descriptions (mood, instrument, tempo) well; "
+                 "to find an artist, type their name."))
+    if name_hits:                                         # «love», «happy» — әрі сипаттама, әрі ән атауы
+        with st.expander(t(f"Атауында «{free.strip()}» бар әндер ({len(name_hits)})",
+                           f"Песни с «{free.strip()}» в названии ({len(name_hits)})",
+                           f"Songs with “{free.strip()}” in the title ({len(name_hits)})")):
+            for i, _ in name_hits:
+                st.markdown("- " + md_escape(song_title(index["names"][i])))
+
+
+def song_title(stem: str) -> str:
+    from src.name_search import display_name
+    return display_name(stem)
+
+
+def song_card(name: str, path: str, score: float, lo: float, hi: float, audio: bool = True) -> None:
+    """Кітапхана әнінің карточкасы: атауы, ұқсастық жолағы және ойнатқыш."""
+    with st.container(border=True):
+        a, b = st.columns([3, 1], vertical_alignment="center")
+        a.markdown(f"**{md_escape(song_title(name))}**")
+        b.progress(float(min(max((score - lo) / (hi - lo), 0.0), 1.0)),
+                   text=t(f"ұқсастық {score:.2f}", f"сходство {score:.2f}", f"similarity {score:.2f}"))
+        if audio and Path(path).exists():
+            st.audio(path)
+
+
+def search_by_name(index: dict, query: str, hits: list[tuple[int, float]], show: int = 6) -> None:
+    """Орындаушы не ән атауы бойынша табылған әндер + CLAP дыбыс векторлары бойынша оларға ұқсас басқа әндер."""
+    from src.name_search import similar_to
+    names, paths = index["names"], index["paths"]
+    st.markdown("**" + t(f"«{query}» — атауы бойынша табылды: {len(hits)} ән",
+                         f"«{query}» — найдено по названию: {len(hits)}",
+                         f"“{query}” — found by name: {len(hits)}") + "**")
+    for i, _ in hits[:show]:
+        with st.container(border=True):
+            st.markdown(f"**{md_escape(song_title(names[i]))}**")
+            if Path(paths[i]).exists():
+                st.audio(paths[i])
+    if len(hits) > show:
+        st.caption(t("Тағы: ", "Ещё: ", "More: ") + "; ".join(md_escape(song_title(names[i])) for i, _ in hits[show:]))
+    sim = similar_to(index, [i for i, _ in hits], k=6)
+    st.markdown("**" + t("Дыбысы ұқсас басқа әндер", "Похожие по звучанию песни", "Similar-sounding songs") + "**")
+    st.caption(t("Табылған әндердің CLAP дыбыс векторлары орташаланып, оған ең жақын басқа әндер ұсынылады. Модель "
+                 "атауға емес, дыбысқа қарайды: көңіл-күйі, аспаптары, вокалы, темпі ұқсас әндер шығады.",
+                 "Звуковые векторы CLAP найденных песен усредняются, и предлагаются ближайшие к ним другие песни. "
+                 "Модель смотрит на звук, а не на название: похожи настроение, инструменты, вокал, темп.",
+                 "The CLAP audio vectors of the found songs are averaged and the nearest other songs are suggested. "
+                 "The model looks at the sound, not the title: similar mood, instruments, vocals and tempo."))
+    for i, score in sim:
+        song_card(names[i], paths[i], score, lo=0.7, hi=1.0)
 
 
 # ═════════════════════════ Зерттеу нәтижелері (барлығына ашық) ═════════════════════════

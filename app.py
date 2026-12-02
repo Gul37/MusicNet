@@ -9,6 +9,7 @@ import io
 import json
 import random
 import zipfile
+from contextlib import nullcontext
 from datetime import datetime
 from pathlib import Path
 
@@ -503,6 +504,25 @@ def clap_model():
     except Exception as e:                       # мыс. интернетсіз, модель кэште жоқ
         st.session_state["clap_error"] = f"{type(e).__name__}: {e}"
         return None
+
+
+@st.cache_resource(show_spinner=False)
+def _nllb(ready: bool):
+    if not ready:
+        return None
+    try:
+        from src.kk_query import Translator
+        return Translator()
+    except Exception as e:                       # мыс. файл бүлінген
+        st.session_state["nllb_error"] = f"{type(e).__name__}: {e}"
+        return None
+
+
+def nllb_translator():
+    """NLLB-200 (int8) — сөздік түсінбеген еркін сөйлемдер үшін. Модель толық жүктелмесе None (тек сөздік);
+    кэш кілті «дайын ба» — модель кейін жүктелсе, сайтты қайта іске қоспай-ақ қосылады."""
+    from src.kk_query import nllb_available
+    return _nllb(nllb_available())
 
 
 @st.cache_resource(show_spinner=False)
@@ -3065,19 +3085,25 @@ def page_search():
                                            "e.g. slow dreamy song with female vocals and piano"), key="srch_text")
     query = PRESETS[pick][1] if pick is not None and not free.strip() else ""
     if free.strip():
-        from src.kk_query import has_cyrillic, translate
+        from src.kk_query import COVERAGE, coverage, has_cyrillic, smart_translate, translate
         if has_cyrillic(free):
-            tr = translate(free)
+            # сөздік сөйлемнің көп бөлігін танымаса ғана NLLB жүктеледі (≈ 1 ГБ жад, бірінші рет ≈ 30–60 с)
+            need_nmt = coverage(translate(free)) < COVERAGE
+            nmt = nllb_translator() if need_nmt else None
+            with st.spinner(t("Аударылуда (NLLB)…", "Перевод (NLLB)…", "Translating (NLLB)…")) if nmt else nullcontext():
+                tr = smart_translate(free, nmt)
             if not tr["prompt"]:
                 st.warning(t("Сөздер танылмады. Музыкалық сөздермен жазып көріңіз: мұңды, баяу, домбыра, әйел дауысы, рок…",
                              "Слова не распознаны. Попробуйте музыкальные слова: грустная, медленная, гитара, рок…",
                              "No words recognised. Try music words: sad, slow, dombra, female vocals, rock…"))
                 return
             query = tr["prompt"]
-            st.caption(t("Іздеу сұранысы (музыкалық сөздік арқылы аударылды): ", "Запрос (переведён музыкальным словарём): ",
-                         "Query (translated with the music dictionary): ") + f"*{query}*"
-                       + (t(" · танылмаған сөздер: ", " · не распознано: ", " · not recognised: ") + ", ".join(tr["unknown"])
-                          if tr["unknown"] else ""))
+            how = (t("NLLB нейрондық аудармасы арқылы", "нейросетевым переводом NLLB", "with NLLB neural translation")
+                   if tr["method"] == "nllb" else t("музыкалық сөздік арқылы", "музыкальным словарём", "with the music dictionary"))
+            st.caption(t(f"Іздеу сұранысы ({how} аударылды): ", f"Запрос (переведён {how}): ", f"Query (translated {how}): ")
+                       + f"*{query}*"
+                       + (t(" · сөздікте жоқ сөздер: ", " · нет в словаре: ", " · not in the dictionary: ")
+                          + ", ".join(tr["unknown"]) if tr["unknown"] and tr["method"] == "dictionary" else ""))
         else:
             query = free.strip()
     if not query:

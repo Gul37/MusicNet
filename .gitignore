@@ -36,5 +36,7 @@ checkpoint*.pt
 # Логтар, сақтық көшірме, уақытша тест файлдары
 logs_*.txt
 models_backup/
+# NLLB аудармашы моделі (2,4 ГБ, GitHub-тың 100 МБ шегінен үлкен): README-дегі командамен жүктеледі
+models_nllb/
 _*_test_app.py
 .claude/

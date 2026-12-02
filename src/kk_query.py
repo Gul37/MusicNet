@@ -138,3 +138,60 @@ def translate(text: str) -> dict:
 
 def has_cyrillic(text: str) -> bool:
     return bool(re.search(r"[а-яәіңғүұқөһё]", text.lower()))
+
+
+# ───────────────────────── NLLB: еркін сөйлемдерге нейрондық аударма ─────────────────────────
+# Жергілікті көшірме (curl арқылы жүктелген, 2,4 ГБ — git-ке жүктелмейді); жоқ болса — Hugging Face-тен
+_LOCAL_NLLB = __import__("pathlib").Path(__file__).resolve().parent.parent / "models_nllb"
+NLLB_NAME = str(_LOCAL_NLLB)
+NLLB_BYTES = 2_460_000_000      # pytorch_model.bin толық көлемі (≈ 2,46 ГБ); жартылай жүктелсе — қолданылмайды
+
+
+def nllb_available() -> bool:
+    """NLLB тек толық жүктелген жергілікті көшірмеден іске қосылады: сайт интернеттен 2,5 ГБ жүктеп тұрып қалмауы үшін."""
+    f = _LOCAL_NLLB / "pytorch_model.bin"
+    return f.exists() and f.stat().st_size >= NLLB_BYTES and (_LOCAL_NLLB / "sentencepiece.bpe.model").exists()
+COVERAGE = 0.6          # сөздік сөйлем сөздерінің кемінде 60 %-ын танымаса — NLLB қосылады
+
+
+class Translator:
+    """NLLB-200 (Costa-jussà et al., 2022): 200 тілде оқытылған Transformer кодер-декодер, 600 M параметр.
+    CPU-да жылдам әрі аз жад алуы үшін Linear қабаттары int8-ке сығылады (динамикалық квантизация)."""
+
+    def __init__(self, name: str = NLLB_NAME):
+        import torch
+        from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+        self.tok = AutoTokenizer.from_pretrained(name)
+        model = AutoModelForSeq2SeqLM.from_pretrained(name).eval()
+        self.model = torch.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+
+    def __call__(self, text: str) -> str:
+        import torch
+        src = "kaz_Cyrl" if re.search(r"[әіңғүұқөһ]", text.lower()) else "rus_Cyrl"
+        self.tok.src_lang = src
+        with torch.no_grad():
+            out = self.model.generate(**self.tok([text], return_tensors="pt"), max_new_tokens=48, num_beams=3,
+                                      forced_bos_token_id=self.tok.convert_tokens_to_ids("eng_Latn"))
+        return self.tok.decode(out[0], skip_special_tokens=True).strip()
+
+
+def coverage(r: dict) -> float:
+    """Сөздік танған сөздердің үлесі (көмекші сөздер есептелмейді)."""
+    n_ok, n_bad = len(r["matched"]), len(r["unknown"])
+    return n_ok / max(n_ok + n_bad, 1)
+
+
+def smart_translate(text: str, translator=None) -> dict:
+    """Алдымен сөздік; сөйлемнің көп бөлігі танылмаса — NLLB бүкіл сөйлемді аударады, ал сөздік тапқан
+    қазақ музыкасына тән сөздер (домбыра, қобыз, күй…) оған қосылады (NLLB оларды жиі бұрмалайды).
+    Нәтиже: {"prompt", "method": "dictionary" | "nllb", ...}."""
+    r = translate(text)
+    r["method"] = "dictionary"
+    if translator is None or coverage(r) >= COVERAGE:
+        return r
+    nmt = translator(text)
+    special = [en for _, en in r["matched"] if any(k in en for k in ("dombra", "kobyz", "sybyzgy", "kazakh", "zither",
+                                                                      "jaw harp", "frame drum", "lullaby"))]
+    extra = [s for s in dict.fromkeys(special) if s.split(",")[0].lower() not in nmt.lower()]
+    r.update({"prompt": nmt + (" — " + "; ".join(extra) if extra else ""), "method": "nllb", "nllb": nmt})
+    return r

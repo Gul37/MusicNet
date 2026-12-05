@@ -93,6 +93,7 @@ python -m src.train --data data/gtzan --epochs 25 --out models
 | ЖИ детекторы: жылдамдық TTA | Жылдамдығы өзгерген ЖИ әні 58 % → 65 %, бірақ таза дыбыс 100 → 98 % — сондықтан негізгі шешімге қосылмады | `python -m src.ai_tta --model models_ai` |
 | CLAP мәтінмен іздеу | Кітапхананы сипаттама бойынша іздеу және тректі сөзбен сипаттау (zero-shot) | `python -m src.clap_search build` |
 | Қазақ каверлері | Сайттағы плагиат тексерісі кавердің түпнұсқасын кітапханадан таба ма (28 жұп, top-1/top-5/MRR) | `python -m src.kz_covers_eval` |
+| Бағаларды біріктіру | Qmax пен VerifierNet салмақтарын қазақ каверлерінде қайта табу (әнге қарай топталған 4-fold). Нәтиже: top-1 өзгермеді (31 %), сондықтан сайттағы калибрлеу өзгертілмеді | `python -m src.kz_fusion collect` · `cv` |
 | Архитектураларды салыстыру | Бірдей 150 test тректе дәлдік, macro-F1, параметр, жылдамдық, McNemar ↔ SpecCNN | `python -m src.arch_compare` |
 | Барлық нәтижені жинау | `results/ablation.json`, графиктер, `docs/ablation.md` | `python -m src.ablation` |
 

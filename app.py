@@ -1,4 +1,4 @@
-"""MusicNet — музыкалық аудио-спектрограммаларды жіктеу және интерактивті оқыту жүйесі.
+"""MusicNet — терең оқыту әдістері негізінде музыкалық аудионы талдау, түпнұсқалығын тексеру және іздеу жүйесі.
 
 Іске қосу:  streamlit run app.py
 """
@@ -275,12 +275,13 @@ def auth_gate() -> dict:
     admin_username, admin_password, admin_name = _admin_config()
     intro, left = st.columns([5, 6], gap="large")
     with intro.container(key="hero", height="stretch"):
-        eyebrow("Терең оқыту · спектрограмма · музыка", "Глубокое обучение · спектрограмма · музыка",
-                "Deep learning · spectrogram · music")
+        eyebrow("Терең оқыту · талдау · түпнұсқалық · іздеу", "Глубокое обучение · анализ · оригинальность · поиск",
+                "Deep learning · analysis · originality · search")
         st.title("MusicNet")
-        st.markdown(t("Музыкалық аудио-спектрограммаларды жіктеу және интерактивті оқыту жүйесі.",
-                      "Система классификации музыкальных аудио-спектрограмм и интерактивного обучения.",
-                      "A system for classifying music audio spectrograms and learning interactively."))
+        st.markdown(t("Терең оқыту әдістері негізінде музыкалық аудионы талдау, түпнұсқалығын тексеру және іздеу жүйесі.",
+                      "Система анализа музыкального аудио, проверки его оригинальности и поиска на основе методов "
+                      "глубокого обучения.",
+                      "A deep-learning system for analysing music audio, checking its originality and searching it."))
         st.divider()
         features = [(":material/graphic_eq:", t("Жанрды анықтау", "Определение жанра", "Genre recognition"),
                      t("10 жанр, 3 секундтық бөліктер бойынша", "10 жанров, по фрагментам в 3 секунды",
@@ -288,9 +289,12 @@ def auth_gate() -> dict:
                     (":material/piano:", t("Аспаптарды табу", "Поиск инструментов", "Instrument detection"),
                      t(f"{len(INSTRUMENTS)} аспап, уақыт бойынша", f"{len(INSTRUMENTS)} инструментов, во времени",
                        f"{len(INSTRUMENTS)} instruments, over time")),
-                    (":material/quiz:", t("Квиз", "Квиз", "Quiz"),
-                     t("Құлақты жаттықтыру және рекордтар кестесі", "Тренировка слуха и таблица рекордов",
-                       "Ear training and a leaderboard")),
+                    (":material/verified:", t("Түпнұсқалық", "Оригинальность", "Originality"),
+                     t("Плагиат, кавер және ЖИ генерациясын тексеру", "Проверка на плагиат, каверы и генерацию ИИ",
+                       "Plagiarism, cover and AI-generation checks")),
+                    (":material/manage_search:", t("Іздеу", "Поиск", "Search"),
+                     t("Сипаттама не орындаушы бойынша (CLAP)", "По описанию или исполнителю (CLAP)",
+                       "By description or artist (CLAP)")),
                     (":material/description:", t("Есеп", "Отчёт", "Report"),
                      t("PDF, CSV және PNG форматында", "В форматах PDF, CSV и PNG", "As PDF, CSV and PNG"))]
         for icon, title, desc in features:
@@ -1023,8 +1027,65 @@ def page_home():
 
     st.header(t("Өзіңіз байқап көріңіз", "Попробуйте сами", "Try it yourself"))
     with st.container(horizontal=True):
-        for key in ("analyze", "compare", "quiz", "lab"):
+        for key in ("analyze", "compare", "search", "lab"):
             st.page_link(PAGES[key], width="content")
+
+
+# ═════════════════════════ Дыбыс жолдарын бөлу (Demucs) ═════════════════════════
+DEMUCS_TEXT = ("**Demucs** (Hybrid Transformer Demucs) — әнді төрт жолға бөлетін терең оқыту моделі: вокал, барабан, бас "
+               "және қалған аспаптар. Ол екі U-Net тармағынан тұрады: бірі дыбыс толқынын, екіншісі спектрограмманы "
+               "өңдейді, ал ортадағы **Transformer** екеуін байланыстырады. Модель кәсіби студиялық жазбалардың жеке "
+               "жолдарында (MUSDB18) оқытылған: әр аспаптың дыбысы қандай болатынын «біледі».",
+               "**Demucs** (Hybrid Transformer Demucs) — модель глубокого обучения, разделяющая песню на четыре дорожки: "
+               "вокал, ударные, бас и прочие инструменты. Она состоит из двух ветвей U-Net: одна обрабатывает звуковую "
+               "волну, другая — спектрограмму, а **Transformer** в середине связывает их. Модель обучена на отдельных "
+               "дорожках студийных записей (MUSDB18) и «знает», как звучит каждый инструмент.",
+               "**Demucs** (Hybrid Transformer Demucs) is a deep learning model that splits a song into four stems: "
+               "vocals, drums, bass and other instruments. It has two U-Net branches, one for the waveform and one for "
+               "the spectrogram, joined by a **Transformer** in the middle. It was trained on separate studio stems "
+               "(MUSDB18), so it “knows” how each instrument sounds.")
+
+
+def stems_view(stems: dict[str, np.ndarray], sr: int, seconds: float) -> None:
+    """Бөлінген жолдар: үлесі, ойнатқыш және спектрограмма (2 × 2 тор)."""
+    from src.separation import NAMES, SOURCES, energy_share
+    share = energy_share(stems)
+    st.caption(t(f"{len(next(iter(stems.values()))) / sr:.0f} секунд {seconds:.0f} секундта бөлінді. Пайыз — жолдың "
+                 "энергиядағы үлесі.", f"{len(next(iter(stems.values()))) / sr:.0f} секунд разделены за {seconds:.0f} с. "
+                 "Процент — доля дорожки в энергии.", f"{len(next(iter(stems.values()))) / sr:.0f} seconds separated in "
+                 f"{seconds:.0f} s. The percentage is the stem's share of the energy."))
+    cfg = SpecConfig()
+    for row in (SOURCES[:2], SOURCES[2:]):
+        for col, name in zip(st.columns(2, gap="large"), row):
+            with col:
+                st.markdown(f"**{t(*NAMES[name])}** · {share[name]:.0%}")
+                st.audio(stems[name], sample_rate=sr)
+                y16 = librosa.resample(stems[name], orig_sr=sr, target_sr=SR) if sr != SR else stems[name]
+                show(fig_spec(log_mel(y16[:CLIP_LEN * 10], cfg), cfg, "mel", h=1.9, w=6, colorbar=False))
+
+
+def demucs_tab(y: np.ndarray, sr: int, key: tuple) -> None:
+    """Талдау бетінің «Дыбыс жолдары» қойындысы: батырма басылғанда ғана бөлінеді (CPU-да ≈ 20 с / 30 с аудио)."""
+    st.markdown(t(*DEMUCS_TEXT))
+    dur = len(y) / sr
+    start = 0
+    if dur > 30:
+        start = st.slider(t("Қай жерінен бастап бөлу (30 секунд)", "С какого места разделить (30 секунд)",
+                            "Where to start (30 seconds)"), 0, int(dur - 30), 0, key="sep_start",
+                          format="%d s")
+    cur = st.session_state.get("sep")
+    if cur and cur["key"] == (key, start):
+        stems_view(cur["stems"], cur["sr"], cur["sec"])
+        return
+    if st.button(t("Жолдарға бөлу", "Разделить на дорожки", "Split into stems"), type="primary",
+                 icon=":material/call_split:", key="sep_go"):
+        with st.spinner(t("Demucs бөлуде (шамамен 20 секунд)…", "Demucs разделяет (около 20 секунд)…",
+                          "Demucs is separating (about 20 seconds)…")):
+            from src.separation import separate
+            stems, sec = separate(y[int(start * sr):], sr, max_sec=30.0)
+        st.session_state["sep"] = {"key": (key, start), "stems": stems, "sr": sr, "sec": sec}
+        st.rerun()
+
 
 
 # ═════════════════════════ Музыканы талдау ═════════════════════════
@@ -1164,7 +1225,7 @@ def page_analyze():
 
     tab_names = [t("Спектрограмма", "Спектрограмма", "Spectrogram"),
                  t("Плагиат және ЖИ", "Плагиат и ИИ", "Plagiarism & AI"), t("Жанр", "Жанр", "Genre"),
-                 t("Аспаптар", "Инструменты", "Instruments")]
+                 t("Аспаптар", "Инструменты", "Instruments"), t("Дыбыс жолдары", "Дорожки", "Stems")]
     if has_class:
         tab_names.append(t("Дыбыс класы", "Класс звука", "Sound class"))
     sims = similar_clips(A["genre_emb"]) if "genre_emb" in A else []
@@ -1200,7 +1261,7 @@ def page_analyze():
 
     # ── плагиат және ЖИ ──
     with next(tabs):
-        check_tab(A.get("check"))
+        check_tab(A.get("check"), A["y16"], SR)
 
     # ── жанр ──
     with next(tabs):
@@ -1271,6 +1332,10 @@ def page_analyze():
                         chips(v)
             if len(A["instr_starts"]) > 1:
                 show(fig_instr_timeline(rows, A["instr_P"], A["instr_starts"], offset=start))
+
+    # ── дыбыс жолдары (Demucs) ──
+    with next(tabs):
+        demucs_tab(ys, sr32, key)
 
     # ── дыбыс класы ──
     if has_class:
@@ -1623,8 +1688,68 @@ def warning_box(title: str, notes: list[str]) -> None:
         st.markdown("\n".join(f"- {n}" for n in notes))
 
 
-def check_tab(res: dict | None) -> None:
-    """«Плагиат және ЖИ» қойындысы: толық қорытынды және әуені ұқсас әндер кестесі."""
+@st.cache_data(show_spinner=False, max_entries=2)
+def _library_files(stamp: float) -> dict[str, str]:
+    return {p.stem: str(p) for p in matching.audio_files(["data/library"])}
+
+
+def library_file(name: str) -> str | None:
+    """Кітапхана әнінің файлы (индексте тек атауы сақталады)."""
+    p = matching.INDEX_PATH
+    return _library_files(p.stat().st_mtime if p.exists() else 0.0).get(name)
+
+
+def side_by_side(s: dict, y: np.ndarray, sr: int) -> None:
+    """Күдікті әнмен қатар салыстыру: сәйкес бөліктерді тыңдау және әуен сәйкестігінің матрицасы."""
+    from src.plots import fig_alignment
+    with st.expander(t("Қатар салыстыру: тыңдап көру және әуен сәйкестігі", "Сравнить рядом: прослушать и увидеть "
+                       "совпадение мелодии", "Side by side: listen and see the melody match"),
+                     icon=":material/compare:"):
+        q0, r0 = s["query_sec"], s["ref_sec"]
+        span = float(min(max(s["span_sec"], 6.0), 30.0))
+        a, b = st.columns(2, gap="large")
+        with a:
+            st.markdown("**" + t("Сіздің трек", "Ваш трек", "Your track") + f"** · {mmss(q0)}–{mmss(q0 + span)}")
+            st.audio(y[int(q0 * sr):int((q0 + span) * sr)], sample_rate=sr)
+        with b:
+            st.markdown(f"**{md_escape(song_title(s['name']))}** · {mmss(r0)}–{mmss(r0 + span)}")
+            path = library_file(s["name"])
+            if path:
+                st.audio(path, start_time=int(r0), end_time=int(np.ceil(r0 + span)))
+            else:
+                st.caption(t("Кітапхана файлы табылмады.", "Файл библиотеки не найден.", "Library file not found."))
+        lib = song_library()
+        if lib is None:
+            return
+        y22 = librosa.resample(y, orig_sr=sr, target_sr=matching.SR)
+        Cq, Cr = matching.chroma(y22), lib.frames(s["track"])
+        B = matching.cross_recurrence(matching.embed(Cq), matching.embed(np.roll(Cr, s["transpose"] % 12, axis=0)))
+        parts = [(c["query_sec"], c["ref_sec"], c["dur_sec"]) for c in s.get("copied") or [] if c["dur_sec"] >= 8] \
+            or [(q0, r0, s["span_sec"])]
+        c1, c2 = st.columns([3, 2], gap="large", vertical_alignment="center")
+        with c1:
+            show(fig_alignment(B, matching.FRAME_SEC, parts, song_title(s["name"]),
+                               t("Әуен сәйкестігінің матрицасы", "Матрица совпадения мелодии", "Melody match matrix")))
+        with c2:
+            tr = s["transpose"]
+            st.markdown(t(
+                "Әр нүкте — сіздің тректің бір сәті мен кітапхана әнінің бір сәтінің әуені (хрома) өзара ең жақын "
+                "екенін білдіреді. **Диагональ сызық** — екі әнде бір әуен бір ретпен қатарынан қайталанады: "
+                "көшірменің негізгі белгісі. Сары жақтау — сәйкес бөліктер."
+                + (f" Әуен {abs(tr)} жартытон {'жоғары' if tr > 0 else 'төмен'} транспозицияланған." if tr else ""),
+                "Каждая точка означает, что мелодия (хрома) момента вашего трека и момента песни из библиотеки — "
+                "взаимно ближайшие. **Диагональная линия** — одна мелодия идёт в обеих песнях подряд в том же "
+                "порядке: главный признак копии. Жёлтая рамка — совпавшие фрагменты."
+                + (f" Мелодия транспонирована на {abs(tr)} полутона {'выше' if tr > 0 else 'ниже'}." if tr else ""),
+                "Each dot means the melody (chroma) at a moment of your track and a moment of the library song are "
+                "mutual nearest neighbours. A **diagonal line** means the same melody runs in both songs in the same "
+                "order: the key sign of a copy. The gold frame marks the matching parts."
+                + (f" The melody is transposed {abs(tr)} semitone(s) {'up' if tr > 0 else 'down'}." if tr else "")))
+
+
+def check_tab(res: dict | None, y: np.ndarray | None = None, sr: int = SR) -> None:
+    """«Плагиат және ЖИ» қойындысы: толық қорытынды және әуені ұқсас әндер кестесі.
+    y берілсе (талданған бөліктің аудиосы) — күдікті әндерді қатар тыңдап салыстыруға болады."""
     if res is None:
         st.info(t("Тректі қайта талдаңыз.", "Проанализируйте трек ещё раз.", "Analyse the track again."))
         return
@@ -1685,6 +1810,8 @@ def check_tab(res: dict | None) -> None:
                     st.caption(t("Сәйкес бөліктер: ", "Совпадающие фрагменты: ", "Matching parts: ") + " · ".join(
                         f"{mmss(c['query_sec'])}–{mmss(c['query_sec'] + c['dur_sec'])} → "
                         f"{mmss(c['ref_sec'])}–{mmss(c['ref_sec'] + c['dur_sec'])}" for c in parts))
+                if y is not None:
+                    side_by_side(s, y, sr)
         elif not m:
             st.info(t("Әуені ұқсас ән табылмады.", "Песен с похожей мелодией не найдено.",
                       "No song with a similar melody was found."))
@@ -1850,318 +1977,140 @@ def check_tab(res: dict | None) -> None:
                 notes)
 
 
-# ═════════════════════════ Квиз ═════════════════════════
-QUIZ_TITLES = {"instr": ("Аспап", "Инструмент", "Instrument"), "class": ("Класс", "Класс", "Class"),
-               "genre": ("Жанр", "Жанр", "Genre")}
+# ═════════════════════════ Модельдер зертханасы ═════════════════════════
+LAB_VIEWS = {
+    "overview": ("Жалпы схема", "Общая схема", "Overview"),
+    "spec": ("Спектрограмма", "Спектрограмма", "Spectrogram"),
+    "cnn": ("CNN", "CNN", "CNN"),
+    "crnn": ("CRNN", "CRNN", "CRNN"),
+    "transformer": ("Transformer", "Transformer", "Transformer"),
+    "effat": ("EfficientAT", "EfficientAT", "EfficientAT"),
+    "ai": ("ЖИ детекторы", "Детектор ИИ", "AI detector"),
+    "plag": ("Плагиат", "Плагиат", "Plagiarism"),
+    "clap": ("CLAP іздеу", "Поиск CLAP", "CLAP search"),
+    "demucs": ("Demucs", "Demucs", "Demucs"),
+}
+LAB_LONG = 10.0      # EfficientAT, CLAP, ЖИ және саусақ ізі 10 с кіріс алады
 
 
-def _score(key):
-    return st.session_state.setdefault(f"score_{key}", {"me": 0, "n": 0})
-
-
-def _record(kind: str, question: str, answer: str) -> None:
-    ok = answer == question
-    sc = _score(kind)
-    sc["me"] += int(ok)
-    sc["n"] += 1
-    user = current_user()
-    storage.add_quiz_answer(USER_DB, user["username"], user["display_name"], kind, ok,
-                            question=question, answer=answer)
-
-
-def quiz_item(kind: str, key: str | None) -> str:
-    """Квиз сұрағының (немесе жауабының) атауы ағымдағы тілде."""
-    if not key:
-        return "—"
-    if kind == "instr":
-        return quiz_instr(key)[0] if key in QUIZ_INSTRUMENTS else key
-    return cname(key)
-
-
-def score_panel():
-    """Осы сессиядағы есеп: әр бөлімде неше сұраққа дұрыс жауап бердіңіз."""
-    with MetricRow(len(QUIZ_TITLES)) as row:
-        for key, title in QUIZ_TITLES.items():
-            s = st.session_state.get(f"score_{key}") or {"me": 0, "n": 0}
-            row.metric(t(*title) + " · " + t("осы сессия", "эта сессия", "this session"),
-                       f"{s['me']} / {s['n']}" if s["n"] else "—",
-                       t(f"{s['me'] / s['n']:.0%} дұрыс", f"{s['me'] / s['n']:.0%} верно",
-                         f"{s['me'] / s['n']:.0%} correct") if s["n"] else t("әзірге жауап жоқ", "ответов пока нет",
-                                                                            "no answers yet"),
-                       delta_color="off", delta_arrow="off", border=True)
-
-
-def quiz_buttons(key: str, answered: bool, guess) -> tuple[bool, bool]:
-    with st.container(horizontal=True):
-        check = st.button(t("Тексеру", "Проверить", "Check"), type="primary", disabled=answered or guess is None,
-                          key=f"check_{key}")
-        nxt = st.button(t("Келесі сұрақ", "Следующий вопрос", "Next question"), key=f"next_{key}")
-    return check, nxt
-
-
-def quiz_instrument():
-    if not QUIZ_INSTR.exists():
-        st.warning(t("Аспап үлгілері табылмады (assets/quiz/instrument).", "Не найдены образцы инструментов.",
-                     "Instrument samples are missing."))
-        return
-    files = sorted(QUIZ_INSTR.glob("*/*.ogg"))
-    insts = sorted({f.parent.name for f in files if f.parent.name in QUIZ_INSTRUMENTS})
-    ss = st.session_state
-    hard = st.toggle(t("Қиын деңгей: барлық аспаптың ішінен таңдау", "Сложный уровень: выбор из всех инструментов",
-                       "Hard mode: choose from all instruments"), key="instr_hard")
-
-    def new_q():
-        f = random.choice([f for f in files if f.parent.name in insts])
-        true = f.parent.name
-        opts = random.sample([i for i in insts if i != true], 3) + [true]
-        random.shuffle(opts)
-        ss.qi = {"file": str(f), "true": true, "opts": opts, "answered": False}
-
-    if "qi" not in ss:
-        new_q()
-    q = ss.qi
-    y, sr = librosa.load(q["file"], sr=22050, mono=True)
-    with st.container(key="card_quiz_instr"):
-        eyebrow("Сұрақ", "Вопрос", "Question")
-        st.markdown(t("Тыңдаңыз да, қай аспап екенін табыңыз.", "Послушайте и угадайте инструмент.",
-                      "Listen and name the instrument."))
-        st.audio(wav_bytes(y, sr), format="audio/wav")
-        opts = insts if hard else q["opts"]
-        guess = st.pills(t("Жауабыңыз", "Ваш ответ", "Your answer"), opts,
-                         format_func=lambda i: quiz_instr(i)[0], disabled=q["answered"],
-                         key=f"gi_{q['file']}_{hard}")
-    check, nxt = quiz_buttons("instr", q["answered"], guess)
-    if check:
-        q.update(answered=True, guess=guess)
-        _record("instr", q["true"], guess)
-        st.rerun()
-    if nxt:
-        new_q()
-        st.rerun()
-    if q["answered"]:
-        name, group, _, desc = quiz_instr(q["true"])
-        ok = q["guess"] == q["true"]
-        (st.success if ok else st.error)(t(f"{verdict(ok)}. Бұл — **{name}** ({group}).",
-                                           f"{verdict(ok)}. Это **{name}** ({group}).",
-                                           f"{verdict(ok)}. It's the **{name}** ({group})."))
-        st.markdown(desc)
-        y16 = librosa.resample(y, orig_sr=sr, target_sr=SR)
-        show(fig_spec(log_mel(y16, SpecConfig()), SpecConfig(), "mel",
-                      title=t(f"{name}: log-mel спектрограмма", f"{name}: log-mel спектрограмма",
-                              f"{name}: log-mel spectrogram"), h=2.6))
-    st.caption(t("Дыбыстар: Philharmonia Orchestra үлгілері (18 аспап, 135 нота).",
-                 "Звуки: сэмплы Philharmonia Orchestra (18 инструментов, 135 нот).",
-                 "Sounds: Philharmonia Orchestra samples (18 instruments, 135 notes)."))
-
-
-def quiz_class():
-    c = class_clf()
-    if c is None:
-        st.warning(t("Класс моделі жоқ.", "Модели классов нет.", "There is no class model."))
-        return
-    ss = st.session_state
-
-    def new_q():
-        ss.qc = {"cls": random.choice(c.classes), "seed": random.randint(0, 10**6), "answered": False}
-
-    if "qc" not in ss:
-        new_q()
-    q = ss.qc
-    y = synth_clip(q["cls"], np.random.default_rng(q["seed"] + 500_000))
-    s = c.spec(y)
-    hard = st.toggle(t("Қиын деңгей: дыбыссыз, тек спектрограмма бойынша", "Сложный уровень: без звука, только по спектрограмме",
-                       "Hard mode: no sound, spectrogram only"), key="class_hard")
-    with st.container(key="card_quiz_class"):
-        eyebrow("Сұрақ", "Вопрос", "Question")
-        show(fig_spec(s, c.cfg, "mel", None, t("Бұл қай класс?", "Какой это класс?", "Which class is it?"), h=2.6))
-        if not hard:
-            st.audio(wav_bytes(y), format="audio/wav")
-        guess = st.pills(t("Жауабыңыз", "Ваш ответ", "Your answer"), c.classes,
-                         disabled=q["answered"], format_func=cname, key=f"gc_{q['seed']}")
-    check, nxt = quiz_buttons("class", q["answered"], guess)
-    if check:
-        q.update(answered=True, guess=guess)
-        _record("class", q["cls"], guess)
-        st.rerun()
-    if nxt:
-        new_q()
-        st.rerun()
-    if q["answered"]:
-        ok = q["guess"] == q["cls"]
-        (st.success if ok else st.error)(
-            t(f"{verdict(ok)}. Дұрыс жауап: **{cname(q['cls'])}**.",
-              f"{verdict(ok)}. Правильный ответ: **{cname(q['cls'])}**.",
-              f"{verdict(ok)}. The answer is **{cname(q['cls'])}**."))
-        st.markdown(cgroup_info(q["cls"]))
-    st.caption(t("Дыбыстарды синтезатор жасайды, сондықтан әр сұрақ жаңа болады.",
-                 "Звуки генерирует синтезатор, поэтому каждый вопрос новый.",
-                 "The sounds come from a synthesiser, so every question is new."))
-
-
-def quiz_genre():
-    g = genre_clf()
-    if g is None or not QUIZ_GENRE.exists():
-        st.warning(t("Жанр моделі немесе жанр үзінділері (assets/quiz/genre) жоқ.",
-                     "Нет модели жанров или фрагментов (assets/quiz/genre).",
-                     "The genre model or the clips (assets/quiz/genre) are missing."))
-        return
-    files = sorted(QUIZ_GENRE.glob("*/*.ogg"))
-    ss = st.session_state
-
-    def new_q():
-        f = random.choice(files)
-        ss.qg = {"file": str(f), "cls": f.parent.name, "answered": False}
-
-    if "qg" not in ss:
-        new_q()
-    q = ss.qg
-    y = load_audio(q["file"], sr=SR, clip_len=9 * SR)
-    hard = st.toggle(t("Қиын деңгей: дыбыссыз, тек спектрограмма бойынша", "Сложный уровень: без звука, только по спектрограмме",
-                       "Hard mode: no sound, spectrogram only"), key="genre_hard")
-    with st.container(key="card_quiz_genre"):
-        eyebrow("Сұрақ", "Вопрос", "Question")
-        show(fig_spec(log_mel(y, g.cfg), g.cfg, "mel", None, t("Бұл қандай жанр?", "Какой это жанр?",
-                                                                "Which genre is it?"), h=2.6))
-        if not hard:
-            st.audio(wav_bytes(y), format="audio/wav")
-        guess = st.pills(t("Жауабыңыз", "Ваш ответ", "Your answer"), g.classes,
-                         disabled=q["answered"], format_func=cname, key=f"gg_{q['file']}")
-    check, nxt = quiz_buttons("genre", q["answered"], guess)
-    if check:
-        q.update(answered=True, guess=guess)
-        _record("genre", q["cls"], guess)
-        st.rerun()
-    if nxt:
-        new_q()
-        st.rerun()
-    if q["answered"]:
-        ok = q["guess"] == q["cls"]
-        (st.success if ok else st.error)(
-            t(f"{verdict(ok)}. Дұрыс жауап: **{cname(q['cls'])}**.",
-              f"{verdict(ok)}. Правильный ответ: **{cname(q['cls'])}**.",
-              f"{verdict(ok)}. The answer is **{cname(q['cls'])}**."))
-        st.markdown(cinfo(q["cls"]))
-    st.caption(t("Үзінділер GTZAN жинағынан алынған: 10 жанр, әрқайсысы 9 секунд.",
-                 "Фрагменты взяты из набора GTZAN: 10 жанров, по 9 секунд.",
-                 "Clips come from the GTZAN dataset: 10 genres, 9 seconds each."))
-
-
-def leaderboard_tab():
-    kinds = ["all", "instr", "class", "genre"]
-    kind = st.segmented_control(t("Бөлім", "Раздел", "Section"), kinds, required=True, default="all",
-                                format_func=lambda k: t("Барлығы", "Все", "All") if k == "all" else t(*QUIZ_TITLES[k]),
-                                key="lb_kind")
-    rows = storage.leaderboard(USER_DB, None if kind == "all" else kind, limit=None)
-    if not rows:
-        st.info(t("Әзірге ешкім жауап берген жоқ. Бірінші болыңыз!", "Пока никто не отвечал. Будьте первым!",
-                  "Nobody has answered yet. Be the first!"))
-        return
-    me = current_user()["username"]
-    mine = next((r for r in rows if r["username"] == me), None)
-    with MetricRow(3) as row:
-        row.metric(t("Сіздің орныңыз", "Ваше место", "Your place"),
-                   f"{mine['rank']} / {len(rows)}" if mine else "—",
-                   None if mine else t("әкімші кестеге кірмейді", "админ не участвует", "admins are not ranked")
-                   if current_user()["role"] == "admin" else t("әзірге жауап жоқ", "ответов пока нет", "no answers yet"),
-                   delta_color="off", delta_arrow="off")
-        row.metric(t("Сіздің дұрыс жауаптарыңыз", "Ваши верные ответы", "Your correct answers"),
-                   f"{mine['correct']} / {mine['answered']}" if mine else "—",
-                   t(f"дәлдік {mine['accuracy']:.0%}", f"точность {mine['accuracy']:.0%}",
-                     f"accuracy {mine['accuracy']:.0%}") if mine else None, delta_color="off", delta_arrow="off")
-        if mine and mine["rank"] > 1:
-            above = rows[mine["rank"] - 2]
-            need = above["correct"] - mine["correct"] + 1
-            row.metric(t("Келесі орынға дейін", "До следующего места", "To the next place"),
-                       t(f"{need} дұрыс жауап", f"{need} верн. ответ.", f"{need} correct"),
-                       t(f"{above['rank']}-орын: {above['display_name']}", f"{above['rank']} место: "
-                         f"{above['display_name']}", f"place {above['rank']}: {above['display_name']}"),
-                       delta_color="off", delta_arrow="off")
-        else:
-            leader = rows[0]
-            row.metric(t("Көшбасшы", "Лидер", "Leader"),
-                       t("Сіз!", "Вы!", "You!") if mine else leader["display_name"],
-                       t(f"{leader['correct']} дұрыс жауап", f"{leader['correct']} верных ответов",
-                         f"{leader['correct']} correct answers"), delta_color="off", delta_arrow="off")
-    place_col, name_col = t("Орын", "Место", "Place"), t("Аты", "Имя", "Name")
-    ans_col, ok_col = t("Жауап берді", "Ответов", "Answered"), t("Дұрыс", "Верных", "Correct")
-    acc_col = t("Дәлдік", "Точность", "Accuracy")
-    shown = rows[:20] + ([mine] if mine and mine["rank"] > 20 else [])  # өз орныңыз әрқашан көрінеді
-    st.dataframe(
-        [{place_col: r["rank"],
-          name_col: r["display_name"] + (t(" (сіз)", " (вы)", " (you)") if r["username"] == me else ""),
-          ok_col: r["correct"], ans_col: r["answered"], acc_col: r["accuracy"]} for r in shown],
-        column_config={place_col: st.column_config.NumberColumn(place_col, width="small"),
-                       acc_col: st.column_config.ProgressColumn(acc_col, format="percent", min_value=0, max_value=1)},
-        hide_index=True)
-    st.caption(t("Орын дұрыс жауаптар санымен анықталады. Саны тең болса, дәлдігі жоғары адам алда тұрады.",
-                 "Место определяется числом верных ответов. При равенстве выше тот, у кого точнее ответы.",
-                 "Places are decided by the number of correct answers; ties go to the higher accuracy."))
-
-
-def page_quiz():
-    st.header(t("Квиз", "Квиз", "Quiz"))
-    st.caption(t("Аспапты, дыбыс класын және жанрды құлақпен (немесе спектрограммаға қарап) табыңыз. "
-                 "Әр дұрыс жауап «Рекордтар» кестесіндегі орныңызды көтереді.",
-                 "Угадывайте инструмент, класс звука и жанр на слух (или по спектрограмме). "
-                 "Каждый верный ответ поднимает вас в таблице «Рекорды».",
-                 "Guess the instrument, the sound class and the genre by ear (or from the spectrogram). "
-                 "Every correct answer moves you up the leaderboard."))
-    score_panel()
-    t1, t2, t3, t4 = st.tabs([t(*QUIZ_TITLES["instr"]), t(*QUIZ_TITLES["class"]), t(*QUIZ_TITLES["genre"]),
-                              t("Рекордтар", "Рекорды", "Leaderboard")])
-    with t1:
-        quiz_instrument()
-    with t2:
-        quiz_class()
-    with t3:
-        quiz_genre()
-    with t4:
-        leaderboard_tab()
-
-
-# ═════════════════════════ Спектрограмма зертханасы ═════════════════════════
-def page_lab():
-    st.header(t("Спектрограмма зертханасы", "Лаборатория спектрограмм", "Spectrogram lab"))
-    st.caption(t("Параметрлерді өзгертіп, уақыт пен жиілік бойынша айқындық қалай өзгеретінін бақылаңыз.",
-                 "Меняйте параметры и смотрите, как меняется чёткость по времени и частоте.",
-                 "Change the parameters and watch how time and frequency resolution trade off."))
+def lab_audio() -> tuple[np.ndarray, np.ndarray] | None:
+    """Зертхананың аудиосы: (y16 — 16 кГц, 3 с — SpecCNN/CRNN/Transformer кірісі; y32 — 32 кГц, 10 с-қа дейін)."""
     labels = {"example": t("Мысал трек", "Пример", "Example track"),
               "instr": t("Аспап дыбысы", "Звук инструмента", "Instrument sound"),
               "demo": t("Синтезатор", "Синтезатор", "Synthesiser"),
               "upload": t("Файл жүктеу", "Загрузить файл", "Upload a file")}
     opts = (["example"] if examples() else []) + ["instr", "demo", "upload"]
+    src = st.segmented_control(t("Аудио көзі", "Источник аудио", "Audio source"), opts, format_func=labels.get,
+                               default=opts[0], required=True, key="lab_src", label_visibility="collapsed")
+    n32 = int(LAB_LONG * 32000)
+    if src == "example":
+        path, _ = example_picker("lab_ex")
+        y32 = load_audio(path, sr=32000, clip_len=n32)
+    elif src == "instr":
+        insts = sorted(p.name for p in QUIZ_INSTR.iterdir() if p.is_dir()) if QUIZ_INSTR.exists() else []
+        if not insts:
+            st.info(t("Аспап үлгілері жоқ.", "Нет образцов инструментов.", "No instrument samples."))
+            return None
+        inst = st.selectbox(t("Аспап", "Инструмент", "Instrument"), insts,
+                            format_func=lambda i: quiz_instr(i)[0] if i in QUIZ_INSTRUMENTS else i)
+        y32, _ = librosa.load(sorted((QUIZ_INSTR / inst).glob("*.ogg"))[0], sr=32000, mono=True, duration=LAB_LONG)
+    elif src == "demo":
+        cls = st.selectbox(t("Класс", "Класс", "Class"), DEMO_CLASSES, index=2, format_func=cname)
+        y32 = librosa.resample(synth_clip(cls, np.random.default_rng(7)), orig_sr=SR, target_sr=32000)
+    else:
+        up = st.file_uploader(t(f"Аудио, {MAX_UPLOAD_MB} МБ-қа дейін", f"Аудио, до {MAX_UPLOAD_MB} МБ",
+                                f"Audio, up to {MAX_UPLOAD_MB} MB"), type=AUDIO_TYPES, label_visibility="collapsed")
+        if not up:
+            return None
+        try:
+            y32 = load_uploaded_audio(up, sr=32000, duration_sec=LAB_LONG)
+        except ValueError as e:
+            st.error(t("Файлды оқу мүмкін болмады: ", "Не удалось прочитать файл: ", "Could not read the file: ")
+                     + error_text(e))
+            return None
+    y32 = np.asarray(y32, np.float32)
+    if len(y32) < 3 * 32000:                                       # қысқа дыбыс → 3 с-қа дейін қайталау
+        y32 = np.tile(y32, int(np.ceil(3 * 32000 / max(len(y32), 1))))
+    y16 = fix_length(librosa.resample(y32[:3 * 32000], orig_sr=32000, target_sr=SR))
+    return y16, y32
+
+
+def lab_text(kk: str, ru: str, en: str) -> None:
+    st.markdown(t(kk, ru, en))
+
+
+def lab_acc(key: str) -> None:
+    """Архитектураның test дәлдігі (results/arch_compare.json) — бір жолмен."""
+    m = ((arch_results() or {}).get("models") or {}).get(key)
+    if m:
+        p = f"{m['params']:,}".replace(",", " ")
+        st.caption(t(f"GTZAN test: трек дәлдігі **{m['test_track_acc']:.1%}** · {p} параметр · "
+                     f"оқыту {m['train_min']:.0f} мин",
+                     f"GTZAN test: точность по трекам **{m['test_track_acc']:.1%}** · {p} параметров · "
+                     f"обучение {m['train_min']:.0f} мин",
+                     f"GTZAN test: track accuracy **{m['test_track_acc']:.1%}** · {p} parameters · "
+                     f"{m['train_min']:.0f} min of training"))
+
+
+def lab_overview() -> None:
+    lab_text("Сайт әр музыканы бір жолмен өңдейді: дыбыс алдымен **спектрограммаға** (жиілік × уақыт суретіне) "
+             "айналады, сосын әр тапсырманы өз моделі шешеді. Жоғарыдағы бөлімдерді ашып, әр модель сіз таңдаған "
+             "дыбыстың ішінде не «көретінін» қараңыз.",
+             "Сайт обрабатывает музыку по одной схеме: звук превращается в **спектрограмму** (картинку частота × время), "
+             "а затем каждую задачу решает своя модель. Откройте разделы выше и посмотрите, что каждая модель «видит» "
+             "в выбранном звуке.",
+             "The site handles every track the same way: the sound becomes a **spectrogram** (a frequency × time "
+             "picture), then each task is solved by its own model. Open the sections above to see what each model "
+             "“sees” in the sound you picked.")
+    g = t
+    dot = f"""digraph G {{
+  rankdir=LR; bgcolor="transparent"; compound=true;
+  node [shape=box style="rounded,filled" fillcolor="#FBF8F3" color="#DDD2C3" fontname="Helvetica" fontsize=11];
+  edge [color="#7D7068"];
+  audio [label="{g('Аудио', 'Аудио', 'Audio')}" fillcolor="#EBCFC4"];
+  mel [label="{g('Log-mel спектрограмма', 'Log-mel спектрограмма', 'Log-mel spectrogram')}"];
+  audio -> mel;
+  subgraph cluster_g {{ label="{g('Талдау: жанр', 'Анализ: жанр', 'Analysis: genre')}"; color="#DDD2C3"; fontname="Helvetica";
+    cnn [label="SpecCNN"]; crnn [label="CRNN (CNN + GRU)"]; tr [label="Transformer"];
+    eff [label="EfficientAT\\n(AudioSet → GTZAN)"]; }}
+  mel -> cnn; mel -> crnn; mel -> tr; mel -> eff;
+  subgraph cluster_o {{ label="{g('Түпнұсқалық', 'Оригинальность', 'Originality')}"; color="#DDD2C3"; fontname="Helvetica";
+    fp [label="{g('Саусақ ізі\\n(дәл көшірме)', 'Отпечаток\\n(точная копия)', 'Fingerprint\\n(exact copy)')}"];
+    mel2 [label="{g('Әуен: MelodyNet + хрома\\n→ Qmax', 'Мелодия: MelodyNet + хрома\\n→ Qmax', 'Melody: MelodyNet + chroma\\n→ Qmax')}"];
+    ver [label="VerifierNet → %"];
+    ai [label="{g('ЖИ детекторы\\nSpecCNN + EfficientAT', 'Детектор ИИ\\nSpecCNN + EfficientAT', 'AI detector\\nSpecCNN + EfficientAT')}"]; }}
+  audio -> fp; audio -> mel2; mel2 -> ver; mel -> ai;
+  subgraph cluster_s {{ label="{g('Іздеу', 'Поиск', 'Search')}"; color="#DDD2C3"; fontname="Helvetica";
+    clap [label="CLAP\\n{g('дыбыс ↔ мәтін', 'звук ↔ текст', 'audio ↔ text')}"];
+    nllb [label="{g('Сөздік + NLLB\\n(қазақша → ағылшынша)', 'Словарь + NLLB\\n(каз. → англ.)', 'Dictionary + NLLB\\n(Kazakh → English)')}"]; }}
+  audio -> clap; nllb -> clap;
+}}"""
+    st.graphviz_chart(dot, width="stretch")
+    r = (arch_results() or {}).get("models") or {}
+    acc = lambda k: f"{r[k]['test_track_acc']:.0%}" if k in r else "—"  # noqa: E731
+    task, name, kind, res = (t("Тапсырма", "Задача", "Task"), t("Модель", "Модель", "Model"),
+                             t("Түрі", "Тип", "Type"), t("Нәтиже (test)", "Результат (test)", "Result (test)"))
+    genre = t("Жанр", "Жанр", "Genre")
+    st.dataframe([
+        {task: genre, name: "SpecCNN", kind: "CNN", res: acc("speccnn")},
+        {task: genre, name: "CRNN", kind: "CNN + BiGRU (RNN)", res: acc("crnn")},
+        {task: genre, name: "Transformer", kind: "Self-attention (AST)", res: acc("transformer")},
+        {task: genre, name: "EfficientAT", kind: t("MobileNetV3, трансферлік оқыту", "MobileNetV3, трансферное обучение",
+                                                   "MobileNetV3, transfer learning"), res: acc("efficientat")},
+        {task: t("ЖИ музыкасы", "ИИ-музыка", "AI music"), name: "SpecCNN + EfficientAT",
+         kind: t("Ансамбль", "Ансамбль", "Ensemble"),
+         res: t("бұзылуларда ≥ 93%", "при искажениях ≥ 93%", "≥ 93% under distortions")},
+        {task: t("Плагиат", "Плагиат", "Plagiarism"), name: "MelodyNet + VerifierNet", kind: "CNN (metric learning)",
+         res: t("синтетикалық тест 92%", "синтетический тест 92%", "synthetic test 92%")},
+        {task: t("Іздеу", "Поиск", "Search"), name: "CLAP (+ NLLB)",
+         kind: t("Contrastive, дыбыс ↔ мәтін", "Contrastive, звук ↔ текст", "Contrastive, audio ↔ text"),
+         res: "zero-shot"},
+    ], hide_index=True)
+
+
+def lab_spec(y16: np.ndarray) -> None:
     controls, result = st.columns([1, 2], gap="large")
-    with controls.container(key="card_lab_controls"):
-        eyebrow("Аудио", "Аудио", "Audio")
-        src = st.segmented_control(t("Аудио көзі", "Источник аудио", "Audio source"), opts, format_func=labels.get,
-                                   default=opts[0], required=True, key="lab_src")
-        if src == "example":
-            path, _ = example_picker("lab_ex")
-            y = load_audio(path, sr=SR)
-        elif src == "instr":
-            insts = sorted(p.name for p in QUIZ_INSTR.iterdir() if p.is_dir()) if QUIZ_INSTR.exists() else []
-            if not insts:
-                st.info(t("Аспап үлгілері жоқ.", "Нет образцов инструментов.", "No instrument samples."))
-                return
-            inst = st.selectbox(t("Аспап", "Инструмент", "Instrument"), insts,
-                                format_func=lambda i: quiz_instr(i)[0] if i in QUIZ_INSTRUMENTS else i)
-            y = load_audio(sorted((QUIZ_INSTR / inst).glob("*.ogg"))[0], sr=SR)
-        elif src == "demo":
-            cls = st.selectbox(t("Класс", "Класс", "Class"), DEMO_CLASSES, index=2, format_func=cname)
-            y = synth_clip(cls, np.random.default_rng(7))
-        else:
-            up = st.file_uploader(t(f"Аудио, {MAX_UPLOAD_MB} МБ-қа дейін", f"Аудио, до {MAX_UPLOAD_MB} МБ",
-                                    f"Audio, up to {MAX_UPLOAD_MB} MB"), type=AUDIO_TYPES)
-            if not up:
-                return
-            try:
-                y = fix_length(load_uploaded_audio(up, sr=SR, duration_sec=CLIP_LEN / SR))
-            except ValueError as e:
-                st.error(t("Файлды оқу мүмкін болмады: ", "Не удалось прочитать файл: ", "Could not read the file: ")
-                         + error_text(e))
-                return
-        st.audio(wav_bytes(y), format="audio/wav")
-        st.divider()
+    with controls.container(key="card_lab_params"):
         eyebrow("Параметрлер", "Параметры", "Parameters")
         n_fft = st.select_slider(t("n_fft (терезе өлшемі)", "n_fft (размер окна)", "n_fft (window size)"),
                                  [256, 512, 1024, 2048, 4096], 1024)
@@ -2178,27 +2127,345 @@ def page_lab():
                        border=True)
             row.metric(t("Кадр қадамы", "Шаг кадра", "Hop"), f"{hop_ms:.0f} " + t("мс", "мс", "ms"), border=True)
             row.metric(t("Кадрлар", "Кадров", "Frames"), frames, border=True)
-        show(fig_spec(log_mel(y, cfg), cfg, "mel", title=t("Log-mel спектрограмма", "Log-mel спектрограмма",
-                                                           "Log-mel spectrogram"), h=3.2, w=9))
-        show(fig_spec(stft_db(y, cfg), cfg, "hz", title=t("STFT (сызықтық жиілік)", "STFT (линейная частота)",
-                                                          "STFT (linear frequency)"), h=2.6, w=9))
-        show(fig_wave(y, SR, h=1.3, w=9))
-    st.markdown(t(
-        f"Терезе ұзақтығы **{win_ms:.0f} мс**, жиілік ажыратымдылығы **{res_hz:.1f} Гц**, кадр қадамы **{hop_ms:.0f} мс**, "
-        f"кадр саны **{frames}**.\n\n"
-        "`n_fft` үлкейген сайын жиілік дәлірек көрінеді, бірақ уақыт бойынша сурет «жағылады»: барабан соққылары бұлдырайды. "
-        "Кішірейсе — керісінше. Бұл *уақыт пен жиілік арасындағы белгісіздік* принципі. "
-        "Біздің модель **n_fft=1024, hop=256, n_mels=64** параметрлерін қолданады, яғни кірісі **64 × 188** өлшемді сурет.",
-        f"Длина окна **{win_ms:.0f} мс**, разрешение по частоте **{res_hz:.1f} Гц**, шаг кадра **{hop_ms:.0f} мс**, "
-        f"кадров **{frames}**.\n\n"
+        show(fig_spec(log_mel(y16, cfg), cfg, "mel", title=t("Log-mel спектрограмма", "Log-mel спектрограмма",
+                                                             "Log-mel spectrogram"), h=3.2, w=9))
+        show(fig_spec(stft_db(y16, cfg), cfg, "hz", title=t("STFT (сызықтық жиілік)", "STFT (линейная частота)",
+                                                            "STFT (linear frequency)"), h=2.6, w=9))
+        show(fig_wave(y16, SR, h=1.3, w=9))
+    lab_text(
+        "`n_fft` үлкейген сайын жиілік дәлірек көрінеді, бірақ уақыт бойынша сурет «жағылады»: барабан соққылары "
+        "бұлдырайды. Кішірейсе — керісінше. Бұл *уақыт пен жиілік арасындағы белгісіздік* принципі. Жанр модельдері "
+        "**n_fft=1024, hop=256, n_mels=64** параметрлерін қолданады, яғни кірісі **64 × 188** өлшемді сурет — "
+        "келесі бөлімдердегі модельдер дәл осы суретті «оқиды».",
         "Чем больше `n_fft`, тем точнее частота, но картинка «размазывается» по времени: удары барабана расплываются. "
-        "Чем меньше — тем наоборот. Это *принцип неопределённости время–частота*. "
-        "Наша модель использует **n_fft=1024, hop=256, n_mels=64**, то есть на вход идёт изображение **64 × 188**.",
-        f"Window length **{win_ms:.0f} ms**, frequency resolution **{res_hz:.1f} Hz**, hop **{hop_ms:.0f} ms**, "
-        f"**{frames}** frames.\n\n"
+        "Чем меньше — наоборот. Это *принцип неопределённости время–частота*. Модели жанров используют "
+        "**n_fft=1024, hop=256, n_mels=64**, то есть на вход идёт изображение **64 × 188** — именно его «читают» "
+        "модели в следующих разделах.",
         "A larger `n_fft` sharpens frequency but smears time: drum hits blur. A smaller one does the opposite. "
-        "This is the *time–frequency uncertainty* principle. "
-        "Our model uses **n_fft=1024, hop=256, n_mels=64**, so its input is a **64 × 188** image."))
+        "This is the *time–frequency uncertainty* principle. The genre models use **n_fft=1024, hop=256, "
+        "n_mels=64**, so their input is a **64 × 188** image — the very picture the models in the next sections read.")
+
+
+def lab_genre_probs(classes, p) -> None:
+    show(fig_probs([cname(c) for c in classes], np.asarray(p), top=5, w=6))
+
+
+def lab_cnn(y16: np.ndarray) -> None:
+    from src.model_viz import cnn_maps
+    from src.plots import fig_feature_maps
+    clf = genre_clf()
+    if clf is None or clf.arch != "speccnn":
+        st.info(t("SpecCNN моделі жоқ.", "Нет модели SpecCNN.", "The SpecCNN model is missing."))
+        return
+    lab_text("**SpecCNN** спектрограмманы сурет сияқты өңдейді. Әр блокта 3×3 сүзгілер спектрограмманың бетімен "
+             "жылжып, белгілі бір «өрнекті» іздейді: тік сызық (барабан соққысы), көлденең сызық (созылған нота), "
+             "гармоникалар. Блоктан кейін сурет 2 есе кішірейеді (max-pooling), ал арналар саны көбейеді: алғашқы "
+             "қабаттар қарапайым сызықтарды, тереңдері — күрделі тембрлік белгілерді көреді. Соңында барлық карта "
+             "орташаланып, 10 жанрдың ықтималдығына айналады.",
+             "**SpecCNN** обрабатывает спектрограмму как картинку. В каждом блоке фильтры 3×3 скользят по ней и ищут "
+             "«узор»: вертикальную линию (удар барабана), горизонтальную (тянущаяся нота), гармоники. После блока "
+             "картинка уменьшается в 2 раза (max-pooling), а каналов становится больше: первые слои видят простые "
+             "линии, глубокие — сложные тембровые признаки. В конце карты усредняются и превращаются в вероятности "
+             "10 жанров.",
+             "**SpecCNN** treats the spectrogram as a picture. In each block 3×3 filters slide over it looking for a "
+             "pattern: a vertical line (a drum hit), a horizontal one (a held note), harmonics. After each block the "
+             "picture halves (max-pooling) while the number of channels grows: early layers see simple lines, deep "
+             "ones complex timbre cues. Finally all maps are averaged into the probabilities of 10 genres.")
+    lab_acc("speccnn")
+    s = clf.spec(y16)
+    st.markdown("**" + t("Белгілер карталары: әр блоктың ең белсенді 6 арнасы", "Карты признаков: 6 самых активных "
+                         "каналов каждого блока", "Feature maps: the 6 most active channels of each block") + "**")
+    show(fig_feature_maps(cnn_maps(clf.model, s)))
+    a, b = st.columns([3, 2], gap="large")
+    with a:
+        _, cam, k = clf.explain(y16)
+        show(fig_spec(s, clf.cfg, "mel", cam=cam, h=2.8, w=7,
+                      title=t(f"Grad-CAM: «{cname(clf.classes[k])}» шешімі үшін маңызды аймақтар",
+                              f"Grad-CAM: области, важные для ответа «{cname(clf.classes[k])}»",
+                              f"Grad-CAM: regions that drive “{cname(clf.classes[k])}”")))
+    with b:
+        lab_genre_probs(clf.classes, clf.predict(y16))
+    lab_text("**Grad-CAM** соңғы блоктың карталарын жауапқа қосқан үлесі бойынша салмақтап қосады: көгілдір аймақ — "
+             "модель шешімін сол жерге қарап қабылдады.",
+             "**Grad-CAM** взвешивает карты последнего блока по их вкладу в ответ: бирюзовые области — туда модель "
+             "«смотрела», принимая решение.",
+             "**Grad-CAM** weights the last block's maps by how much they pushed the answer: teal areas are where the "
+             "model looked when deciding.")
+
+
+def lab_seq_model(y16: np.ndarray, key: str):
+    m = arch_models().get(key)
+    if m is None:
+        st.info(t("Бұл модель оқытылмаған.", "Эта модель не обучена.", "This model is not trained."))
+        return None, None
+    return m, m.clf.spec(y16)
+
+
+def lab_crnn(y16: np.ndarray) -> None:
+    from src.model_viz import crnn_trace
+    from src.plots import fig_sequence
+    lab_text("**CRNN** = CNN + рекурренттік желі. Алдымен үш конволюциялық блок спектрограмманы қысып, әр уақыт "
+             "сәтіне 128 саннан тұратын «тембр сипаттамасын» береді — 3 секунд 47 қадамға айналады. Сосын **екі "
+             "бағытты GRU** осы тізбекті солдан оңға және оңнан солға оқып, әр сәтті өзінен бұрынғы және кейінгі "
+             "дыбыспен байланыстырады (ырғақ, ауысулар). Соңында GRU күйлерінің орташасы мен максимумы жанрға айналады.",
+             "**CRNN** = CNN + рекуррентная сеть. Сначала три свёрточных блока сжимают спектрограмму и дают каждому "
+             "моменту времени «описание тембра» из 128 чисел — 3 секунды превращаются в 47 шагов. Затем "
+             "**двунаправленная GRU** читает эту последовательность слева направо и справа налево, связывая каждый "
+             "момент с предыдущими и последующими (ритм, переходы). В конце среднее и максимум состояний GRU дают жанр.",
+             "**CRNN** = CNN + a recurrent network. Three conv blocks first compress the spectrogram and give every "
+             "moment a 128-number “timbre description”, turning 3 seconds into 47 steps. A **bidirectional GRU** then "
+             "reads this sequence left-to-right and right-to-left, linking each moment with what came before and "
+             "after (rhythm, transitions). The mean and max of the GRU states give the genre.")
+    lab_acc("crnn")
+    m, s = lab_seq_model(y16, "crnn")
+    if m is None:
+        return
+    r = crnn_trace(m.clf.model, s)
+    n, c = r["seq"].shape
+    show(fig_sequence(r["seq"], r["step"], t(f"1) CNN шығысы: {n} қадам × {c} белгі",
+                                             f"1) Выход CNN: {n} шагов × {c} признаков",
+                                             f"1) CNN output: {n} steps × {c} features"),
+                      t("Белгі", "Признак", "Feature")))
+    hd = r["h"].shape[1]
+    show(fig_sequence(r["h"], r["step"], t(f"2) BiGRU күйі: әр қадамда {hd} сан (алға + артқа)",
+                                           f"2) Состояние BiGRU: {hd} чисел на шаг (вперёд + назад)",
+                                           f"2) BiGRU state: {hd} numbers per step (forward + backward)"),
+                      t("Нейрон", "Нейрон", "Neuron"), cmap=GOLD_CMAP))
+    lab_genre_probs(m.classes, r["probs"])
+
+
+def lab_transformer(y16: np.ndarray) -> None:
+    from src.model_viz import transformer_attention
+    from src.plots import fig_attention
+    lab_text("**Transformer** спектрограмманы 16 × 8 өлшемді **патчтарға** (кішкене тақташаларға) бөледі: 4 × 23 = 92 "
+             "патч, әрқайсысы бір «сөз» (токен) сияқты. **Өзіндік зейін** (self-attention) әр патчқа барлық басқа "
+             "патчтарға «қарап», өзіне маңыздыларын таңдауға мүмкіндік береді — CNN-нен айырмасы, байланыс бүкіл "
+             "суретке бірден жетеді. Арнайы CLS токені барлық патчтан ақпарат жинап, жанрды шешеді. Төменде — CLS "
+             "қай патчтарға көбірек қарағаны.",
+             "**Transformer** делит спектрограмму на **патчи** 16 × 8: 4 × 23 = 92 патча, каждый как «слово» (токен). "
+             "**Самовнимание** (self-attention) позволяет каждому патчу «посмотреть» на все остальные и выбрать "
+             "важные — в отличие от CNN связь сразу охватывает всю картинку. Специальный токен CLS собирает информацию "
+             "со всех патчей и решает жанр. Ниже — на какие патчи CLS смотрел сильнее.",
+             "**Transformer** cuts the spectrogram into 16 × 8 **patches**: 4 × 23 = 92 patches, each like a “word” "
+             "(token). **Self-attention** lets every patch look at all others and pick the important ones — unlike a "
+             "CNN, links span the whole picture at once. A special CLS token gathers information from all patches and "
+             "decides the genre. Below: which patches CLS attended to most.")
+    lab_acc("transformer")
+    m, s = lab_seq_model(y16, "transformer")
+    if m is None:
+        return
+    r = transformer_attention(m.clf.model, s)
+    show(fig_attention(s, r["last"], t("Соңғы қабат: CLS → патчтар зейіні", "Последний слой: внимание CLS → патчи",
+                                       "Last layer: CLS → patch attention")))
+    show(fig_attention(s, r["rollout"], t(f"Attention rollout: {r['layers']} қабаттың жиынтық зейіні",
+                                          f"Attention rollout: суммарное внимание {r['layers']} слоёв",
+                                          f"Attention rollout: combined attention of {r['layers']} layers")))
+    lab_genre_probs(m.classes, r["probs"])
+    st.caption(t("Ескерту: бұл Transformer нөлден 800 тректе оқытылды — бұл архитектураға деректер аз, сондықтан "
+                 "дәлдігі CNN-нен төмен (зерттеу бетін қараңыз). Трансферлік оқыту (EfficientAT) осы мәселені шешеді.",
+                 "Примечание: этот Transformer обучен с нуля на 800 треках — для архитектуры данных мало, поэтому "
+                 "точность ниже CNN (см. страницу исследования). Трансферное обучение (EfficientAT) решает эту проблему.",
+                 "Note: this Transformer was trained from scratch on 800 tracks — too little data for this "
+                 "architecture, so it trails the CNN (see the research page). Transfer learning (EfficientAT) fixes that."))
+
+
+def lab_effat(y32: np.ndarray) -> None:
+    lab_text("**EfficientAT** (MobileNetV3) — **трансферлік оқыту**: модель алдымен AudioSet-тің 2 миллион YouTube "
+             "үзіндісінде 527 дыбыс класын (аспаптар, дауыс, жанрлар, табиғат дыбыстары) тануға оқытылған. Біз оның "
+             "дайын «құлағын» алып, соңына жаңа қабат (960 → 10 жанр) қосып, GTZAN-да қайта оқыттық. Сондықтан аз "
+             "деректе де ең жоғары дәлдік береді. Кірісі — 10 секунд, 128 mel.",
+             "**EfficientAT** (MobileNetV3) — **трансферное обучение**: модель сначала обучили узнавать 527 классов "
+             "звуков AudioSet (инструменты, голос, жанры, звуки природы) на 2 млн фрагментов YouTube. Мы взяли этот "
+             "готовый «слух», добавили новый слой (960 → 10 жанров) и дообучили на GTZAN. Поэтому даже на малых "
+             "данных у неё лучшая точность. Вход — 10 секунд, 128 mel.",
+             "**EfficientAT** (MobileNetV3) uses **transfer learning**: it was first trained to recognise 527 AudioSet "
+             "sound classes (instruments, voice, genres, nature sounds) on 2 million YouTube clips. We took that "
+             "ready-made “ear”, added a new layer (960 → 10 genres) and fine-tuned it on GTZAN — hence the best "
+             "accuracy despite little data. Input: 10 seconds, 128 mel.")
+    lab_acc("efficientat")
+    a, b = st.columns(2, gap="large")
+    with a:
+        st.markdown("**" + t("1) Алдын ала оқытылған модель не естиді (AudioSet)", "1) Что слышит предобученная "
+                             "модель (AudioSet)", "1) What the pretrained model hears (AudioSet)") + "**")
+        tagger = get_tagger()
+        if tagger is None:
+            st.info(t("AudioSet салмақтары жоқ.", "Нет весов AudioSet.", "AudioSet weights are missing."))
+        else:
+            P, _ = tagger.tag_segments(y32, 32000)
+            m = P.mean(0)
+            top = np.argsort(-m)[:8]
+            show(fig_probs([tagger.labels[i] for i in top], m[top], w=6))
+    with b:
+        st.markdown("**" + t("2) Жанрға қайта оқытылған модель (fine-tune)", "2) Модель, дообученная на жанры",
+                             "2) The model fine-tuned on genres") + "**")
+        g = arch_models().get("efficientat")
+        if g is None:
+            st.info(t("Fine-tune моделі жоқ.", "Нет дообученной модели.", "The fine-tuned model is missing."))
+        else:
+            lab_genre_probs(g.classes, g.predict_track(y32, 32000, max_sec=LAB_LONG))
+    lab_text("Сол жақта — модельдің «туа біткен» білімі (527 класс; бір дыбыста бірнеше класс қатар бола алады, "
+             "сондықтан ықтималдықтардың қосындысы 100% емес). Оң жақта — сол білімнің үстіне қосылған жанр қабатының "
+             "жауабы.",
+             "Слева — «врождённые» знания модели (527 классов; в одном звуке может быть несколько классов, поэтому "
+             "сумма вероятностей не 100%). Справа — ответ слоя жанров, добавленного поверх этих знаний.",
+             "Left: the model's “innate” knowledge (527 classes; several can be present at once, so the "
+             "probabilities don't sum to 100%). Right: the answer of the genre layer added on top of it.")
+
+
+def lab_ai(y32: np.ndarray) -> None:
+    lab_text("**ЖИ детекторы** — екі модельдің **ансамблі**. SpecCNN спектрограммадағы ұсақ «генерация іздерін» "
+             "(жоғары жиіліктегі артефактілер) іздейді; EfficientAT-тың AudioSet белгілеріне оқытылған логистикалық "
+             "регрессия дыбыстың жалпы сипатын бағалайды. Екеуінің жауабы салмақпен қосылады (салмақ validation "
+             "жиынында таңдалған): бір модель қателескенде, екіншісі түзетеді — сондықтан MP3, шу, жылдамдық "
+             "өзгерісінде де дәлдік ≥ 93%.",
+             "**Детектор ИИ** — **ансамбль** двух моделей. SpecCNN ищет мелкие «следы генерации» в спектрограмме "
+             "(артефакты на высоких частотах); логистическая регрессия на признаках EfficientAT из AudioSet оценивает "
+             "общий характер звука. Ответы складываются с весом (вес выбран на validation): если одна модель "
+             "ошибается, другая поправляет — поэтому даже при MP3, шуме, изменении скорости точность ≥ 93%.",
+             "The **AI detector** is an **ensemble** of two models. SpecCNN looks for tiny “generation traces” in the "
+             "spectrogram (high-frequency artefacts); a logistic regression on EfficientAT's AudioSet features judges "
+             "the overall character of the sound. Their answers are mixed with a weight chosen on validation: when one "
+             "errs the other corrects it, so accuracy stays ≥ 93% even under MP3, noise or speed changes.")
+    ai = ai_probability(y32)
+    if ai is None:
+        st.info(t("ЖИ детекторы оқытылмаған.", "Детектор ИИ не обучен.", "The AI detector is not trained."))
+        return
+    if ai.get("ensemble"):
+        w = ai["w"]
+        with MetricRow(3) as row:
+            row.metric("SpecCNN", fmt_p(ai["p_speccnn"]), t(f"салмағы {w:.1f}", f"вес {w:.1f}", f"weight {w:.1f}"),
+                       delta_color="off", delta_arrow="off", border=True)
+            row.metric("EfficientAT + LogReg", fmt_p(ai["p_eff"]),
+                       t(f"салмағы {1 - w:.1f}", f"вес {1 - w:.1f}", f"weight {1 - w:.1f}"),
+                       delta_color="off", delta_arrow="off", border=True)
+            row.metric(t("Ансамбль (соңғы жауап)", "Ансамбль (итог)", "Ensemble (final)"), fmt_p(ai["p"]),
+                       f"{w:.1f}·{ai['p_speccnn']:.2f} + {1 - w:.1f}·{ai['p_eff']:.2f}", delta_color="off",
+                       delta_arrow="off", border=True)
+    else:
+        st.metric(t("ЖИ ықтималдығы", "Вероятность ИИ", "AI probability"), fmt_p(ai["p"]), border=True)
+    st.caption(t("10 секундтық үзінді бойынша. «Музыканы талдау» бетінде бүкіл трек 3 с бөліктерге бөлініп тексеріледі.",
+                 "По 10-секундному фрагменту. На странице «Анализ музыки» проверяется весь трек по частям в 3 с.",
+                 "Based on a 10-second excerpt. The “Analyse music” page checks the whole track in 3-second parts."))
+
+
+def lab_plag(y32: np.ndarray) -> None:
+    from src.model_viz import fingerprint_points
+    from src.plots import fig_chroma, fig_constellation
+    lab_text("Плагиат үш қадаммен тексеріледі:\n"
+             "1. **Дыбыс саусақ ізі** (Shazam әдісі) — спектрограмманың ең күшті нүктелері (шыңдары) жұптастырылып, "
+             "әр жұп хэшке айналады. Кітапханада бірдей хэштер бірдей уақыт ығысуымен көп табылса — бұл **сол жазбаның "
+             "өзі** (дәл көшірме).\n"
+             "2. **Әуен** — хрома (12 нота бойынша энергия) әнші, аспап, тембр ауысса да сақталады. MelodyNet (CNN) "
+             "кітапханадан ұқсас 50 әнді іріктейді, Qmax алгоритмі ортақ әуен бөлігін табады.\n"
+             "3. **VerifierNet** (CNN) әр үміткерге «бұл көшірме ме?» деп ықтималдық береді — сайттағы пайыз осы.",
+             "Плагиат проверяется в три шага:\n"
+             "1. **Звуковой отпечаток** (метод Shazam) — самые сильные точки спектрограммы (пики) объединяются в пары, "
+             "каждая пара — хэш. Если в библиотеке много одинаковых хэшей с одним сдвигом — это **та же запись** "
+             "(точная копия).\n"
+             "2. **Мелодия** — хрома (энергия по 12 нотам) сохраняется при смене певца, инструмента, тембра. "
+             "MelodyNet (CNN) отбирает 50 похожих песен, алгоритм Qmax находит общий фрагмент мелодии.\n"
+             "3. **VerifierNet** (CNN) даёт каждому кандидату вероятность «это копия?» — это и есть процент на сайте.",
+             "Plagiarism is checked in three steps:\n"
+             "1. **Audio fingerprint** (the Shazam method) — the strongest points (peaks) of the spectrogram are paired "
+             "and each pair becomes a hash. Many identical hashes with one time offset in the library mean **the same "
+             "recording** (an exact copy).\n"
+             "2. **Melody** — chroma (energy per 12 notes) survives a change of singer, instrument or timbre. MelodyNet "
+             "(a CNN) shortlists 50 similar songs and the Qmax algorithm finds the shared melody.\n"
+             "3. **VerifierNet** (a CNN) gives each candidate a “is it a copy?” probability — the percentage on the site.")
+    y22 = librosa.resample(y32, orig_sr=32000, target_sr=matching.SR)
+    fp = fingerprint_points(y22)
+    show(fig_constellation(fp, t(f"1) Саусақ ізі: {len(fp['f'])} шың, {fp['n_hashes']} хэш (сызықтар — жұптардың бір бөлігі)",
+                                 f"1) Отпечаток: {len(fp['f'])} пиков, {fp['n_hashes']} хэшей (линии — часть пар)",
+                                 f"1) Fingerprint: {len(fp['f'])} peaks, {fp['n_hashes']} hashes (lines: some of the pairs)")))
+    C = matching.chroma(y22)
+    show(fig_chroma(C, len(y22) / matching.SR / max(C.shape[1], 1),
+                    t("2) Хрома: әуен мен гармония (тембрге тәуелсіз)",
+                      "2) Хрома: мелодия и гармония (не зависит от тембра)",
+                      "2) Chroma: melody and harmony (timbre-independent)")))
+    st.page_link(PAGES["analyze"], label=t("Толық тексеру «Музыканы талдау» бетінде",
+                                           "Полная проверка — на странице «Анализ музыки»",
+                                           "Full check on the “Analyse music” page"), icon=":material/arrow_forward:")
+
+
+def lab_clap(y32: np.ndarray) -> None:
+    from src.clap_search import PRESETS, TAG_GROUPS, search
+    from src.plots import fig_vector
+    lab_text("**CLAP** екі кодерден тұрады: дыбыс кодері (HTSAT, спектрограмма-трансформер) және мәтін кодері "
+             "(RoBERTa). Олар 630 мың «дыбыс — сипаттама» жұбында бірге оқытылған: сәйкес жұптың векторлары "
+             "жақындатылады, бөтендері алыстатылады (contrastive learning). Нәтижесінде дыбыс пен мәтін **бір 512 "
+             "өлшемді кеңістікке** түседі — сондықтан әнді сөзбен іздеуге болады. Қазақша сұраныс алдымен сөздік не "
+             "NLLB арқылы ағылшыншаға аударылады.",
+             "**CLAP** состоит из двух кодировщиков: звука (HTSAT, спектрограмма-трансформер) и текста (RoBERTa). "
+             "Их обучали вместе на 630 тыс. пар «звук — описание»: векторы подходящей пары сближаются, чужих — "
+             "отталкиваются (contrastive learning). В итоге звук и текст попадают в **одно 512-мерное пространство** — "
+             "поэтому песню можно искать словами. Казахский запрос сначала переводится словарём или NLLB.",
+             "**CLAP** has two encoders: audio (HTSAT, a spectrogram transformer) and text (RoBERTa), trained together "
+             "on 630k “sound — caption” pairs: vectors of a matching pair are pulled together, others pushed apart "
+             "(contrastive learning). Sound and text thus land in **one 512-dimensional space**, so songs can be "
+             "searched with words. A Kazakh query is first translated by the dictionary or NLLB.")
+    clap = clap_model()
+    if clap is None:
+        st.info(t("CLAP моделі жүктелмеді.", "Модель CLAP не загрузилась.", "The CLAP model did not load."))
+        return
+    emb = clap.audio(y32, 32000)
+    prompts = list(dict.fromkeys([p for items in TAG_GROUPS.values() for _, p in items] + [p for _, p in PRESETS]))
+    T = clap.text(prompts)
+    show(fig_vector(emb, t("1) Дыбыстың CLAP векторы", "1) CLAP-вектор звука", "1) The audio's CLAP vector")))
+    logits = clap.scale * (T @ emb)
+    p = np.exp(logits - logits.max())
+    p /= p.sum()
+    st.markdown("**" + t("2) Осы дыбысқа ең жақын сипаттамалар (мәтін векторларымен салыстыру)",
+                         "2) Ближайшие к звуку описания (сравнение с векторами текстов)",
+                         "2) Captions closest to this sound (compared with text vectors)") + "**")
+    top = np.argsort(-p)[:8]
+    show(fig_probs([prompts[i] for i in top], p[top], w=7))
+    index = clap_index()
+    if index is not None:
+        st.markdown("**" + t("3) Кітапханадағы дыбысы ең жақын әндер", "3) Самые близкие по звучанию песни библиотеки",
+                             "3) Library songs that sound closest") + "**")
+        for name, _, score in search(index, emb, k=3):
+            st.markdown(f"- {md_escape(song_title(name))} · " + t("ұқсастық", "сходство", "similarity")
+                        + f" {score:.2f}")
+    st.page_link(PAGES["search"], label=t("Мәтінмен іздеуді байқап көру", "Попробовать поиск по описанию",
+                                          "Try text search"), icon=":material/arrow_forward:")
+
+
+def lab_demucs(y32: np.ndarray) -> None:
+    st.markdown(t(*DEMUCS_TEXT))
+    key = ("lab", len(y32), audio_fingerprint(y32))
+    cur = st.session_state.get("lab_sep")
+    if not (cur and cur["key"] == key):
+        from src.separation import separate
+        stems, sec = separate(y32, 32000, max_sec=LAB_LONG)
+        cur = st.session_state["lab_sep"] = {"key": key, "stems": stems, "sec": sec}
+    stems_view(cur["stems"], 32000, cur["sec"])
+
+
+LAB_RUN = {"overview": lambda y16, y32: lab_overview(), "spec": lambda y16, y32: lab_spec(y16),
+           "cnn": lambda y16, y32: lab_cnn(y16), "crnn": lambda y16, y32: lab_crnn(y16),
+           "transformer": lambda y16, y32: lab_transformer(y16), "effat": lambda y16, y32: lab_effat(y32),
+           "ai": lambda y16, y32: lab_ai(y32), "plag": lambda y16, y32: lab_plag(y32),
+           "clap": lambda y16, y32: lab_clap(y32), "demucs": lambda y16, y32: lab_demucs(y32)}
+
+
+def page_lab():
+    st.header(t("Модельдер қалай жұмыс істейді", "Как работают модели", "How the models work"))
+    st.caption(t("Бір дыбысты таңдаңыз да, сайттағы әр модельдің оны қалай өңдейтінін көріңіз: спектрограммадан "
+                 "бастап жанр, ЖИ, плагиат және іздеу модельдерінің ішіне дейін.",
+                 "Выберите звук и посмотрите, как его обрабатывает каждая модель сайта: от спектрограммы до "
+                 "внутренностей моделей жанра, ИИ, плагиата и поиска.",
+                 "Pick a sound and see how every model on the site processes it: from the spectrogram to the "
+                 "insides of the genre, AI, plagiarism and search models."))
+    with st.container(key="card_lab_controls"):
+        audio = lab_audio()
+        if audio is not None:
+            st.audio(wav_bytes(audio[1], 32000), format="audio/wav")
+    if audio is None:
+        return
+    view = st.segmented_control(t("Бөлім", "Раздел", "Section"), list(LAB_VIEWS), required=True, default="overview",
+                                format_func=lambda k: t(*LAB_VIEWS[k]), key="lab_view", width="stretch")
+    with st.spinner(t("Модель есептеуде…", "Модель считает…", "The model is computing…")):
+        LAB_RUN[view](*audio)
 
 
 # ═════════════════════════ Талдау тарихы ═════════════════════════
@@ -2448,67 +2715,6 @@ def settings_profile(user: dict) -> None:
                         st.success(t("Құпиясөз өзгертілді.", "Пароль изменён.", "Password changed."))
 
 
-def achievement_list(n_analyses: int, n_comparisons: int, qs: dict) -> list[tuple[str, bool, str]]:
-    """(атауы, ашылды ма, қалай ашылады)."""
-    return [
-        (t("Алғашқы талдау", "Первый анализ", "First analysis"), n_analyses >= 1,
-         t("Бір тректі талдаңыз.", "Проанализируйте один трек.", "Analyse one track.")),
-        (t("Зерттеуші", "Исследователь", "Explorer"), n_analyses >= 10,
-         t("10 тректі талдаңыз.", "Проанализируйте 10 треков.", "Analyse 10 tracks.")),
-        (t("Салыстырушы", "Сравнивающий", "Comparer"), n_comparisons >= 1,
-         t("Екі тректі салыстырыңыз.", "Сравните два трека.", "Compare two tracks.")),
-        (t("Жақсы құлақ", "Хороший слух", "Good ear"), qs["correct"] >= 10,
-         t("Квизде 10 дұрыс жауап беріңіз.", "Дайте 10 верных ответов в квизе.", "Get 10 quiz answers right.")),
-        (t("Үш бөлім", "Три раздела", "All three"), len(qs["per_kind"]) == 3,
-         t("Квиздің үш бөлімінде де жауап беріңіз.", "Ответьте во всех трёх разделах квиза.",
-           "Answer in all three quiz sections.")),
-        (t("Тұрақты қатысушы", "Постоянный участник", "Regular"), qs["sessions"] >= 5,
-         t("Квизден 5 рет өтіңіз.", "Пройдите квиз 5 раз.", "Take the quiz 5 times.")),
-        (t("Сарапшы", "Эксперт", "Expert"), qs["correct"] >= 50,
-         t("Квизде 50 дұрыс жауап беріңіз.", "Дайте 50 верных ответов в квизе.", "Get 50 quiz answers right.")),
-        (t("Көшбасшы", "Лидер", "Leader"), qs["rank"] == 1,
-         t("Рекордтар кестесінде бірінші орынға шығыңыз.", "Займите первое место в таблице рекордов.",
-           "Reach first place on the leaderboard.")),
-    ]
-
-
-def settings_achievements(user: dict) -> None:
-    qs = storage.user_quiz_stats(USER_DB, user["username"])
-    n_an = len(storage.list_analyses(USER_DB, user["username"]))
-    n_cmp = len(storage.list_comparisons(USER_DB, user["username"]))
-    with MetricRow(4) as row:
-        row.metric(t("Квиздегі орны", "Место в квизе", "Quiz rank"),
-                  f"{qs['rank']} / {qs['players']}" if qs["rank"] else "—", border=True,
-                  help=t("Рекордтар кестесі бойынша: алдымен дұрыс жауаптар саны, сосын дәлдік.",
-                         "По таблице рекордов: сначала число верных ответов, затем точность.",
-                         "By the leaderboard: correct answers first, then accuracy."))
-        row.metric(t("Квиз дәлдігі", "Точность в квизе", "Quiz accuracy"),
-                  f"{qs['accuracy']:.0%}" if qs["accuracy"] is not None else "—", border=True)
-        row.metric(t("Дұрыс жауаптар", "Верных ответов", "Correct answers"), f"{qs['correct']} / {qs['answered']}",
-                  border=True)
-        row.metric(t("Квизден өтті", "Квиз пройден", "Quiz taken"),
-                  t(f"{qs['sessions']} рет", f"{qs['sessions']} раз", f"{qs['sessions']} time{'' if qs['sessions'] == 1 else 's'}"), border=True,
-                  help=quiz_session_help())
-    if qs["per_kind"]:
-        acc = t("Дәлдік", "Точность", "Accuracy")
-        st.dataframe([{t("Бөлім", "Раздел", "Section"): t(*QUIZ_TITLES[k]),
-                       t("Жауаптар", "Ответов", "Answers"): v["answered"],
-                       t("Дұрыс", "Верных", "Correct"): v["correct"], acc: v["correct"] / v["answered"]}
-                      for k, v in qs["per_kind"].items()], hide_index=True,
-                     column_config={acc: st.column_config.ProgressColumn(acc, format="percent", min_value=0,
-                                                                         max_value=1)})
-
-    items = achievement_list(n_an, n_cmp, qs)
-    done = sum(ok for _, ok, _ in items)
-    st.markdown(f"**{t('Белгілер', 'Значки', 'Badges')}** · "
-                + t(f"{len(items)}-нің {done}-і ашылды", f"открыто {done} из {len(items)}",
-                    f"{done} of {len(items)} unlocked"))
-    with st.container(horizontal=True, gap="small"):
-        for name, ok, how in items:
-            st.badge(name, icon=":material/check_circle:" if ok else ":material/lock:",
-                     color="primary" if ok else "gray", help=how)
-
-
 def settings_analysis(user: dict) -> None:
     prefs = storage.get_prefs(USER_DB, user["username"])
     st.caption(t("«Музыканы талдау» беті осы мәндермен ашылады. Талдау кезінде оларды бір рет қана өзгертуге болады.",
@@ -2536,22 +2742,16 @@ def settings_analysis(user: dict) -> None:
 
 
 def my_data_zip(user: dict) -> bytes:
-    """Пайдаланушының барлық деректері бір ZIP файлда: профиль, талдаулар, салыстырулар, квиз, сурет."""
+    """Пайдаланушының барлық деректері бір ZIP файлда: профиль, талдаулар, салыстырулар, сурет."""
     name = user["username"]
     profile = storage.get_user(USER_DB, name) or {"username": name, "display_name": user["display_name"]}
     profile |= {"role": user["role"], "analysis_settings": storage.get_prefs(USER_DB, name),
                 "exported_at": datetime.now().isoformat(timespec="seconds")}
-    quiz = [{t("Күні", "Дата", "Date"): q["created_at"], t("Бөлім", "Раздел", "Section"): t(*QUIZ_TITLES[q["kind"]]),
-             t("Сұрақ", "Вопрос", "Question"): quiz_item(q["kind"], q["question"]),
-             t("Сіздің жауабыңыз", "Ваш ответ", "Your answer"): quiz_item(q["kind"], q["answer"]),
-             t("Нәтиже", "Результат", "Result"): verdict(bool(q["correct"]))}
-            for q in storage.list_quiz_answers(USER_DB, name)]
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("profile.json", json.dumps(profile, ensure_ascii=False, indent=2))
         z.writestr("analyses.csv", rows_csv(history_rows(storage.list_analyses(USER_DB, name))))
         z.writestr("comparisons.csv", rows_csv(comparison_rows(storage.list_comparisons(USER_DB, name))))
-        z.writestr("quiz_answers.csv", rows_csv(quiz))
         photo = storage.get_avatar(USER_DB, name)
         if photo:
             z.writestr("avatar.jpg", photo)
@@ -2559,11 +2759,11 @@ def my_data_zip(user: dict) -> bytes:
 
 
 def settings_data(user: dict) -> None:
-    st.markdown(t("Барлық деректеріңіз бір ZIP файлда: профиль, талдау тарихы, салыстырулар, квиз жауаптары "
+    st.markdown(t("Барлық деректеріңіз бір ZIP файлда: профиль, талдау тарихы, салыстырулар "
                   "және профиль суреті. Кестелер Excel-де ашылатын CSV форматында.",
-                  "Все ваши данные в одном ZIP-файле: профиль, история анализов, сравнения, ответы в квизе "
+                  "Все ваши данные в одном ZIP-файле: профиль, история анализов, сравнения "
                   "и фото профиля. Таблицы — в формате CSV, открываются в Excel.",
-                  "All your data in one ZIP file: profile, analysis history, comparisons, quiz answers "
+                  "All your data in one ZIP file: profile, analysis history, comparisons "
                   "and profile photo. Tables are CSV files that open in Excel."))
     cur = lang()
 
@@ -2579,12 +2779,12 @@ def settings_data(user: dict) -> None:
 def settings_account(user: dict) -> None:
     if user["role"] == "admin":  # қойынды әкімшіге көрсетілмейді; бұл тек қосымша сақтық
         return
-    st.markdown(t("Аккаунт өшірілгенде профиль, сурет, талдау тарихы, салыстырулар және квиз нәтижелері біржола "
+    st.markdown(t("Аккаунт өшірілгенде профиль, сурет, талдау тарихы және салыстырулар біржола "
                   "жойылады. Қажет болса, алдымен «Деректер» қойындысынан деректеріңізді жүктеп алыңыз.",
-                  "При удалении аккаунта профиль, фото, история анализов, сравнения и результаты квиза удаляются "
+                  "При удалении аккаунта профиль, фото, история анализов и сравнения удаляются "
                   "навсегда. Если нужно, сначала скачайте данные на вкладке «Данные».",
-                  "Deleting the account permanently removes your profile, photo, analysis history, comparisons "
-                  "and quiz results. Download your data from the “Data” tab first if you need it."))
+                  "Deleting the account permanently removes your profile, photo, analysis history "
+                  "and comparisons. Download your data from the “Data” tab first if you need it."))
     with st.form("delete_account_form", border=True, clear_on_submit=True):
         password = st.text_input(t("Растау үшін құпиясөзіңізді енгізіңіз", "Введите пароль для подтверждения",
                                    "Enter your password to confirm"), type="password")
@@ -2626,7 +2826,6 @@ def page_settings():
             language_picker("_lang_settings", width="content")
 
     sections = [(t("Профиль", "Профиль", "Profile"), settings_profile),
-                (t("Жетістіктер", "Достижения", "Achievements"), settings_achievements),
                 (t("Талдау", "Анализ", "Analysis"), settings_analysis),
                 (t("Деректер", "Данные", "Data"), settings_data)]
     if user["role"] != "admin":  # әкімші аккаунты жүйе деңгейінде басқарылады, оны сайттан өшіруге болмайды
@@ -3080,7 +3279,7 @@ def research_calibration(a: dict) -> None:
 # ═════════════════════════ Мәтінмен іздеу (CLAP) ═════════════════════════
 def page_search():
     from src.clap_search import PRESETS, search
-    st.header(t("Мәтінмен іздеу", "Поиск по описанию", "Search by description"))
+    st.header(t("Іздеу", "Поиск", "Search"))
     st.caption(t("Әннің атауын білмесеңіз, оны сипаттаңыз. CLAP моделі дыбыс пен мәтінді бір кеңістікке түсіреді: "
                  "сипаттамаға ең жақын әндер кітапханадан табылады. Модель ағылшынша оқытылған, сондықтан қазақша не "
                  "орысша сұраныс музыкалық сөздік арқылы ағылшыншаға аударылады. Орындаушының атын жазсаңыз — оның "
@@ -3099,6 +3298,13 @@ def page_search():
                   "Поисковый индекс ещё не создан: `python -m src.clap_search build`.",
                   "The search index has not been built yet: `python -m src.clap_search build`.")
                 + ("  \n" + st.session_state.get("clap_error", "") if clap is None else ""))
+        return
+    mode = st.segmented_control(t("Іздеу тәсілі", "Способ поиска", "Search by"), ["text", "audio"], required=True,
+                                default="text", key="srch_mode", label_visibility="collapsed",
+                                format_func=lambda k: {"text": t("Сөзбен", "Словами", "Words"),
+                                                       "audio": t("Әнмен", "Песней", "A song")}[k])
+    if mode == "audio":
+        search_by_audio(clap, index)
         return
     labels = {i: t(*lab) for i, (lab, _) in enumerate(PRESETS)}
     with st.container(key="card_search"):
@@ -3183,6 +3389,47 @@ def song_card(name: str, path: str, score: float, lo: float, hi: float, audio: b
                    text=t(f"ұқсастық {score:.2f}", f"сходство {score:.2f}", f"similarity {score:.2f}"))
         if audio and Path(path).exists():
             st.audio(path)
+
+
+def search_by_audio(clap, index: dict, k: int = 6) -> None:
+    """Әнмен іздеу (query by example): жүктелген әннің CLAP дыбыс векторына ең жақын кітапхана әндері."""
+    from src.clap_search import search
+    st.caption(t("Әнді жүктеңіз — CLAP оның дыбысын 512 саннан тұратын векторға айналдырып, кітапханадан дыбысы ең жақын "
+                 "әндерді табады (көңіл-күй, аспаптар, вокал, темп). Атауы мен мәтіні маңызды емес.",
+                 "Загрузите песню — CLAP превратит её звучание в вектор из 512 чисел и найдёт в библиотеке самые близкие "
+                 "по звучанию (настроение, инструменты, вокал, темп). Название и текст не важны.",
+                 "Upload a song: CLAP turns its sound into a 512-number vector and finds the library songs that sound "
+                 "closest (mood, instruments, vocals, tempo). Title and lyrics don't matter."))
+    with st.container(key="card_search"):
+        up = st.file_uploader(t(f"Ән, {MAX_UPLOAD_MB} МБ-қа дейін", f"Песня, до {MAX_UPLOAD_MB} МБ",
+                                f"A song, up to {MAX_UPLOAD_MB} MB"), type=AUDIO_TYPES, key="srch_audio",
+                              label_visibility="collapsed")
+    if not up:
+        return
+    key = (up.name, up.size)
+    if st.session_state.get("srch_audio_key") != key:
+        try:
+            with st.spinner(t("CLAP дыбысты талдауда…", "CLAP анализирует звук…", "CLAP is listening…")):
+                y = load_uploaded_audio(up, sr=32000, duration_sec=MAX_MIN * 60)
+                st.session_state["srch_audio_emb"] = clap.audio(y, 32000)
+        except ValueError as e:
+            st.error(t("Файлды оқу мүмкін болмады: ", "Не удалось прочитать файл: ", "Could not read the file: ")
+                     + error_text(e))
+            return
+        st.session_state["srch_audio_key"] = key
+    hits = search(index, st.session_state["srch_audio_emb"], k=k + 1)
+    same = [h for h in hits if h[2] >= 0.985]            # кітапханадағы сол әннің өзі (вектор іс жүзінде бірдей)
+    rest = [h for h in hits if h[2] < 0.985][:k]
+    if same:
+        st.info(t("Бұл ән кітапханада бар: ", "Эта песня есть в библиотеке: ", "This song is in the library: ")
+                + ", ".join(f"«{md_escape(song_title(n))}»" for n, _, _ in same), icon=":material/library_music:")
+    st.markdown("**" + t(f"Дыбысы ең жақын {len(rest)} ән", f"{len(rest)} самых близких по звучанию песен",
+                         f"The {len(rest)} closest-sounding songs") + "**")
+    for name, path, score in rest:
+        song_card(name, path, score, lo=0.7, hi=1.0)
+    st.caption(t("Ұқсастық — екі әннің CLAP дыбыс векторларының косинусы (әндер арасында әдетте 0,8–0,97).",
+                 "Сходство — косинус CLAP-векторов двух песен (между песнями обычно 0,8–0,97).",
+                 "Similarity is the cosine of the two songs' CLAP audio vectors (usually 0.8–0.97 between songs)."))
 
 
 def search_by_name(index: dict, query: str, hits: list[tuple[int, float]], show: int = 6) -> None:
@@ -3290,10 +3537,9 @@ def admin_live(period: str) -> None:
         row.metric(t("Кірулер", "Входы", "Sign-ins"), per["logins"], pname, delta_color="off", delta_arrow="off")
         row.metric(t("Жаңа пайдаланушылар", "Новые пользователи", "New users"), per["users"],
                    total(tot["users"]), delta_color="off", delta_arrow="off")
-    with MetricRow(3) as row:
+    with MetricRow(2) as row:
         for label, key in ((t("Талдаулар", "Анализы", "Analyses"), "analyses"),
-                           (t("Салыстырулар", "Сравнения", "Comparisons"), "comparisons"),
-                           (t("Квиз жауаптары", "Ответы в квизе", "Quiz answers"), "quiz_answers")):
+                           (t("Салыстырулар", "Сравнения", "Comparisons"), "comparisons")):
             row.metric(label, per[key], total(tot[key]), delta_color="off", delta_arrow="off")
 
     if online:
@@ -3307,8 +3553,7 @@ def admin_live(period: str) -> None:
     if any(sum(v) for v in series.values()):
         names = {"logins": t("Кірулер", "Входы", "Sign-ins"), "users": t("Тіркелулер", "Регистрации", "Sign-ups"),
                  "analyses": t("Талдаулар", "Анализы", "Analyses"),
-                 "comparisons": t("Салыстырулар", "Сравнения", "Comparisons"),
-                 "quiz_answers": t("Квиз жауаптары", "Ответы в квизе", "Quiz answers")}
+                 "comparisons": t("Салыстырулар", "Сравнения", "Comparisons")}
         when = t("Сағат", "Час", "Hour") if period == "today" else t("Күн", "День", "Day")
         what, count = t("Көрсеткіш", "Показатель", "Metric"), t("Саны", "Количество", "Count")
         if period == "today":
@@ -3317,7 +3562,7 @@ def admin_live(period: str) -> None:
             fmt = "%d.%m.%y" if len(buckets) > 366 else "%d.%m"
             labels = [datetime.fromisoformat(b).strftime(fmt) for b in buckets]
         data = pd.DataFrame([{when: lab, what: names[k], count: v[i]}
-                             for k, v in series.items() for i, lab in enumerate(labels)])
+                             for k, v in series.items() if k in names for i, lab in enumerate(labels)])
         chart = alt.Chart(data).mark_line(point=alt.OverlayMarkDef(size=28)).encode(
             x=alt.X(f"{when}:O", sort=labels, axis=alt.Axis(labelAngle=0, labelOverlap=True)),
             y=alt.Y(f"{count}:Q", axis=alt.Axis(tickMinStep=1, format="d")),
@@ -3333,15 +3578,7 @@ def admin_live(period: str) -> None:
 
 
 ACTION_NAMES = {"signup": ("Тіркелді", "Регистрация", "Signed up"), "login": ("Жүйеге кірді", "Вход", "Signed in"),
-                "analysis": ("Талдау", "Анализ", "Analysis"), "comparison": ("Салыстыру", "Сравнение", "Comparison"),
-                "quiz": ("Квиз", "Квиз", "Quiz")}
-
-
-def quiz_session_help() -> str:
-    gap = storage.QUIZ_SESSION_GAP
-    return t(f"Арасында {gap} минуттан көп үзіліс жоқ жауаптар квизден бір рет өту деп саналады.",
-             f"Ответы без перерыва дольше {gap} минут считаются одним прохождением квиза.",
-             f"Answers without a break longer than {gap} minutes count as one go at the quiz.")
+                "analysis": ("Талдау", "Анализ", "Analysis"), "comparison": ("Салыстыру", "Сравнение", "Comparison")}
 
 
 def person(name: str, login: str, admin: bool = False) -> str:
@@ -3350,95 +3587,13 @@ def person(name: str, login: str, admin: bool = False) -> str:
     return label + (" · " + t("әкімші", "админ", "admin") if admin else "")
 
 
-def attempt_duration(a: dict) -> str:
-    if a["answered"] == 1:
-        return "—"
-    sec = (datetime.fromisoformat(a["ended"]) - datetime.fromisoformat(a["started"])).total_seconds()
-    return "< 1 " + t("мин", "мин", "min") if sec < 60 else f"{round(sec / 60)} " + t("мин", "мин", "min")
-
-
-def with_verdict_colors(rows: list[dict], col: str):
-    """«Дұрыс» жасыл, «Қате» қызыл түспен."""
-    good = verdict(True)
-    return pd.DataFrame(rows).style.map(
-        lambda v: f"color: {'#2F6B45' if v == good else '#8C2F39'}; font-weight: 600", subset=[col])
-
-
-def admin_quiz_tab(period: str) -> None:
-    sec_c, user_c, res_c = t("Бөлім", "Раздел", "Section"), t("Пайдаланушы", "Пользователь", "User"), \
-        t("Нәтиже", "Результат", "Result")
-    q_c, a_c = t("Сұрақ", "Вопрос", "Question"), t("Жауабы", "Ответ", "Answer")
-    with st.container(horizontal=True, vertical_alignment="bottom", gap="medium"):
-        kind = st.segmented_control(sec_c, ["all", *QUIZ_TITLES], default="all", required=True, key="adm_quiz_kind",
-                                    format_func=lambda k: t("Барлығы", "Все", "All") if k == "all"
-                                    else t(*QUIZ_TITLES[k]))
-        attempts = storage.quiz_attempts(USER_DB, period, None if kind == "all" else kind)
-        people = {a["username"]: person(a["display_name"], a["username"], a["is_admin"]) for a in attempts}
-        who = st.selectbox(user_c, ["", *sorted(people, key=str.lower)], key="adm_quiz_user", width=300,
-                           format_func=lambda n: t("Барлығы", "Все", "All") if not n else people[n])
-    if who:
-        attempts = [a for a in attempts if a["username"] == who]
-    if not attempts:
-        st.caption(t("Бұл кезеңде квиз жауаптары жоқ.", "За этот период ответов в квизе нет.",
-                     "No quiz answers in this period."))
-        return
-
-    answered, correct = sum(a["answered"] for a in attempts), sum(a["correct"] for a in attempts)
-    st.caption(t(f"Өтулер: {len(attempts)} · жауаптар: {answered} · орташа нәтиже: {correct / answered:.0%}",
-                 f"Прохождений: {len(attempts)} · ответов: {answered} · средний результат: {correct / answered:.0%}",
-                 f"Attempts: {len(attempts)} · answers: {answered} · average score: {correct / answered:.0%}"))
-    start_c, dur_c = t("Басталуы", "Начало", "Started"), t("Ұзақтығы", "Длительность", "Duration")
-    ok_c, ans_c = t("Дұрыс", "Верных", "Correct"), t("Жауап", "Ответов", "Answers")
-    event = st.dataframe(
-        [{start_c: a["started"][:16], user_c: people[a["username"]], dur_c: attempt_duration(a),
-          sec_c: ", ".join(t(*QUIZ_TITLES[k]) for k in a["kinds"]), ans_c: a["answered"], ok_c: a["correct"],
-          res_c: a["correct"] / a["answered"]} for a in attempts],
-        hide_index=True, on_select="rerun", selection_mode="single-row", key="adm_quiz_attempts",
-        column_config={res_c: st.column_config.ProgressColumn(res_c, format="percent", min_value=0, max_value=1)})
-    picked = event.selection.rows
-    if picked and picked[0] < len(attempts):
-        a = attempts[picked[0]]
-        st.markdown(f"**{people[a['username']]}** · {a['started'][:16]}")
-        when_c = t("Уақыты", "Время", "Time")
-        st.dataframe(with_verdict_colors(
-            [{when_c: x["created_at"][11:16], sec_c: t(*QUIZ_TITLES[x["kind"]]),
-              q_c: quiz_item(x["kind"], x["question"]), a_c: quiz_item(x["kind"], x["answer"]),
-              res_c: verdict(bool(x["correct"]))} for x in a["answers"]], res_c), hide_index=True)
-    else:
-        st.caption(t("Жауаптарды көру үшін кестеден бір өтуді таңдаңыз.",
-                     "Чтобы увидеть ответы, выберите прохождение в таблице.",
-                     "Select an attempt in the table to see its answers."))
-
-    answers = sorted((x for a in attempts for x in a["answers"]), key=lambda x: x["created_at"], reverse=True)
-    st.download_button(t("CSV ретінде жүктеу", "Скачать CSV", "Download CSV"), rows_csv(
-        [{t("Уақыты", "Время", "Time"): x["created_at"], user_c: person(x["display_name"], x["username"]),
-          sec_c: t(*QUIZ_TITLES[x["kind"]]), q_c: quiz_item(x["kind"], x["question"]),
-          a_c: quiz_item(x["kind"], x["answer"]), res_c: verdict(bool(x["correct"]))} for x in answers]),
-        file_name="musicnet_quiz.csv", mime="text/csv", on_click="ignore", key="dl_adm_q")
-
-    st.markdown(f"**{t('Ең қиын сұрақтар', 'Самые трудные вопросы', 'Hardest questions')}**")
-    hard = storage.hardest_questions(answers)
-    if hard:
-        err_c = t("Қате жауаптар үлесі", "Доля ошибок", "Error rate")
-        st.dataframe([{sec_c: t(*QUIZ_TITLES[h["kind"]]), q_c: quiz_item(h["kind"], h["question"]),
-                       t("Сұралды", "Задан", "Asked"): h["answered"], t("Қате", "Ошибок", "Wrong"): h["wrong"],
-                       err_c: h["error_rate"],
-                       t("Жиі шатастырады", "Чаще путают с", "Often confused with"):
-                           quiz_item(h["kind"], h["confused_with"])} for h in hard],
-                     hide_index=True,
-                     column_config={err_c: st.column_config.ProgressColumn(err_c, format="percent", min_value=0,
-                                                                           max_value=1)})
-    else:
-        st.caption(t("Әзірге дерек жоқ: сұрақтар осы жаңартудан бастап сақталады.",
-                     "Данных пока нет: вопросы сохраняются начиная с этого обновления.",
-                     "No data yet: questions are saved from this update onwards."))
-
-
 def activity_rows(events: list[dict]) -> list[dict]:
     when, what, more = t("Уақыты", "Время", "Time"), t("Әрекет", "Действие", "Action"), t("Толығырақ", "Подробно",
                                                                                            "Details")
     out = []
     for e in events:
+        if e["action"] not in ACTION_NAMES:          # квиз алынып тасталды: ескі жауаптары журналда көрсетілмейді
+            continue
         action, detail = t(*ACTION_NAMES[e["action"]]), ""
         if e["action"] == "analysis":
             detail = e["a"] + (f" → {cname(e['b'])}" if e["b"] else "") + (
@@ -3446,27 +3601,16 @@ def activity_rows(events: list[dict]) -> list[dict]:
         elif e["action"] == "comparison":
             detail = e["a"] + (f" · {t('ұқсастық', 'сходство', 'similarity')} {e['c']:.2f}"
                                if e["c"] is not None else "")
-        elif e["action"] == "quiz":
-            action += " · " + t(*QUIZ_TITLES[e["a"]])
-            detail = verdict(bool(e["c"]))
-            if e["b"]:
-                asked = quiz_item(e["a"], e["b"])
-                detail = (asked if e["c"] else f"{asked} → {quiz_item(e['a'], e['d'])}") + " · " + detail
         out.append({when: e["created_at"], what: action, more: detail})
     return out
 
 
 def user_activity_panel(u: dict) -> None:
     """Таңдалған пайдаланушы: қысқа есеп және барлық әрекеттерінің журналы (жаңасы басында)."""
-    with MetricRow(5) as row:
+    with MetricRow(3) as row:
         row.metric(t("Кірулер", "Входы", "Sign-ins"), u["login_count"])
         row.metric(t("Талдаулар", "Анализы", "Analyses"), u["analyses"])
         row.metric(t("Салыстырулар", "Сравнения", "Comparisons"), u["comparisons"])
-        row.metric(t("Квизден өтті", "Квиз пройден", "Quiz taken"),
-                   t(f"{u['quiz_sessions']} рет", f"{u['quiz_sessions']} раз", f"{u['quiz_sessions']} time{'' if u['quiz_sessions'] == 1 else 's'}"),
-                   help=quiz_session_help())
-        row.metric(t("Квиз жауаптары", "Ответы в квизе", "Quiz answers"), f"{u['quiz_correct']} / {u['quiz_answered']}",
-                   t("дұрыс / барлығы", "верных / всего", "correct / total"), delta_color="off", delta_arrow="off")
     rows = activity_rows(storage.user_activity(USER_DB, u["username"]))
     st.dataframe(rows, hide_index=True)
     st.download_button(t("CSV ретінде жүктеу", "Скачать CSV", "Download CSV"), rows_csv(rows),
@@ -3486,8 +3630,7 @@ def page_admin():
         st.info(t("Тіркелген пайдаланушы жоқ.", "Зарегистрированных пользователей нет.", "No registered users."))
     else:
         online = {p["username"] for p in storage.online_users(USER_DB)}
-        acc, status = t("Квиз дәлдігі", "Точность в квизе", "Quiz accuracy"), t("Күйі", "Статус", "Status")
-        taken = t("Квизден өтті, рет", "Квиз пройден, раз", "Quiz taken, times")
+        status = t("Күйі", "Статус", "Status")
         st.dataframe([{status: "● " + t("сайтта", "на сайте", "online") if u["username"] in online else "",
                        t("Логин", "Логин", "Username"): u["username"],
                        t("Аты-жөні", "Имя и фамилия", "Full name"): u["display_name"],
@@ -3497,14 +3640,8 @@ def page_admin():
                        t("Соңғы белсенділік", "Последняя активность", "Last active"): u["last_seen"] or "",
                        t("Тіркелген", "Зарегистрирован", "Joined"): u["created_at"],
                        t("Талдаулар", "Анализы", "Analyses"): u["analyses"],
-                       t("Салыстырулар", "Сравнения", "Comparisons"): u["comparisons"],
-                       taken: u["quiz_sessions"],
-                       t("Квиз: дұрыс / жауап", "Квиз: верных / ответов", "Quiz: correct / answered"):
-                           f"{u['quiz_correct']} / {u['quiz_answered']}",
-                       acc: u["quiz_acc"]} for u in users], hide_index=True,
-                     column_config={acc: st.column_config.ProgressColumn(acc, format="percent", min_value=0,
-                                                                         max_value=1),
-                                    taken: st.column_config.NumberColumn(taken, help=quiz_session_help())})
+                       t("Салыстырулар", "Сравнения", "Comparisons"): u["comparisons"]} for u in users],
+                     hide_index=True)
         st.caption(t("Кірулер мен белсенділік осы жаңартудан бастап тіркеледі.",
                      "Входы и активность учитываются начиная с этого обновления.",
                      "Sign-ins and activity are recorded from this update onwards."))
@@ -3524,9 +3661,9 @@ def page_admin():
                     st.session_state["temp_pw"] = (victim, admin_reset_password(victim, USER_DB))
                     st.rerun()
             with st.popover(t("Өшіру", "Удалить", "Delete"), icon=":material/delete:", disabled=victim is None):
-                st.markdown(t(f"**{victim}** және оның барлық талдаулары, салыстырулары мен квиз жауаптары өшіріледі.",
+                st.markdown(t(f"**{victim}** және оның барлық талдаулары мен салыстырулары өшіріледі.",
                               f"Будут удалены **{victim}** и все его анализы, сравнения и ответы.",
-                              f"**{victim}** and all their analyses, comparisons and quiz answers will be deleted."))
+                              f"**{victim}** and all their analyses and comparisons will be deleted."))
                 if st.button(t("Иә, өшіру", "Да, удалить", "Yes, delete"), type="primary", key="del_user"):
                     storage.delete_user(USER_DB, victim)
                     st.rerun()
@@ -3546,31 +3683,15 @@ def page_admin():
         if who:
             user_activity_panel(next(u for u in users if u["username"] == who))
 
-    a, b = st.columns(2, gap="large")
-    with a:
-        st.subheader(t("Жанрлар бойынша талдаулар", "Анализы по жанрам", "Analyses by genre"))
-        counts = storage.genre_counts(USER_DB)
-        if counts:
-            genre_chart(counts)
-        else:
-            st.caption(t("Әзірге дерек жоқ.", "Данных пока нет.", "No data yet."))
-    with b:
-        st.subheader(t("Квиз бөлімдері", "Разделы квиза", "Quiz sections"))
-        summary = storage.quiz_summary(USER_DB)
-        if summary:
-            h = t("Орташа дәлдік", "Средняя точность", "Average accuracy")
-            st.dataframe([{t("Бөлім", "Раздел", "Section"): t(*QUIZ_TITLES[s["kind"]]),
-                           t("Жауаптар", "Ответов", "Answers"): s["answered"],
-                           t("Қатысушылар", "Участники", "Players"): s["players"], h: s["accuracy"]}
-                          for s in summary], hide_index=True,
-                         column_config={h: st.column_config.ProgressColumn(h, format="percent", min_value=0,
-                                                                           max_value=1)})
-        else:
-            st.caption(t("Әзірге дерек жоқ.", "Данных пока нет.", "No data yet."))
+    st.subheader(t("Жанрлар бойынша талдаулар", "Анализы по жанрам", "Analyses by genre"))
+    counts = storage.genre_counts(USER_DB)
+    if counts:
+        genre_chart(counts)
+    else:
+        st.caption(t("Әзірге дерек жоқ.", "Данных пока нет.", "No data yet."))
 
     st.subheader(t("Соңғы әрекеттер", "Последние действия", "Recent activity"))
-    tab_a, tab_c, tab_q = st.tabs([t("Талдаулар", "Анализы", "Analyses"), t("Салыстырулар", "Сравнения", "Comparisons"),
-                                   t("Квиз", "Квиз", "Quiz")])
+    tab_a, tab_c = st.tabs([t("Талдаулар", "Анализы", "Analyses"), t("Салыстырулар", "Сравнения", "Comparisons")])
     with tab_a:
         recent = storage.list_analyses(USER_DB, None, limit=100)
         if recent:
@@ -3590,8 +3711,6 @@ def page_admin():
                                key="dl_adm_c")
         else:
             st.caption(t("Әзірге дерек жоқ.", "Данных пока нет.", "No data yet."))
-    with tab_q:
-        admin_quiz_tab(period)
 
 
 # ═════════════════════════ навигация ═════════════════════════
@@ -3601,10 +3720,10 @@ PAGES = {
     "analyze": st.Page(page_analyze, icon=":material/graphic_eq:", title=t("Музыканы талдау", "Анализ музыки", "Analyse music"), url_path="analyze"),
     "compare": st.Page(page_compare, icon=":material/compare_arrows:", title=t("Екі тректі салыстыру", "Сравнение треков", "Compare tracks"),
                        url_path="compare"),
-    "search": st.Page(page_search, icon=":material/manage_search:", title=t("Мәтінмен іздеу", "Поиск по описанию",
-                                                                           "Search by description"), url_path="search"),
-    "quiz": st.Page(page_quiz, icon=":material/quiz:", title=t("Квиз", "Квиз", "Quiz"), url_path="quiz"),
-    "lab": st.Page(page_lab, icon=":material/tune:", title=t("Спектрограмма зертханасы", "Лаборатория спектрограмм", "Spectrogram lab"),
+    "search": st.Page(page_search, icon=":material/manage_search:", title=t("Іздеу", "Поиск", "Search"),
+                      url_path="search"),
+    "lab": st.Page(page_lab, icon=":material/model_training:", title=t("Модельдер қалай жұмыс істейді",
+                                                                      "Как работают модели", "How the models work"),
                    url_path="lab"),
     "history": st.Page(page_history, icon=":material/history:", title=t("Талдау тарихы", "История анализов", "History"), url_path="history"),
     "research": st.Page(page_research, icon=":material/science:", title=t("Зерттеу нәтижелері", "Результаты исследования",
@@ -3613,9 +3732,9 @@ PAGES = {
     "admin": st.Page(page_admin, icon=":material/admin_panel_settings:", title=t("Әкімші панелі", "Панель администратора", "Admin panel"), url_path="admin"),
     "settings": st.Page(page_settings, icon=":material/settings:", title=t("Баптаулар", "Настройки", "Settings"), url_path="settings"),
 }
-sections = [(t("Негізгі", "Основное", "Main"), ["home", "analyze", "compare", "search", "quiz", "lab"]),
+sections = [(t("Негізгі", "Основное", "Main"), ["home", "analyze", "compare", "search"]),
             (t("Жеке", "Личное", "Personal"), ["history"]),
-            (t("Ақпарат", "Информация", "About"), ["research"])]
+            (t("Ақпарат", "Информация", "About"), ["lab", "research"])]
 if user["role"] == "admin":
     sections.append((t("Басқару", "Управление", "Management"), ["train", "admin"]))
 # Мәзірді өзіміз саламыз (профиль жоғарыда, баптаулар төменде), сондықтан стандарт навигация жасырын.

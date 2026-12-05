@@ -345,11 +345,13 @@ def chroma_shortlist(lib: Library, C: np.ndarray, k: int = SHORTLIST, exclude: i
     return [int(c) for c in np.argsort(-per_track)[:k] if per_track[c] > -1e8]
 
 
-def union_shortlist(lib: Library, C: np.ndarray, net_index, k_net: int = NET_SHORTLIST, k_classic: int = SHORTLIST,
+def union_shortlist(lib: Library, C: np.ndarray, net_index, k_net: int | None = None, k_classic: int | None = None,
                     exclude: int | None = None) -> list[int]:
     """Гибрид іріктеу: MelodyNet-тің k_net кандидаты ∪ классикалық chroma іріктеуінің k_classic кандидаты.
     Екі әдіс әртүрлі қателеседі (желі — әуен векторы, классикалық — 8 с терезелер), сондықтан біріктіру
     дұрыс әннің тізімге кірмей қалу ықтималдығын азайтады (plagiarism_eval: shortlist recall)."""
+    k_net = NET_SHORTLIST if k_net is None else k_net          # модуль мәні шақыру кезінде оқылады (тәжірибе үшін)
+    k_classic = SHORTLIST if k_classic is None else k_classic
     net = net_index.shortlist(C, k_net, exclude)
     seen = set(net)
     return net + [c for c in chroma_shortlist(lib, C, k_classic, exclude) if c not in seen]

@@ -1,0 +1,788 @@
+{
+ "n_queries": 32,
+ "library_size": 526,
+ "decision": 0.5,
+ "qmax": {
+  "top1": 0.28125,
+  "top5": 0.46875,
+  "mrr": 0.3666772045916482
+ },
+ "verifier": {
+  "top1": 0.3125,
+  "top5": 0.46875,
+  "mrr": 0.37582384689065723
+ },
+ "detected": 0.1875,
+ "false_alarm_queries": 0.15625,
+ "rows": [
+  {
+   "query": "Bol Janimda (cover Toregali) - Auka",
+   "original": "Toregali_Toreali_Bol_zanymda_Toi_xit",
+   "self_match": null,
+   "rank_qmax": 11,
+   "rank": 8,
+   "p_original": 0.0075,
+   "top": [
+    [
+     "Qanat_Umbetov_Aliia_Abiken_Ata_ananyn_tilegi",
+     0.4374
+    ],
+    [
+     "Madina_Saduaqasova_Sen_qasan_oralasyn",
+     0.2244
+    ],
+    [
+     "Roza_Alqoza_Koktem_qyzym",
+     0.0685
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Gashygym (Cover) - Qanay",
+   "original": "Gashygym - Урумбаев Махмуд",
+   "self_match": null,
+   "rank_qmax": null,
+   "rank": null,
+   "p_original": null,
+   "top": [
+    [
+     "Kalifarniya_Miras_Zugunusov_Qymbattym",
+     0.0333
+    ],
+    [
+     "Madina_Saduaqasova_Sen_qasan_oralasyn",
+     0.0265
+    ],
+    [
+     "Zuma_Abil_Maxabbat_degen",
+     0.0051
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Janze (cover) - Мұса Бауыржанұлы",
+   "original": "Janze - Хамдам Собиров",
+   "self_match": "Janze - Хамдам Собиров",
+   "rank_qmax": null,
+   "rank": null,
+   "p_original": null,
+   "top": [
+    [
+     "Sabrina Carpenter - Thumbs",
+     0.0602
+    ],
+    [
+     "AZIIa_BAQAI_Jamilya",
+     0.0045
+    ],
+    [
+     "Beyonce Feat Jay Z - Deja Vu",
+     0.0012
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Kelem deshi (cover) - Arsen",
+   "original": "Qanat_Umbetov_Aliia_Abiken_Kelem_desi",
+   "self_match": null,
+   "rank_qmax": 2,
+   "rank": 3,
+   "p_original": 0.2913,
+   "top": [
+    [
+     "Ulangasyr_Qami_Maxabbat_mangi_ertegi_OST_Qyzyl_rausan",
+     0.9624
+    ],
+    [
+     "Beyonce - Runnin' (Lose It All) [Feat. Beyonce & Arrow Benjamin]",
+     0.5688
+    ],
+    [
+     "Qanat_Umbetov_Aliia_Abiken_Kelem_desi",
+     0.2913
+    ]
+   ],
+   "false_alarms": [
+    [
+     "Ulangasyr_Qami_Maxabbat_mangi_ertegi_OST_Qyzyl_rausan",
+     0.9624
+    ],
+    [
+     "Beyonce - Runnin' (Lose It All) [Feat. Beyonce & Arrow Benjamin]",
+     0.5688
+    ]
+   ]
+  },
+  {
+   "query": "SEN KELERSIN cover - Auka & Gadilbek Zhanay",
+   "original": "Сен келерсiң бір күні - МузАрт тобы",
+   "self_match": null,
+   "rank_qmax": 6,
+   "rank": 1,
+   "p_original": 0.2379,
+   "top": [
+    [
+     "Сен келерсiң бір күні - МузАрт тобы",
+     0.2379
+    ],
+    [
+     "Saiat_Medeuov_Otan_zalgyz_Tu_zalgyz",
+     0.0246
+    ],
+    [
+     "Beyonce Feat Jay Z - Deja Vu",
+     0.0106
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Umytar Emespin (Cover) - Alikhan Maks",
+   "original": "Ұмытар емеспін - Назар Серик, Байділдә Әбділдаев",
+   "self_match": null,
+   "rank_qmax": 32,
+   "rank": 3,
+   "p_original": 0.0018,
+   "top": [
+    [
+     "Puerto - DARICORN",
+     0.0067
+    ],
+    [
+     "Alham_Sagynganym_Ras",
+     0.0027
+    ],
+    [
+     "Ұмытар емеспін - Назар Серик, Байділдә Әбділдаев",
+     0.0018
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Õmir Õzen (Cover) - Shahrizada",
+   "original": "Ómіr-Ózen - Taspay",
+   "self_match": null,
+   "rank_qmax": null,
+   "rank": null,
+   "p_original": null,
+   "top": [
+    [
+     "3904_Ninety_One_201",
+     0.154
+    ],
+    [
+     "3669_Ninety_One_201",
+     0.0136
+    ],
+    [
+     "Dosekesh_Qozzy_BASQA_KIM",
+     0.002
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Баяноммай (cover Тото) - Акмаль Холходжаев",
+   "original": "Баяноммай - Тото",
+   "self_match": null,
+   "rank_qmax": 41,
+   "rank": 29,
+   "p_original": 0.0002,
+   "top": [
+    [
+     "Сен керексің - Дариға Бадықова, Олжас Абай",
+     0.0044
+    ],
+    [
+     "Aziia_Qanay_Aisanam_menin",
+     0.0042
+    ],
+    [
+     "Alham_Sagynganym_Ras",
+     0.0036
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Ер махаббат (Cover) - Jakenzo",
+   "original": "Ер махаббат - Ерлан Тагман",
+   "self_match": null,
+   "rank_qmax": null,
+   "rank": null,
+   "p_original": null,
+   "top": [
+    [
+     "Roza_Alqoza_Fariza",
+     0.0034
+    ],
+    [
+     "5 Seconds Of Summer - Easier",
+     0.0006
+    ],
+    [
+     "Blur - Song 2",
+     0.0006
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Жаным деші (cover) - Айша Байбосынова",
+   "original": "Жаным деші - Гүлнұр Мамбеталиева",
+   "self_match": null,
+   "rank_qmax": 4,
+   "rank": 4,
+   "p_original": 0.0044,
+   "top": [
+    [
+     "Zazira_Baiyrbekova_Qazaq_Aruy",
+     0.2082
+    ],
+    [
+     "Beat & Bang - Break it Down (Kroyclub Remix)",
+     0.0119
+    ],
+    [
+     "Raye - Natalie Don't",
+     0.0061
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Зимние Ливни (cover) - Азиз Балтабекұлы",
+   "original": "Зимние ливни - Дана Кентай",
+   "self_match": null,
+   "rank_qmax": null,
+   "rank": null,
+   "p_original": null,
+   "top": [
+    [
+     "Serik_Ibragimov_Qyz_bala_2018",
+     0.001
+    ],
+    [
+     "Qanat_Umbetov_Aliia_Abiken_Ata_ananyn_tilegi",
+     0.0006
+    ],
+    [
+     "Doctor Werewolf - Just Go",
+     0.0005
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Кездесерміз біз әлі! (cover) - Бақытбек Мейрамбекұлы",
+   "original": "Кездесерміз біз әлі! - Жаңабай Өтегенов",
+   "self_match": "Aligazy_Tortqara_Sen_menin_maxabbatym",
+   "rank_qmax": null,
+   "rank": null,
+   "p_original": null,
+   "top": [
+    [
+     "Qyzgaldaq - Досбол Нұрылла, Ilham Joldasbayev",
+     0.0447
+    ],
+    [
+     "Мот feat. Zivert - Паруса",
+     0.009
+    ],
+    [
+     "Michael Jackson - Black Or White",
+     0.0037
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Кездесу мен қоштасу (cover) - Толағай Қарасаев",
+   "original": "Кездесу мен қоштасу - Құрмаш Махан",
+   "self_match": null,
+   "rank_qmax": 1,
+   "rank": 3,
+   "p_original": 0.0085,
+   "top": [
+    [
+     "Rumi & Jinu & EJAE & Andrew Choi & KPop Demon Hunters Cast - Free",
+     0.1661
+    ],
+    [
+     "Chase Atlantic - Into It",
+     0.024
+    ],
+    [
+     "Кездесу мен қоштасу - Құрмаш Махан",
+     0.0085
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Келші кұланға - Досымжан Таңатаров",
+   "original": "Келші Құланға - Беркут, Аиша",
+   "self_match": null,
+   "rank_qmax": 1,
+   "rank": 1,
+   "p_original": 0.6387,
+   "top": [
+    [
+     "Келші Құланға - Беркут, Аиша",
+     0.6387
+    ],
+    [
+     "Marzan_Arapbaeva_Aitqym_keldi",
+     0.0225
+    ],
+    [
+     "Shawn Mendes - Treat You Better",
+     0.0079
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Коз мончогум (COVER) - Айгерим Эшим",
+   "original": "Көз моншағым-ай - Рахымжан Жақайым",
+   "self_match": null,
+   "rank_qmax": null,
+   "rank": null,
+   "p_original": null,
+   "top": [
+    [
+     "Aligazy_Tortqara_Sen_menin_maxabbatym",
+     0.157
+    ],
+    [
+     "Qanat_Umbetov_Aliia_Abiken_Eki_zuldyz",
+     0.0033
+    ],
+    [
+     "Сорлы Жүрек - BYTANAT, Monny",
+     0.001
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Көршінің қызы (cover) - Arsen",
+   "original": "Көршінің қызы - Тоқтар Серіков",
+   "self_match": null,
+   "rank_qmax": null,
+   "rank": null,
+   "p_original": null,
+   "top": [
+    [
+     "Toregali_Toreali_Baiqonyr",
+     0.0186
+    ],
+    [
+     "Saiat_Medeuov_Xansaiymym",
+     0.0086
+    ],
+    [
+     "SANZHAR_Juptar",
+     0.0025
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Көршінің қызы (cover) - Дос тобы",
+   "original": "Көршінің қызы - Тоқтар Серіков",
+   "self_match": null,
+   "rank_qmax": 2,
+   "rank": 1,
+   "p_original": 0.7996,
+   "top": [
+    [
+     "Көршінің қызы - Тоқтар Серіков",
+     0.7996
+    ],
+    [
+     "Roza_Alqoza_Fariza",
+     0.0155
+    ],
+    [
+     "Kairat_Nurtas_Suigendi_sende_sui_zana_nusqa",
+     0.004
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Ләйләм менің (cover) - Үкітай Ерниязов",
+   "original": "Ләйләм менің - Әбдіжаппар Әлқожа",
+   "self_match": null,
+   "rank_qmax": 1,
+   "rank": 1,
+   "p_original": 0.922,
+   "top": [
+    [
+     "Ләйләм менің - Әбдіжаппар Әлқожа",
+     0.922
+    ],
+    [
+     "Анна Немченко & Mikhail - Чё с нами делает любовь",
+     0.5534
+    ],
+    [
+     "Saiat_Medeuov_Qara_kuz",
+     0.0077
+    ]
+   ],
+   "false_alarms": [
+    [
+     "Анна Немченко & Mikhail - Чё с нами делает любовь",
+     0.5534
+    ]
+   ]
+  },
+  {
+   "query": "Миллион Қыздар (cover) - Серік Исахан",
+   "original": "Миллион қыздар - Ақылбек Жеменей",
+   "self_match": null,
+   "rank_qmax": null,
+   "rank": null,
+   "p_original": null,
+   "top": [
+    [
+     "Joq demeymen - Inabat Jumaniyazova",
+     0.0123
+    ],
+    [
+     "Анна Немченко - Танцпол везде",
+     0.0031
+    ],
+    [
+     "Егор Крид — Будильник (willmusic.ru) (www.lightaudio.ru)",
+     0.0021
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "На белом покрывале января (қазақша cover) - Дамир Сансызбай",
+   "original": "На белом покрывале января - С. Васюта и гр. Сладкий сон",
+   "self_match": null,
+   "rank_qmax": 8,
+   "rank": 1,
+   "p_original": 0.0135,
+   "top": [
+    [
+     "На белом покрывале января - С. Васюта и гр. Сладкий сон",
+     0.0135
+    ],
+    [
+     "Serik_Ibragimov_Oktem_Altaev_Zanym_OST_ZAMANBACK_2",
+     0.006
+    ],
+    [
+     "Emin - Нежная",
+     0.002
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Перзент парызы(кавер) - Димаш Оспан",
+   "original": "Перзент Парызы - Алтынай Жорабаева",
+   "self_match": null,
+   "rank_qmax": 4,
+   "rank": 36,
+   "p_original": 0.0001,
+   "top": [
+    [
+     "Meirambek_Besbaev_Moldir_Auelbekova_Gasyq_arman",
+     0.0119
+    ],
+    [
+     "Madina_Saduaqasova_Sen_qasan_oralasyn",
+     0.0104
+    ],
+    [
+     "Sadraddin_Qolymnan_usta",
+     0.0026
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Сүйікті етші (Cover) - QARAKESEK",
+   "original": "Сүйікті етші (2018) - Мейрамбек Бесбаев & Kanat Umbetov",
+   "self_match": null,
+   "rank_qmax": 22,
+   "rank": 26,
+   "p_original": 0.0003,
+   "top": [
+    [
+     "Ernar_Amandyq_Aru",
+     0.3534
+    ],
+    [
+     "Rumi & Jinu & EJAE & Andrew Choi & KPop Demon Hunters Cast - Free",
+     0.0114
+    ],
+    [
+     "HUNTRIX - What It Sounds Like (STARLYTE Remix)",
+     0.0064
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Таптым ау сені (cover) - Ernar Amandyq & Ақбота Керімбекова",
+   "original": "Таптым-Ау Сені - Kazybek Kuraiysh",
+   "self_match": null,
+   "rank_qmax": 1,
+   "rank": 1,
+   "p_original": 0.4255,
+   "top": [
+    [
+     "Таптым-Ау Сені - Kazybek Kuraiysh",
+     0.4255
+    ],
+    [
+     "Meirambek_Besbaev_Surady_seni_qustar",
+     0.0237
+    ],
+    [
+     "Indira_Elubaeva_Aqbota_Kerimbekova_Mumkin_emes",
+     0.0024
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Таңғы елес (cover by Айгүл Иманбаева) - Leyla",
+   "original": "Таңғы елес (жаңа нұсқа) - Айгүл Иманбаева",
+   "self_match": null,
+   "rank_qmax": 1,
+   "rank": 1,
+   "p_original": 0.9798,
+   "top": [
+    [
+     "Таңғы елес (жаңа нұсқа) - Айгүл Иманбаева",
+     0.9798
+    ],
+    [
+     "Есте сақта - Nurzhan Kermenbayev",
+     0.4084
+    ],
+    [
+     "Aqbota_Kerimbekova_Kinalama",
+     0.1347
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Шағала (cover) - Ақтөре Сыздық",
+   "original": "Шағала - Мұрат Әбділда",
+   "self_match": null,
+   "rank_qmax": 1,
+   "rank": 1,
+   "p_original": 0.9935,
+   "top": [
+    [
+     "Шағала - Мұрат Әбділда",
+     0.9935
+    ],
+    [
+     "Анна Немченко & Mikhail - Чё с нами делает любовь",
+     0.6198
+    ],
+    [
+     "Sadraddin_Umytylmas_kun",
+     0.5198
+    ]
+   ],
+   "false_alarms": [
+    [
+     "Анна Немченко & Mikhail - Чё с нами делает любовь",
+     0.6198
+    ],
+    [
+     "Sadraddin_Umytylmas_kun",
+     0.5198
+    ]
+   ]
+  },
+  {
+   "query": "Қара күз (cover) - Ержан Қайратұлы",
+   "original": "Saiat_Medeuov_Qara_kuz",
+   "self_match": "2RAR_Men_Eshkimdi_Suimeimin",
+   "rank_qmax": null,
+   "rank": null,
+   "p_original": null,
+   "top": [
+    [
+     "Bari uaqytsha - Жугунусов Мирас",
+     0.0045
+    ],
+    [
+     "Топольников Оркестр - Люси",
+     0.0027
+    ],
+    [
+     "Britney Spears - Baby One More Time",
+     0.0019
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Қой күрсінбе (Cover) - Абай Бегей",
+   "original": "QOI, KURSINBE - Мархаба Сәби",
+   "self_match": null,
+   "rank_qmax": 4,
+   "rank": 1,
+   "p_original": 0.9725,
+   "top": [
+    [
+     "QOI, KURSINBE - Мархаба Сәби",
+     0.9725
+    ],
+    [
+     "Madison Beer - Make You Mine",
+     0.5177
+    ],
+    [
+     "Aqbota_Kerimbekova_Qos_maxabbat",
+     0.1447
+    ]
+   ],
+   "false_alarms": [
+    [
+     "Madison Beer - Make You Mine",
+     0.5177
+    ]
+   ]
+  },
+  {
+   "query": "Қызыл өрік (кавер) - Abik Jeksen",
+   "original": "Aqylbek_Zemenei_Qyzyl_orik",
+   "self_match": null,
+   "rank_qmax": null,
+   "rank": null,
+   "p_original": null,
+   "top": [
+    [
+     "Yungblud & Halsey feat. Travis Barker - 11 Minutes",
+     0.0106
+    ],
+    [
+     "Ер махаббат - Ерлан Тагман",
+     0.0035
+    ],
+    [
+     "Dosymzan_Tanatarov_Saiat_Medeuov_Munaima_dosym",
+     0.0027
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Sadraddin_Qolymnan_usta",
+   "original": "Қолымнан ұста - RAMANTAY, BAKONAY",
+   "self_match": "Sadraddin_Qolymnan_usta",
+   "rank_qmax": 2,
+   "rank": 2,
+   "p_original": 0.4525,
+   "top": [
+    [
+     "Diaz_Mussalimov_AYREE_Eki_Jurek",
+     0.9086
+    ],
+    [
+     "Қолымнан ұста - RAMANTAY, BAKONAY",
+     0.4525
+    ],
+    [
+     "Roza_Alqoza_Men_seni_oilap_zurmin_2018",
+     0.4098
+    ]
+   ],
+   "false_alarms": [
+    [
+     "Diaz_Mussalimov_AYREE_Eki_Jurek",
+     0.9086
+    ]
+   ]
+  },
+  {
+   "query": "Қолымнан ұста - RAMANTAY, BAKONAY",
+   "original": "Sadraddin_Qolymnan_usta",
+   "self_match": "Қолымнан ұста - RAMANTAY, BAKONAY",
+   "rank_qmax": 1,
+   "rank": 1,
+   "p_original": 0.1255,
+   "top": [
+    [
+     "Sadraddin_Qolymnan_usta",
+     0.1255
+    ],
+    [
+     "Diaz_Mussalimov_AYREE_Eki_Jurek",
+     0.0617
+    ],
+    [
+     "Roza_Alqoza_Iygyna_suiep_edim_basymdy",
+     0.0067
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "КешYOU - Ризамын",
+   "original": "Zhanar_Dugalova_Rizamyn_Turkvizyon",
+   "self_match": "КешYOU - Ризамын",
+   "rank_qmax": 1,
+   "rank": 39,
+   "p_original": 0.0,
+   "top": [
+    [
+     "ALEM_Kuiim",
+     0.0004
+    ],
+    [
+     "Serik_Ibragimov_Qyz_bala_2018",
+     0.0003
+    ],
+    [
+     "Dosymzan_Tanatarov_DJ_DAKE_B_Zeldirbaev_Appaq_qyz",
+     0.0003
+    ]
+   ],
+   "false_alarms": []
+  },
+  {
+   "query": "Zhanar_Dugalova_Rizamyn_Turkvizyon",
+   "original": "КешYOU - Ризамын",
+   "self_match": "Zhanar_Dugalova_Rizamyn_Turkvizyon",
+   "rank_qmax": 1,
+   "rank": 40,
+   "p_original": 0.0001,
+   "top": [
+    [
+     "5 Seconds Of Summer - Easier",
+     0.0125
+    ],
+    [
+     "Beat & Bang - Break it Down (Kroyclub Remix)",
+     0.0069
+    ],
+    [
+     "Roza_Alqoza_Qamsy_ustarym",
+     0.0034
+    ]
+   ],
+   "false_alarms": []
+  }
+ ]
+}

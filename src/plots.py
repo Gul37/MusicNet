@@ -357,3 +357,110 @@ def fig_runs_curves(runs: dict[str, list[dict]], key="val_f1"):
     ax.legend()
     fig.tight_layout()
     return fig
+
+
+# ───────────────────────── «Модельдер қалай жұмыс істейді» зертханасы ─────────────────────────
+def fig_feature_maps(layers: list[dict]):
+    """SpecCNN блоктарының белгілер карталары: жол — блок, баған — ең белсенді арналар."""
+    k = max(len(l["maps"]) for l in layers)
+    fig, axes = plt.subplots(len(layers), k, figsize=(1.55 * k, 1.05 * len(layers) + 0.3), squeeze=False)
+    for r, l in enumerate(layers):
+        for c in range(k):
+            ax = axes[r, c]
+            ax.set_xticks([]); ax.set_yticks([])
+            for s in ax.spines.values():
+                s.set_visible(False)
+            if c < len(l["maps"]):
+                ax.imshow(l["maps"][c], origin="lower", aspect="auto", cmap=SPEC_CMAP)
+        h, w = l["size"]
+        axes[r, 0].set_ylabel(t(f"{l['block']}-блок\n{h}×{w}", f"Блок {l['block']}\n{h}×{w}",
+                                f"Block {l['block']}\n{h}×{w}"), fontsize=8, rotation=0, ha="right", va="center")
+    fig.tight_layout(pad=0.3)
+    return fig
+
+
+def fig_sequence(mat: np.ndarray, step: float, title: str, ylabel: str, cmap=WINE_CMAP):
+    """(T, C) тізбегі: көлденеңінен уақыт, тігінен белгі нөмірі."""
+    fig, ax = plt.subplots(figsize=(9, 2.3))
+    m = mat.T
+    ax.imshow(m, origin="lower", aspect="auto", cmap=cmap, extent=[0, step * mat.shape[0], 0, m.shape[0]],
+              interpolation="nearest")
+    ax.set(xlabel=_time(), ylabel=ylabel)
+    ax.set_title(title)
+    fig.tight_layout()
+    return fig
+
+
+def fig_attention(spec: np.ndarray, att: np.ndarray, title: str, sec: float = 3.0):
+    """Спектрограмма + патч торы + CLS зейіні (ашық аймақ — модель көбірек «қараған» патчтар)."""
+    gh, gw = att.shape
+    a = (att - att.min()) / (att.max() - att.min() + 1e-9)
+    fig, ax = plt.subplots(figsize=(9, 2.8))
+    ax.imshow(spec, origin="lower", aspect="auto", cmap="gray_r", extent=[0, sec, 0, spec.shape[0]])
+    ax.imshow(a, origin="lower", aspect="auto", cmap=CAM_CMAP, extent=[0, sec * gw * 8 / spec.shape[1], 0, gh * 16],
+              vmin=0, vmax=1, interpolation="nearest")
+    for i in range(1, gw):
+        ax.axvline(sec * i * 8 / spec.shape[1], color=SAND, lw=0.4)
+    for j in range(1, gh):
+        ax.axhline(j * 16, color=SAND, lw=0.4)
+    ax.set(xlabel=_time(), ylabel=t("Mel жолағы", "Mel-полоса", "Mel band"))
+    ax.set_title(title)
+    fig.tight_layout()
+    return fig
+
+
+def fig_constellation(fp: dict, title: str):
+    """Саусақ ізі: спектрограмма, шыңдар (нүктелер) және олардан құралған жұптар (сызықтар)."""
+    D, sf, hz = fp["D"], fp["sec_per_frame"], fp["hz_per_bin"]
+    fig, ax = plt.subplots(figsize=(9, 3.2))
+    ax.imshow(D, origin="lower", aspect="auto", cmap="gray_r", extent=[0, D.shape[1] * sf, 0, D.shape[0] * hz],
+              vmin=-60, vmax=0)
+    f, tt = fp["f"], fp["t"]
+    for i, j in fp["pairs"]:
+        ax.plot([tt[i] * sf, tt[j] * sf], [f[i] * hz, f[j] * hz], color=GOLD, lw=0.7, alpha=0.8)
+    ax.scatter(tt * sf, f * hz, s=9, color=WINE, zorder=3)
+    ax.set(xlabel=_time(), ylabel=t("Жиілік, Гц", "Частота, Гц", "Frequency, Hz"))
+    ax.set_title(title)
+    fig.tight_layout()
+    return fig
+
+
+def fig_chroma(C: np.ndarray, sec_per_frame: float, title: str):
+    """Хрома: 12 нота бойынша энергия — әуен мен гармония, тембрге тәуелсіз."""
+    fig, ax = plt.subplots(figsize=(9, 2.4))
+    ax.imshow(C, origin="lower", aspect="auto", cmap=GOLD_CMAP, extent=[0, C.shape[1] * sec_per_frame, -0.5, 11.5],
+              interpolation="nearest")
+    ax.set_yticks(range(12), ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"])
+    ax.set(xlabel=_time())
+    ax.set_title(title)
+    fig.tight_layout()
+    return fig
+
+
+def fig_vector(v: np.ndarray, title: str):
+    """Ұзын векторды (embedding) бір жолақ ретінде көрсету."""
+    fig, ax = plt.subplots(figsize=(9, 0.9))
+    ax.imshow(v[None], aspect="auto", cmap="RdBu_r", vmin=-np.abs(v).max(), vmax=np.abs(v).max())
+    ax.set_yticks([])
+    ax.set_xlabel(t(f"{len(v)} сан", f"{len(v)} чисел", f"{len(v)} numbers"))
+    ax.set_title(title)
+    fig.tight_layout()
+    return fig
+
+
+def fig_alignment(B: np.ndarray, frame_sec: float, parts: list[tuple[float, float, float]], ref_name: str, title: str):
+    """Плагиатты қатар салыстыру: cross-recurrence матрицасы (тігінен — жүктелген трек, көлденеңінен — кітапхана
+    әні). Диагональ сызық — екі әнде бір әуен бір ретпен қайталанады; жақтаулар — сәйкес бөліктер."""
+    from matplotlib.patches import Rectangle
+    from scipy.ndimage import maximum_filter
+    fig, ax = plt.subplots(figsize=(6.2, 5.2))
+    ax.imshow(maximum_filter(B, size=2), origin="lower", aspect="auto", cmap=WINE_CMAP, interpolation="nearest",
+              extent=[0, B.shape[1] * frame_sec, 0, B.shape[0] * frame_sec])
+    for q0, r0, d in parts:
+        ax.add_patch(Rectangle((r0, q0), d, d, fill=False, ec=GOLD, lw=1.8))
+        ax.plot([r0, r0 + d], [q0, q0 + d], color=GOLD, lw=1, ls="--")
+    ax.set(xlabel=t(f"«{ref_name[:40]}», с", f"«{ref_name[:40]}», с", f"“{ref_name[:40]}”, s"),
+           ylabel=t("Жүктелген трек, с", "Загруженный трек, с", "Uploaded track, s"))
+    ax.set_title(title)
+    fig.tight_layout()
+    return fig

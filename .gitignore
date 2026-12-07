@@ -41,3 +41,4 @@ models_backup/
 models_nllb/
 _*_test_app.py
 .claude/
+data/melody_f0_index.npz

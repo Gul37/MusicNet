@@ -61,7 +61,12 @@ def vocals(path: str | Path, max_sec: float = m.MAX_SEC, crop: float | None = No
     import torch
     from demucs.apply import apply_model
     model = _demucs()
-    y, _ = librosa.load(str(path), sr=model.samplerate, mono=False, duration=max_sec)
+    try:
+        y, _ = librosa.load(str(path), sr=model.samplerate, mono=False, duration=max_sec)
+    except Exception:    # M4A сияқты libsndfile оқымайтын форматтар — FFmpeg/PyAV арқылы (моно)
+        from .features import load_uploaded_audio
+        with open(path, "rb") as fh:
+            y = load_uploaded_audio(fh, sr=model.samplerate, duration_sec=max_sec)
     y = np.stack([y, y]) if y.ndim == 1 else y[:2]
     y = np.ascontiguousarray(y[:, middle(y.shape[1], model.samplerate, crop)])
     with torch.no_grad():
@@ -105,7 +110,11 @@ def extract(paths: list[Path], log=print, crop: float | None = None) -> None:
     for k, p in enumerate(todo, 1):
         r = _from_full(p, crop) if crop else None
         if r is None:
-            v = vocals(p, crop=crop)
+            try:
+                v = vocals(p, crop=crop)
+            except Exception as e:                                   # бір бұзық файл бүкіл жұмысты тоқтатпасын
+                log(f"  ! {p.name}: оқылмады ({type(e).__name__}) — өткізілді")
+                continue
             f0, voiced = f0_track(v)
             r = {"f0": f0, "voiced": voiced, "dur": len(v) / F0_SR}
         f0, voiced = r["f0"], r["voiced"]
@@ -252,7 +261,9 @@ def _suffix(crop: float | None) -> str:
 def main():
     from .plagiarism_eval import covers_pairs
     ap = argparse.ArgumentParser(description="Каверлерді әуен сызығы арқылы табу (Demucs + YIN)")
-    ap.add_argument("cmd", choices=["extract", "evaluate"])
+    ap.add_argument("cmd", choices=["extract", "evaluate", "extract-lib"])
+    ap.add_argument("--dirs", nargs="+", default=["data/kz_covers", "data/library"],
+                    help="extract-lib: қай қалталардағы әндерден әуен алынады (кезекпен)")
     ap.add_argument("--covers", default="data/covers80")
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--crop", type=float, default=None, help="тек әр әннің ортасындағы осынша секунд (жылдам нұсқа)")
@@ -260,6 +271,17 @@ def main():
     import torch
     torch.set_num_threads(a.threads)
     log = lambda s: print(s, flush=True)
+    if a.cmd == "extract-lib":
+        # Қазақ каверлері және кітапхана: алдымен кавер жұптарына қатысатын әндер (ертең жартылай болса да
+        # бағалауға жетеді), содан кейін кітапхананың қалғаны. Әр ән бөлек сақталады — тоқтаса, жалғасады.
+        from .kz_covers_eval import LIBRARY_PAIRS, PAIRS
+        files = m.audio_files(a.dirs)
+        first = set(PAIRS) | set(PAIRS.values()) | {x for pr in LIBRARY_PAIRS for x in pr}
+        order = {Path(d).resolve(): i for i, d in enumerate(a.dirs)}
+        files = sorted(files, key=lambda p: (p.stem not in first, order.get(p.parent.resolve(), 9), p.name))
+        extract(files, log, a.crop)
+        log("Дайын.")
+        return
     pairs = covers_pairs(Path(a.covers))
     if a.cmd == "extract":
         extract([p for pair in pairs for p in pair], log, a.crop)

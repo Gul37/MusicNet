@@ -180,6 +180,29 @@ class StorageTests(unittest.TestCase):
         self.assertEqual(storage.period_totals(self.db, "all")["logins"], 0)
         self.assertEqual({p["username"] for p in storage.online_users(self.db)}, {"boss"})
 
+    def test_melody_report_and_searches_are_saved_per_user(self):
+        a = storage.add_analysis(self.db, "aru", "cover.mp3", 200, 0, 200, "pop", 0.8, None, [])
+        storage.set_analysis_melody(self.db, a, "aru", {"song": "Ер махаббат", "z": 8.9, "semitones": -2,
+                                                         "level": "match"})
+        storage.set_analysis_report(self.db, a, "aru", b"%PDF-1.4 test")
+        storage.set_analysis_report(self.db, a, "dana", b"stolen")          # бөтен пайдаланушы өзгерте алмайды
+        row = storage.list_analyses(self.db, "aru")[0]
+        self.assertEqual(row["melody"]["song"], "Ер махаббат")
+        self.assertTrue(row["has_report"])
+        self.assertNotIn("report", row)                                     # тізімде PDF-тің өзі жүктелмейді
+        self.assertEqual(storage.get_analysis_report(self.db, a, "aru"), b"%PDF-1.4 test")
+        self.assertIsNone(storage.get_analysis_report(self.db, a, "dana"))   # басқа адамның есебі берілмейді
+
+        storage.add_search(self.db, "aru", "text", "мұңды домбыра", [{"name": "x", "score": 0.3}])
+        storage.add_search(self.db, "dana", "mic", "микрофон", [])
+        found = storage.list_searches(self.db, "aru")
+        self.assertEqual([(r["mode"], r["query"], r["results"][0]["name"]) for r in found],
+                         [("text", "мұңды домбыра", "x")])
+        self.assertIn("search", {e["action"] for e in storage.user_activity(self.db, "aru")})
+        storage.clear_analyses(self.db, "aru")
+        self.assertEqual(storage.list_searches(self.db, "aru"), [])
+        self.assertEqual(len(storage.list_searches(self.db, "dana")), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

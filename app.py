@@ -388,6 +388,31 @@ def md_escape(text: str) -> str:
     return "".join("\\" + ch if ch in "\\`*_{}[]()#+-.!|~<>$" else ch for ch in text)
 
 
+def note(text: str) -> None:
+    """Бөлімнің түсіндірмесі — сұр жазу емес, көк ескерту блогы (көзге түсуі үшін)."""
+    st.info(text, icon=":material/info:")
+
+
+def note_warn(text: str) -> None:
+    st.warning(text, icon=":material/warning:")
+
+
+# Бір уақытта тек бір ойнатқыш: жаңа ән қосылғанда бұрын ойнап тұрғаны тоқтайды. Тыңдаушы бүкіл бетке бір рет
+# қойылады (capture кезеңі — «play» оқиғасы көпіршіктенбейді), ал Streamlit беттерді қайта салғанда сақталады.
+ONE_PLAYER_JS = """<script>
+(() => {
+  if (window.__mnOnePlayer) return;
+  window.__mnOnePlayer = true;
+  document.addEventListener("play", (e) => {
+    const cur = e.target;
+    if (!(cur instanceof HTMLMediaElement)) return;
+    document.querySelectorAll("audio, video").forEach((a) => { if (a !== cur && !a.paused) a.pause(); });
+  }, true);
+  document.body.dataset.onePlayer = "1";
+})();
+</script>"""
+
+
 def mark_active(user: dict) -> None:
     """«Қазір сайтта» үшін соңғы белсенділік уақытын жаңарту. Дерекқорға минутына бір реттен жиі жазбаймыз."""
     now = datetime.now().timestamp()
@@ -573,7 +598,7 @@ def arch_compare_view(y: np.ndarray, key) -> None:
                   "Other architectures are not trained yet (`python -m src.train --arch crnn|transformer`, "
                   "`python -m src.transfer finetune`)."))
         return
-    st.caption(t("Бір тапсырмада оқытылған әртүрлі терең оқыту архитектуралары тректің алғашқы 30 секундына "
+    note(t("Бір тапсырмада оқытылған әртүрлі терең оқыту архитектуралары тректің алғашқы 30 секундына "
                  "қалай жауап береді. Test дәлдігі — бірдей 150 GTZAN тректегі нәтиже.",
                  "Как разные архитектуры глубокого обучения, обученные на одной задаче, отвечают на первые 30 секунд "
                  "трека. Точность на тесте — результат на одних и тех же 150 треках GTZAN.",
@@ -1120,7 +1145,7 @@ def notes_box():
 
 def page_analyze():
     st.header(t("Музыканы талдау", "Анализ музыки", "Analyse music"))
-    st.caption(t("Тректі жүктеңіз: жүйе оның жанрын, аспаптарын және дыбыс класын анықтайды, плагиат пен ЖИ-ге "
+    note(t("Тректі жүктеңіз: жүйе оның жанрын, аспаптарын және дыбыс класын анықтайды, плагиат пен ЖИ-ге "
                  "тексереді және есеп дайындайды.",
                  "Загрузите трек: система определит жанр, инструменты и класс звука, проверит на плагиат и ИИ "
                  "и подготовит отчёт.",
@@ -1355,7 +1380,7 @@ def page_analyze():
     # ── ұқсас үзінділер ──
     if sims:
         with next(tabs):
-            st.caption(t("Жанр моделінің ішкі векторлары бойынша GTZAN жинағындағы 40 үзіндінің ішінен ең жақындары.",
+            note(t("Жанр моделінің ішкі векторлары бойынша GTZAN жинағындағы 40 үзіндінің ішінен ең жақындары.",
                          "Ближайшие из 40 фрагментов GTZAN по внутренним векторам модели жанров.",
                          "The closest of 40 GTZAN clips, measured with the genre model's internal vectors."))
             for i, (col, (f, sim)) in enumerate(zip(st.columns(len(sims)), sims)):
@@ -1376,10 +1401,20 @@ def page_analyze():
             return analysis_pdf(A, name, dur, start, start + seg_len, g.classes, sound_classes, cfg,
                                 mark_drums=mark)
 
+    an_id = st.session_state.get("an_id")
+    pdf_key = (an_id, cur_lang, mark)
+    if an_id is not None and st.session_state.get("an_pdf_key") != pdf_key:
+        with st.spinner(t("PDF есеп тарихқа сақталуда…", "Отчёт PDF сохраняется в историю…",
+                          "Saving the PDF report to history…")):
+            pdf = make_pdf()
+            storage.set_analysis_report(USER_DB, an_id, current_user()["username"], pdf)
+        st.session_state["an_pdf"], st.session_state["an_pdf_key"] = pdf, pdf_key
+    pdf_data = st.session_state["an_pdf"] if st.session_state.get("an_pdf_key") == pdf_key else make_pdf
+
     with st.container(key="card_download"):
         eyebrow("Нәтижені жүктеп алу", "Скачать результат", "Download the result")
         d1, d2, d3 = st.columns(3)
-        d1.download_button(t("PDF есеп", "Отчёт PDF", "PDF report"), make_pdf, file_name=f"{stem}_report.pdf",
+        d1.download_button(t("PDF есеп", "Отчёт PDF", "PDF report"), pdf_data, file_name=f"{stem}_report.pdf",
                            mime="application/pdf", type="primary", on_click="ignore", icon=":material/description:",
                            width="stretch")
         d2.download_button(t("Кесте (CSV)", "Таблица (CSV)", "Table (CSV)"),
@@ -1389,7 +1424,7 @@ def page_analyze():
         d3.download_button(t("Спектрограмма (PNG)", "Спектрограмма (PNG)", "Spectrogram (PNG)"), spec_png,
                            file_name=f"{stem}_spectrogram.png", mime="image/png", on_click="ignore",
                            icon=":material/image:", width="stretch")
-        st.caption(t("PDF — толық есеп: барлық талдаудың қорытындысы, уақыт бойынша графиктер, плагиат пен ЖИ бөлімі. "
+        note(t("PDF — толық есеп: барлық талдаудың қорытындысы, уақыт бойынша графиктер, плагиат пен ЖИ бөлімі. "
                      "CSV — әр 3 секундтық бөлік бір жол: жанр, дыбыс класы, ЖИ ықтималдығы, аспаптар және "
                      "плагиат (бұл бөлік қай әннің қай секундына сәйкес).",
                      "PDF — полный отчёт: итог всех анализов, графики во времени, раздел о плагиате и ИИ. "
@@ -1412,8 +1447,9 @@ def save_history(A: dict, name: str, duration: float, start: float, end: float) 
     instr = [r["label"] for r in A.get("instr_rows", []) if r["level"] != "weak"][:5]
     from src import plagiarism
     check = A.get("check")
-    storage.add_analysis(USER_DB, user["username"], name, duration, start, end, genre, conf, sound, instr,
-                         plagiarism=plagiarism.summary(check), ai_prob=None if check is None else check.get("ai"))
+    st.session_state["an_id"] = storage.add_analysis(
+        USER_DB, user["username"], name, duration, start, end, genre, conf, sound, instr,
+        plagiarism=plagiarism.summary(check), ai_prob=None if check is None else check.get("ai"))
 
 
 # ═════════════════════════ Екі тректі салыстыру ═════════════════════════
@@ -1436,7 +1472,7 @@ def analyzed_side(key: str, default: str):
 
 def page_compare():
     st.header(t("Екі тректі салыстыру", "Сравнение двух треков", "Compare two tracks"))
-    st.caption(t("Екі музыканы қатар қойып, жанрын, аспаптарын және дыбысының қаншалықты ұқсас екенін көріңіз.",
+    note(t("Екі музыканы қатар қойып, жанрын, аспаптарын және дыбысының қаншалықты ұқсас екенін көріңіз.",
                  "Поставьте две композиции рядом и посмотрите, насколько похожи их жанр, инструменты и звучание.",
                  "Put two pieces side by side and see how close their genre, instruments and sound are."))
     g = genre_clf()
@@ -1745,6 +1781,192 @@ def side_by_side(s: dict, y: np.ndarray, sr: int) -> None:
                 "mutual nearest neighbours. A **diagonal line** means the same melody runs in both songs in the same "
                 "order: the key sign of a copy. The gold frame marks the matching parts."
                 + (f" The melody is transposed {abs(tr)} semitone(s) {'up' if tr > 0 else 'down'}." if tr else "")))
+        why_section(s["name"], y, sr, uid="sbs")
+
+
+# ═════════════════════════ Әуен бойынша тексеру (Demucs → әуен сызығы) ═════════════════════════
+@st.cache_resource(show_spinner=False)
+def _melody_lib(stamp: float):
+    from src.melody_search import MelodyLibrary
+    return MelodyLibrary.load()
+
+
+def melody_lib():
+    from src.melody_search import INDEX
+    return _melody_lib(INDEX.stat().st_mtime) if INDEX.exists() else None
+
+
+def melody_results(rows: list[dict], y: np.ndarray | None = None, sr: int = SR) -> None:
+    """Әуен іздеуінің нәтижесі: қорытынды хабар және үздік 5 ән кестесі."""
+    top = rows[0] if rows else None
+    if top and top["level"] == "match":
+        st.warning(t(f"**Әуені «{md_escape(song_title(top['name']))}» әнімен сәйкес келеді.** Вокалдың әуен сызығы осы "
+                     "әннің әуенін қайталайды, ал кітапхананың басқа әндерінен анық ерекшеленеді "
+                     f"(ерекшелік бағасы z = {top['z']:.1f}, шек — 8). Бұл — кавер не әуенді көшірудің белгісі.",
+                     f"**Мелодия совпадает с песней «{md_escape(song_title(top['name']))}».** Мелодическая линия вокала "
+                     "повторяет мелодию этой песни и явно выделяется среди остальных песен библиотеки "
+                     f"(оценка выделенности z = {top['z']:.1f}, порог — 8). Это признак кавера или копирования мелодии.",
+                     f"**The melody matches “{md_escape(song_title(top['name']))}”.** The vocal melody line repeats this "
+                     "song's melody and clearly stands out from the rest of the library "
+                     f"(distinctiveness z = {top['z']:.1f}, threshold 8). This points to a cover or a copied melody."),
+                   icon=":material/music_note:")
+    elif top and top["level"] == "maybe":
+        st.info(t(f"Әуені «{md_escape(song_title(top['name']))}» әніне **біршама ұқсас** (z = {top['z']:.1f}). Бұл "
+                  "шекке жетпейді — тыңдап тексерген жөн.",
+                  f"Мелодия **частично похожа** на «{md_escape(song_title(top['name']))}» (z = {top['z']:.1f}). Это "
+                  "ниже порога — лучше проверить на слух.",
+                  f"The melody is **somewhat similar** to “{md_escape(song_title(top['name']))}” (z = {top['z']:.1f}). "
+                  "This is below the threshold — worth checking by ear."), icon=":material/music_note:")
+    else:
+        st.success(t("**Әуені кітапхананың ешбір әніне ұқсамайды.**", "**Мелодия не похожа ни на одну песню "
+                     "библиотеки.**", "**The melody does not match any library song.**"), icon=":material/music_note:")
+    if top and top["level"] in ("match", "maybe") and y is not None:
+        why_section(top["name"], y, sr, top, uid="mel")
+    if rows:
+        st.dataframe([{t("Ән", "Песня", "Song"): song_title(r["name"]), "z": round(r["z"], 1),
+                       t("Сәйкес әуен (кадр)", "Совпавшая мелодия (кадры)", "Matched melody (frames)"): round(r["qmax"])}
+                      for r in rows], hide_index=True,
+                     column_config={"z": st.column_config.ProgressColumn(
+                         t("Ерекшелік (z)", "Выделенность (z)", "Distinctiveness (z)"), min_value=0, max_value=16,
+                         format="%.1f")})
+
+
+def melody_section(res: dict, y: np.ndarray, sr: int) -> None:
+    """Плагиат қойындысындағы әуен тексерісі: батырма басылғанда Demucs вокалды бөліп, әуенді салыстырады."""
+    ml = melody_lib()
+    if ml is None:
+        return
+    st.markdown("#### " + t("Әуен бойынша тексеру", "Проверка по мелодии", "Melody check"))
+    note(t("Кавер әнші аранжировканы, аспаптарды және тональдікті өзгертеді, бірақ әуенді сақтайды. Demucs "
+                 "нейрондық желісі вокалды бөледі, одан әуен сызығы алынып, кітапхананың "
+                 f"{len(ml.names)} әнінің әуенімен салыстырылады. Қазақ каверлерінде түпнұсқа 81 % жағдайда 1-орында "
+                 "(гармония бойынша — 31 %).",
+                 "Исполнитель кавера меняет аранжировку, инструменты и тональность, но сохраняет мелодию. Нейросеть "
+                 "Demucs выделяет вокал, из него извлекается мелодическая линия и сравнивается с мелодиями "
+                 f"{len(ml.names)} песен библиотеки. На казахских каверах оригинал на 1-м месте в 81 % случаев "
+                 "(по гармонии — 31 %).",
+                 "A cover singer changes the arrangement, instruments and key but keeps the melody. The Demucs network "
+                 f"separates the vocals, and their melody line is compared with the melodies of {len(ml.names)} library "
+                 "songs. On Kazakh covers the original ranks first in 81 % of cases (31 % by harmony)."))
+    key = (len(y), audio_fingerprint(y))
+    cur = st.session_state.get("mel_check")
+    if cur and cur["key"] == key:
+        if cur["share"] < 0.1:
+            st.info(t("Бұл жазбада вокал аз — әуен бойынша тексеру мүмкін емес.", "В записи почти нет вокала — "
+                      "проверка по мелодии невозможна.", "There is almost no vocal in this recording, so the melody "
+                      "check is not possible."))
+        else:
+            melody_results(cur["rows"], y, sr)
+        return
+    if st.button(t("Әуен бойынша тексеру (≈ 1 минут)", "Проверить по мелодии (≈ 1 минута)",
+                   "Check by melody (≈ 1 minute)"), icon=":material/graphic_eq:", key="mel_go"):
+        from src import melody_search as msr
+        with st.spinner(t("Demucs вокалды бөлуде, әуен салыстырылуда…", "Demucs выделяет вокал, мелодия "
+                          "сравнивается…", "Demucs is separating the vocals and comparing the melody…")):
+            M, v, share = msr.query_from_song(y, sr)
+            exclude = {d["name"] for d in res.get("matches") or []}
+            rows = msr.search(ml, M, v, exclude=exclude) if share >= 0.1 else []
+        st.session_state["mel_check"] = {"key": key, "rows": rows, "share": share}
+        an_id = st.session_state.get("an_id")
+        if an_id is not None:                            # тарихқа: талдау жазбасына әуен нәтижесі қосылады
+            top = rows[0] if rows else None
+            storage.set_analysis_melody(USER_DB, an_id, current_user()["username"], {
+                "song": top["name"] if top and top["level"] != "none" else None,
+                "z": None if top is None else round(top["z"], 2),
+                "semitones": None if top is None else top.get("semitones"),
+                "level": "none" if top is None else top["level"], "vocal": round(share, 3)})
+        st.rerun()
+
+
+# ═════════════════════════ «Неліктен ұқсас?» ═════════════════════════
+def _clap_ref(name: str) -> np.ndarray | None:
+    idx = clap_index()
+    if idx is None:
+        return None
+    for i, path in enumerate(idx["paths"]):
+        if Path(str(path)).stem == name:
+            return idx["emb"][i]
+    return None
+
+
+def semis_text(n: int | None) -> str:
+    if n is None:
+        return "—"
+    if n == 0:
+        return t("бірдей", "та же", "same")
+    return t(f"{abs(n)} жартытон {'жоғары' if n > 0 else 'төмен'}", f"на {abs(n)} полут. {'выше' if n > 0 else 'ниже'}",
+             f"{abs(n)} semitone(s) {'higher' if n > 0 else 'lower'}")
+
+
+VERDICTS = {
+    "close_copy": ("Әуені, аккордтары және дыбысталуы да жақын — бұл түпнұсқаның өте жақын нұсқасы не көшірмесі.",
+                   "Близки и мелодия, и аккорды, и звучание — это очень близкая версия оригинала или копия.",
+                   "Melody, chords and sound are all close: a very close version of the original or a copy."),
+    "cover": ("Әуені сол, ал аранжировкасы мен дыбысталуы өзгертілген — бұл кавердің типтік белгісі.",
+              "Мелодия та же, а аранжировка и звучание изменены — типичный признак кавера.",
+              "The melody is the same while the arrangement and sound were changed: a typical cover."),
+    "harmony_only": ("Аккордтар тізбегі ортақ, бірақ әуен расталмады. Мұндай аккорд тізбегі көп әнде кездеседі, "
+                     "сондықтан бұл өздігінен плагиат емес.",
+                     "Общая последовательность аккордов, но мелодия не подтверждена. Такие последовательности "
+                     "встречаются во многих песнях, поэтому сами по себе это не плагиат.",
+                     "The chord sequence is shared but the melody is not confirmed. Such progressions are common, so "
+                     "this alone is not plagiarism."),
+    "weak": ("Ұқсастық әлсіз: әуені де, аккордтары да айқын сәйкес келмейді.",
+             "Сходство слабое: ни мелодия, ни аккорды явно не совпадают.",
+             "The similarity is weak: neither the melody nor the chords clearly match."),
+}
+
+
+def why_view(e: dict) -> None:
+    mel_semis = e.get("semitones_melody")
+    semis = mel_semis if mel_semis is not None else (e["semitones"] if e["harmony"] >= 0.1 else None)
+    cols = st.columns(5)
+    cols[0].metric(t("Әуен", "Мелодия", "Melody"), "—" if e["melody_z"] is None else f"z {e['melody_z']:.1f}",
+                   help=t("Вокал әуенінің ерекшелік бағасы (8-ден жоғары — сәйкес).", "Оценка выделенности мелодии "
+                          "вокала (выше 8 — совпадает).", "Distinctiveness of the vocal melody (above 8 means a match)."),
+                   border=True)
+    cols[1].metric(t("Аккордтар", "Аккорды", "Chords"), f"{e['harmony']:.0%}",
+                   help=t("Сіздің тректің гармониясы осы әнмен қатарынан сәйкес келетін үлесі.", "Доля вашего трека, "
+                          "гармония которой подряд совпадает с этой песней.", "Share of your track whose harmony "
+                          "matches this song in sequence."), border=True)
+    cols[2].metric(t("Тональдік", "Тональность", "Key"), semis_text(semis), border=True)
+    r = e["tempo_ratio"]
+    cols[3].metric(t("Темп", "Темп", "Tempo"), t("бірдей", "тот же", "same") if abs(r - 1) < 0.03 else f"{r - 1:+.0%}",
+                   help=f"{e['tempo_q']:.0f} BPM ↔ {e['tempo_r']:.0f} BPM", border=True)
+    cols[4].metric(t("Дыбысталуы", "Звучание", "Sound"), "—" if e["timbre"] is None else f"{e['timbre']:.2f}",
+                   help=t("CLAP векторларының косинусы: аранжировка мен тембр қаншалықты ұқсас (1 — бірдей).",
+                          "Косинус векторов CLAP: насколько похожи аранжировка и тембр (1 — одинаковые).",
+                          "Cosine of the CLAP vectors: how similar the arrangement and timbre are (1 = identical)."),
+                   border=True)
+    alert = {"close_copy": st.error, "cover": st.warning, "harmony_only": st.info}.get(e["verdict"], st.success)
+    alert(t(*VERDICTS[e["verdict"]]), title=t("Қорытынды", "Вывод", "Conclusion"), icon=":material/lightbulb:")
+
+
+def why_section(name: str, y: np.ndarray, sr: int, mrow: dict | None = None, uid: str = "") -> None:
+    """«Неліктен ұқсас?» батырмасы: ұқсастықты әуен, аккорд, тональдік, темп және дыбысталуға жіктейді."""
+    k = (name, len(y), audio_fingerprint(y), None if mrow is None else round(mrow["z"], 2))
+    store = st.session_state.setdefault("why", {})
+    e = store.get(k)
+    if e is None:
+        if not st.button(t("Неліктен ұқсас?", "Почему похоже?", "Why similar?"), icon=":material/help:",
+                         key=f"why_{uid}_{abs(hash(name)) % 10 ** 8}"):
+            return
+        path = library_file(name)
+        if not path:
+            st.caption(t("Кітапхана файлы табылмады.", "Файл библиотеки не найден.", "Library file not found."))
+            return
+        with st.spinner(t("Аккорд, темп және дыбысталу салыстырылуда…", "Сравниваются аккорды, темп и звучание…",
+                          "Comparing chords, tempo and sound…")):
+            from src.explain import explain
+            yq = librosa.resample(np.asarray(y, np.float32), orig_sr=sr, target_sr=matching.SR)
+            yr = matching.load(path)
+            clap = clap_model()
+            cq = clap.audio(y, sr) if clap is not None else None
+            e = explain(yq, yr, cq, _clap_ref(name), melody_z=None if mrow is None else mrow["z"])
+            if mrow is not None:
+                e["semitones_melody"] = mrow.get("semitones")
+        store[k] = e
+    why_view(e)
 
 
 def check_tab(res: dict | None, y: np.ndarray | None = None, sr: int = SR) -> None:
@@ -1813,15 +2035,21 @@ def check_tab(res: dict | None, y: np.ndarray | None = None, sr: int = SR) -> No
                 if y is not None:
                     side_by_side(s, y, sr)
         elif not m:
-            st.info(t("Әуені ұқсас ән табылмады.", "Песен с похожей мелодией не найдено.",
-                      "No song with a similar melody was found."))
+            st.info(t("Гармониясы (аккордтар тізбегі) ұқсас ән табылмады. Кавер аранжировкасы өзгерген болса, "
+                      "төмендегі әуен бойынша тексеруді қолданыңыз.",
+                      "Песен с похожей гармонией (последовательностью аккордов) не найдено. Если аранжировка кавера "
+                      "изменена, используйте проверку по мелодии ниже.",
+                      "No song with similar harmony (chord sequence) was found. If the cover's arrangement was "
+                      "changed, use the melody check below."))
         else:
             st.success(t("**Басқа әндердің ешқайсысына ұқсамайды** — бұл әннің әуені кітапханадағы басқа әндерден "
                          "көшірілмеген.", "**Не похоже ни на одну другую песню** — мелодия не скопирована с других "
                          "песен библиотеки.", "**Not similar to any other song** — the melody is not copied from other "
                          "library songs."))
+    if not res.get("no_library") and y is not None:
+        melody_section(res, y, sr)
     if res["ai"] is None:
-        st.caption(t("ЖИ детекторы әлі оқытылмаған: оған ЖИ жасаған және адам жазған әндердің деректері керек.",
+        note(t("ЖИ детекторы әлі оқытылмаған: оған ЖИ жасаған және адам жазған әндердің деректері керек.",
                      "Детектор ИИ ещё не обучен: нужны данные с песнями ИИ и людей.",
                      "The AI detector is not trained yet: it needs songs made by AI and by people."))
     else:
@@ -2261,7 +2489,7 @@ def lab_transformer(y16: np.ndarray) -> None:
                                           f"Attention rollout: суммарное внимание {r['layers']} слоёв",
                                           f"Attention rollout: combined attention of {r['layers']} layers")))
     lab_genre_probs(m.classes, r["probs"])
-    st.caption(t("Ескерту: бұл Transformer нөлден 800 тректе оқытылды — бұл архитектураға деректер аз, сондықтан "
+    note_warn(t("Ескерту: бұл Transformer нөлден 800 тректе оқытылды — бұл архитектураға деректер аз, сондықтан "
                  "дәлдігі CNN-нен төмен (зерттеу бетін қараңыз). Трансферлік оқыту (EfficientAT) осы мәселені шешеді.",
                  "Примечание: этот Transformer обучен с нуля на 800 треках — для архитектуры данных мало, поэтому "
                  "точность ниже CNN (см. страницу исследования). Трансферное обучение (EfficientAT) решает эту проблему.",
@@ -2450,7 +2678,7 @@ LAB_RUN = {"overview": lambda y16, y32: lab_overview(), "spec": lambda y16, y32:
 
 def page_lab():
     st.header(t("Модельдер қалай жұмыс істейді", "Как работают модели", "How the models work"))
-    st.caption(t("Бір дыбысты таңдаңыз да, сайттағы әр модельдің оны қалай өңдейтінін көріңіз: спектрограммадан "
+    note(t("Бір дыбысты таңдаңыз да, сайттағы әр модельдің оны қалай өңдейтінін көріңіз: спектрограммадан "
                  "бастап жанр, ЖИ, плагиат және іздеу модельдерінің ішіне дейін.",
                  "Выберите звук и посмотрите, как его обрабатывает каждая модель сайта: от спектрограммы до "
                  "внутренностей моделей жанра, ИИ, плагиата и поиска.",
@@ -2487,9 +2715,88 @@ def history_rows(items: list[dict], with_user: bool = False) -> list[dict]:
             t("Түпнұсқалық", "Оригинальность", "Originality"):
                 originality_text(r["plagiarism"]) if r.get("plagiarism") else "",
             t("ЖИ ықтималдығы", "Вероятность ИИ", "AI probability"): r.get("ai_prob"),
+            t("Әуен", "Мелодия", "Melody"): melody_text(r.get("melody")),
         }
         rows.append(row)
     return rows
+
+
+def melody_text(mel: dict | None) -> str:
+    """Тарихтағы «Әуен» бағаны: әуен бойынша тексерістің қысқа нәтижесі (тексерілмесе бос)."""
+    if not mel:
+        return ""
+    if (mel.get("vocal") or 0) < 0.1:
+        return t("вокал аз — тексерілмеді", "мало вокала — не проверено", "little vocal — not checked")
+    if not mel.get("song"):
+        return t("ұқсас әуен жоқ", "похожей мелодии нет", "no similar melody")
+    mark = "" if mel.get("level") == "match" else t("ықтимал: ", "возможно: ", "possibly: ")
+    semis = mel.get("semitones")
+    return (f"{mark}{song_title(mel['song'])} (z {mel['z']:.1f}"
+            + (f", {semis_text(semis)}" if semis else "") + ")")
+
+
+SEARCH_MODES = {"text": ("Сөзбен", "Словами", "Words"), "name": ("Орындаушы / атау", "Исполнитель / название",
+                "Artist / title"), "audio": ("Әнмен", "Песней", "A song"), "mic": ("Микрофон", "Микрофон", "Microphone")}
+
+
+def search_mode_name(mode: str | None) -> str:
+    return t(*SEARCH_MODES.get(mode or "", ("—", "—", "—")))
+
+
+def search_rows(items: list[dict], with_user: bool = False) -> list[dict]:
+    rows = []
+    for r in items:
+        row = {t("Пайдаланушы", "Пользователь", "User"): r["username"]} if with_user else {}
+        row |= {t("Күні", "Дата", "Date"): r["created_at"], t("Тәсіл", "Способ", "Mode"): search_mode_name(r["mode"]),
+                t("Сұраныс", "Запрос", "Query"): r["query"],
+                t("Табылған әндер", "Найденные песни", "Songs found"):
+                    " · ".join(song_title(x["name"]) for x in r["results"]) or t("табылмады", "не найдено", "none")}
+        rows.append(row)
+    return rows
+
+
+def _repeat_search(mode: str, query: str) -> None:
+    """Тарихтағы «Қайта іздеу»: сұранысты іздеу бетінің өрісіне қояды (бет ашылғанда сол іздеу орындалады)."""
+    st.session_state["srch_mode"] = "text"
+    st.session_state["srch_text"] = query
+    st.session_state["srch_pick"] = None
+
+
+def searches_tab(items: list[dict]) -> None:
+    if not items:
+        st.caption(t("Әзірге іздеу жоқ.", "Поисков пока нет.", "No searches yet."))
+        return
+    rows = search_rows(items)
+    st.dataframe(rows, hide_index=True)
+    again = [r for r in items if r["mode"] in ("text", "name")]
+    if again:
+        a, b = st.columns([3, 1], vertical_alignment="bottom")
+        pick = a.selectbox(t("Сөзбен іздеуді қайталау", "Повторить поиск словами", "Repeat a word search"),
+                           range(len(again)), key="hist_srch_pick",
+                           format_func=lambda i: f"{again[i]['created_at'][:16]} · {again[i]['query']}")
+        if b.button(t("Қайта іздеу", "Искать снова", "Search again"), icon=":material/search:", key="hist_srch_go",
+                    on_click=_repeat_search, args=(again[pick]["mode"], again[pick]["query"]), width="stretch"):
+            st.switch_page(PAGES["search"])
+    st.download_button(t("CSV ретінде жүктеу", "Скачать CSV", "Download CSV"), rows_csv(rows),
+                       file_name="musicnet_searches.csv", mime="text/csv", on_click="ignore", key="dl_hist_s")
+
+
+def reports_picker(items: list[dict]) -> None:
+    """Сақталған PDF есептер: талдауды таңдап, есепті қайта жүктеу (аудионың өзі сақталмайды)."""
+    have = [r for r in items if r.get("has_report")]
+    if not have:
+        st.caption(t("PDF есептер талдау аяқталғанда автоматты түрде сақталады.", "Отчёты PDF сохраняются "
+                     "автоматически после анализа.", "PDF reports are saved automatically after each analysis."))
+        return
+    user = current_user()["username"]
+    a, b = st.columns([3, 1], vertical_alignment="bottom")
+    pick = a.selectbox(t("Сақталған PDF есеп", "Сохранённый отчёт PDF", "Saved PDF report"), range(len(have)),
+                       key="hist_pdf_pick", format_func=lambda i: f"{have[i]['created_at'][:16]} · {have[i]['filename']}")
+    r = have[pick]
+    b.download_button(t("PDF жүктеу", "Скачать PDF", "Download PDF"),
+                      lambda: storage.get_analysis_report(USER_DB, r["id"], user) or b"",
+                      file_name=f"{Path(r['filename']).stem}_report.pdf", mime="application/pdf", on_click="ignore",
+                      icon=":material/description:", type="primary", key="dl_hist_pdf", width="stretch")
 
 
 def genre_chart(counts: dict[str, int]) -> None:
@@ -2574,7 +2881,8 @@ def page_history():
     st.header(t("Талдау тарихы", "История анализов", "Analysis history"))
     items = storage.list_analyses(USER_DB, user["username"])
     comps = storage.list_comparisons(USER_DB, user["username"])
-    if not items and not comps:
+    finds = storage.list_searches(USER_DB, user["username"])
+    if not items and not comps and not finds:
         st.info(t("Әзірге тарих бос. Бір тректі талдап немесе екі тректі салыстырып көріңіз.",
                   "История пока пуста. Проанализируйте трек или сравните два трека.",
                   "Your history is empty. Analyse a track or compare two tracks."))
@@ -2583,23 +2891,28 @@ def page_history():
             st.page_link(PAGES["compare"], icon=":material/arrow_forward:")
         return
     genres = [r["genre"] for r in items if r["genre"]]
-    latest = max([r["created_at"] for r in items + comps])
-    with MetricRow(4 if genres else 3) as row:
+    latest = max([r["created_at"] for r in items + comps + finds])
+    with MetricRow(5 if genres else 4) as row:
         row.metric(t("Талдаулар", "Анализов", "Analyses"), len(items), border=True)
         row.metric(t("Салыстырулар", "Сравнений", "Comparisons"), len(comps), border=True)
+        row.metric(t("Іздеулер", "Поиски", "Searches"), len(finds), border=True)
         if genres:
             fav = max(set(genres), key=genres.count)
             row.metric(t("Жиі кездесетін жанр", "Самый частый жанр", "Most frequent genre"), cname(fav), border=True)
         row.metric(t("Соңғы әрекет", "Последнее действие", "Latest activity"), latest[:10], border=True)
 
     recent_cards(items, comps)
-    tab_a, tab_c = st.tabs([t(f"Талдаулар ({len(items)})", f"Анализы ({len(items)})", f"Analyses ({len(items)})"),
-                            t(f"Салыстырулар ({len(comps)})", f"Сравнения ({len(comps)})",
-                              f"Comparisons ({len(comps)})")])
+    tab_a, tab_c, tab_s = st.tabs([t(f"Талдаулар ({len(items)})", f"Анализы ({len(items)})", f"Analyses ({len(items)})"),
+                                   t(f"Салыстырулар ({len(comps)})", f"Сравнения ({len(comps)})",
+                                     f"Comparisons ({len(comps)})"),
+                                   t(f"Іздеулер ({len(finds)})", f"Поиски ({len(finds)})", f"Searches ({len(finds)})")])
+    with tab_s:
+        searches_tab(finds)
     with tab_a:
         if items:
             rows = history_rows(items)
             analyses_table(rows)
+            reports_picker(items)
             if len(set(genres)) > 1:
                 genre_chart({g: genres.count(g) for g in set(genres)})
             st.download_button(t("CSV ретінде жүктеу", "Скачать CSV", "Download CSV"), rows_csv(rows),
@@ -2717,7 +3030,7 @@ def settings_profile(user: dict) -> None:
 
 def settings_analysis(user: dict) -> None:
     prefs = storage.get_prefs(USER_DB, user["username"])
-    st.caption(t("«Музыканы талдау» беті осы мәндермен ашылады. Талдау кезінде оларды бір рет қана өзгертуге болады.",
+    note(t("«Музыканы талдау» беті осы мәндермен ашылады. Талдау кезінде оларды бір рет қана өзгертуге болады.",
                  "Страница «Анализ музыки» открывается с этими значениями. Во время анализа их можно поменять разово.",
                  "The “Analyse music” page opens with these values. You can still change them for a single analysis."))
     with st.form("prefs_form", border=True):
@@ -2852,7 +3165,7 @@ def available_models() -> dict[str, dict]:
 
 def compare_models_section():
     st.subheader(t("Модель нұсқаларын салыстыру", "Сравнение версий модели", "Compare model versions"))
-    st.caption(t("Әр оқыту нәтижесі `models_runs/` папкасына сақталады. Мысалы, бір деректерді аугментациямен және "
+    note(t("Әр оқыту нәтижесі `models_runs/` папкасына сақталады. Мысалы, бір деректерді аугментациямен және "
                  "аугментациясыз оқытып, нәтижелерін осы жерде қатар қоюға болады.",
                  "Результат каждого обучения сохраняется в `models_runs/`. Например, можно обучить на одних данных "
                  "с аугментацией и без неё и сравнить здесь.",
@@ -3280,7 +3593,7 @@ def research_calibration(a: dict) -> None:
 def page_search():
     from src.clap_search import PRESETS, search
     st.header(t("Іздеу", "Поиск", "Search"))
-    st.caption(t("Әннің атауын білмесеңіз, оны сипаттаңыз. CLAP моделі дыбыс пен мәтінді бір кеңістікке түсіреді: "
+    note(t("Әннің атауын білмесеңіз, оны сипаттаңыз. CLAP моделі дыбыс пен мәтінді бір кеңістікке түсіреді: "
                  "сипаттамаға ең жақын әндер кітапханадан табылады. Модель ағылшынша оқытылған, сондықтан қазақша не "
                  "орысша сұраныс музыкалық сөздік арқылы ағылшыншаға аударылады. Орындаушының атын жазсаңыз — оның "
                  "әндері және дыбысы соларға ұқсас басқа әндер шығады.",
@@ -3299,12 +3612,16 @@ def page_search():
                   "The search index has not been built yet: `python -m src.clap_search build`.")
                 + ("  \n" + st.session_state.get("clap_error", "") if clap is None else ""))
         return
-    mode = st.segmented_control(t("Іздеу тәсілі", "Способ поиска", "Search by"), ["text", "audio"], required=True,
-                                default="text", key="srch_mode", label_visibility="collapsed",
+    mode = st.segmented_control(t("Іздеу тәсілі", "Способ поиска", "Search by"), ["text", "audio", "mic"],
+                                required=True, default="text", key="srch_mode", label_visibility="collapsed",
                                 format_func=lambda k: {"text": t("Сөзбен", "Словами", "Words"),
-                                                       "audio": t("Әнмен", "Песней", "A song")}[k])
+                                                       "audio": t("Әнмен", "Песней", "A song"),
+                                                       "mic": t("Микрофон", "Микрофон", "Microphone")}[k])
     if mode == "audio":
         search_by_audio(clap, index)
+        return
+    if mode == "mic":
+        search_by_mic()
         return
     labels = {i: t(*lab) for i, (lab, _) in enumerate(PRESETS)}
     with st.container(key="card_search"):
@@ -3323,6 +3640,7 @@ def page_search():
         name_hits = find_by_name(index, free)
         described = is_description(free)
         if name_hits and not described:                  # орындаушы не ән атауы: «ninety one», «Бритни Спирс»
+            log_search("name", free.strip(), [(index["names"][i], sc) for i, sc in name_hits])
             search_by_name(index, free, name_hits)
             return
         if has_cyrillic(free):
@@ -3354,6 +3672,7 @@ def page_search():
     if not query:
         return
     hits = search(index, clap.text([query])[0], k=6)
+    log_search("text", free.strip() or query, [(n, sc) for n, _, sc in hits])
     st.markdown("**" + t(f"«{query}» — ең жақын {len(hits)} ән", f"«{query}» — {len(hits)} самых близких песен",
                          f"“{query}” — the {len(hits)} closest songs") + "**")
     for name, path, score in hits:
@@ -3375,6 +3694,17 @@ def page_search():
                 st.markdown("- " + md_escape(song_title(index["names"][i])))
 
 
+def log_search(mode: str, query: str, names: list[tuple[str, float]]) -> None:
+    """Іздеуді тарихқа бір рет жазу (бет қайта сызылғанда қайталанбайды). names — [(кітапхана әні, баға)]."""
+    results = [{"name": n, "score": round(float(sc), 3)} for n, sc in names[:3]]
+    key = (mode, query, tuple(r["name"] for r in results))
+    done = st.session_state.setdefault("srch_logged", set())
+    if key in done or not query:
+        return
+    done.add(key)
+    storage.add_search(USER_DB, current_user()["username"], mode, query, results)
+
+
 def song_title(stem: str) -> str:
     from src.name_search import display_name
     return display_name(stem)
@@ -3391,10 +3721,112 @@ def song_card(name: str, path: str, score: float, lo: float, hi: float, audio: b
             st.audio(path)
 
 
+def mic_search(y: np.ndarray, sr: int) -> dict:
+    """Микрофон жазбасы → 1) саусақ ізі (ойнатылған әннің өзі ме); 2) табылмаса — Demucs вокалы → әуен іздеу."""
+    lib = song_library()
+    y22 = librosa.resample(np.asarray(y, np.float32), orig_sr=sr, target_sr=matching.SR)
+    ids = matching.accepted(matching.identify(lib, y22)) if lib is not None else []
+    if ids:
+        return {"kind": "fingerprint", "name": ids[0]["name"], "offset": ids[0]["offset_sec"], "hits": ids[0]["hits"]}
+    ml = melody_lib()
+    if ml is None:
+        return {"kind": "none", "rows": [], "share": 0.0}
+    from src import melody_search as msr
+    best = {"kind": "melody", "rows": [], "share": 0.0}
+    # таза дауыс (ыңылдау) — тікелей YIN; аспаппен араласқан жазба — алдымен Demucs вокалды бөледі; үздігі алынады
+    for query in (msr.query_from_voice, msr.query_from_song):
+        M, v, share = query(y, sr)
+        rows = msr.search(ml, M, v, k=5) if share >= 0.1 else []
+        top = rows[0]["z"] if rows else -1.0
+        if top > (best["rows"][0]["z"] if best["rows"] else -1.0) or (not best["rows"] and share > best["share"]):
+            best = {"kind": "melody", "rows": rows, "share": share}
+    return best
+
+
+def mic_view(r: dict) -> None:
+    if r["kind"] == "fingerprint":
+        st.success(t(f"**Бұл — «{md_escape(song_title(r['name']))}».** Жазба осы әннің {mmss(r['offset'])} тұсымен дәл "
+                     f"сәйкес ({r['hits']} сәйкес белгі — дыбыс саусақ ізі).",
+                     f"**Это «{md_escape(song_title(r['name']))}».** Запись точно совпадает с этой песней с "
+                     f"{mmss(r['offset'])} ({r['hits']} совпадающих меток — акустический отпечаток).",
+                     f"**This is “{md_escape(song_title(r['name']))}”.** The recording matches this song from "
+                     f"{mmss(r['offset'])} ({r['hits']} matching landmarks: audio fingerprint)."),
+                   icon=":material/library_music:")
+        path = library_file(r["name"])
+        if path:
+            st.audio(path, start_time=int(r["offset"]))
+        return
+    if r["share"] < 0.1:
+        st.info(t("Жазбада дауыс не әуен естілмеді. Микрофонға жақынырақ, 20–30 секунд ыңылдап не айтып көріңіз.",
+                  "В записи не слышно голоса или мелодии. Напойте или спойте 20–30 секунд ближе к микрофону.",
+                  "No voice or melody was heard. Hum or sing for 20–30 seconds closer to the microphone."))
+        return
+    rows = r["rows"]
+    top = rows[0] if rows else None
+    if top and top["level"] == "match":
+        st.success(t(f"**Бұл «{md_escape(song_title(top['name']))}» әні болуы әбден мүмкін** — әуені анық сәйкес "
+                     f"(z = {top['z']:.1f}).", f"**Скорее всего, это «{md_escape(song_title(top['name']))}»** — "
+                     f"мелодия явно совпадает (z = {top['z']:.1f}).", f"**This is most likely "
+                     f"“{md_escape(song_title(top['name']))}”**: the melody clearly matches (z = {top['z']:.1f})."),
+                   icon=":material/music_note:")
+    elif top and top["level"] == "maybe":
+        st.info(t(f"Мүмкін, бұл «{md_escape(song_title(top['name']))}» (z = {top['z']:.1f}). Төмендегі нұсқаларды "
+                  "тыңдап көріңіз.", f"Возможно, это «{md_escape(song_title(top['name']))}» (z = {top['z']:.1f}). "
+                  "Послушайте варианты ниже.", f"Possibly “{md_escape(song_title(top['name']))}” "
+                  f"(z = {top['z']:.1f}). Listen to the options below."), icon=":material/music_note:")
+    else:
+        st.info(t("Сенімді сәйкестік табылмады. Ең жақын әуендер төменде — ұзағырақ не әннің қайырмасын айтып көріңіз.",
+                  "Уверенного совпадения нет. Ниже самые близкие мелодии — попробуйте дольше или спойте припев.",
+                  "No confident match. The closest melodies are below; try longer or sing the chorus."))
+    for row in rows[:3]:
+        song_card(row["name"], library_file(row["name"]) or "", row["z"], lo=0.0, hi=16.0)
+
+
+def search_by_mic() -> None:
+    """Микрофонмен іздеу: ойнатылған әнді тану (саусақ ізі) не ыңылдап/айтып іздеу (Demucs → әуен сызығы)."""
+    note(t("Екі тәсіл: **1)** телефоннан не колонкадан ойнап тұрған әнді 10 секунд жазыңыз — дыбыс саусақ ізі оны "
+                 "дәл табады; **2)** әннің атын ұмытсаңыз, әуенін 20–30 секунд ыңылдаңыз не айтыңыз — Demucs дауысты "
+                 "бөліп, әуен сызығы кітапхана әндерінің әуенімен салыстырылады (тональдік пен темп маңызды емес). "
+                 "Кітапханада әр әннің ортасындағы 2 минуттың әуені сақталған — қайырманы айтқан дұрыс.",
+                 "Два способа: **1)** запишите 10 секунд песни, играющей с телефона или колонки, — акустический "
+                 "отпечаток точно её найдёт; **2)** забыли название — напойте или спойте мелодию 20–30 секунд: Demucs "
+                 "выделит голос, и мелодическая линия сравнится с мелодиями песен библиотеки (тональность и темп не "
+                 "важны). В библиотеке хранится мелодия средних 2 минут каждой песни — лучше петь припев.",
+                 "Two ways: **1)** record 10 seconds of a song playing from a phone or speaker and the audio fingerprint "
+                 "finds it exactly; **2)** forgot the title? Hum or sing the melody for 20–30 seconds: Demucs isolates "
+                 "the voice and its melody line is compared with the library melodies (key and tempo don't matter). "
+                 "The library stores the melody of the middle 2 minutes of each song, so sing the chorus."))
+    with st.container(key="card_search"):
+        rec = st.audio_input(t("Жазу", "Запись", "Record"), sample_rate=44100, key="srch_mic")
+    if rec is None:
+        return
+    data = rec.getvalue()
+    key = (len(data), hash(data[:4096]), hash(data[-4096:]))
+    if st.session_state.get("srch_mic_key") != key:
+        try:
+            y = load_uploaded_audio(io.BytesIO(data), sr=32000, duration_sec=60)
+        except ValueError as e:
+            st.error(t("Жазбаны оқу мүмкін болмады: ", "Не удалось прочитать запись: ", "Could not read the recording: ")
+                     + error_text(e))
+            return
+        if len(y) < 3 * 32000:
+            st.info(t("Жазба тым қысқа — кемінде 5 секунд жазыңыз.", "Запись слишком короткая — запишите хотя бы "
+                      "5 секунд.", "The recording is too short: record at least 5 seconds."))
+            return
+        with st.spinner(t("Танылуда…", "Распознаётся…", "Recognising…")):
+            r = st.session_state["srch_mic_res"] = mic_search(y, 32000)
+        st.session_state["srch_mic_key"] = key
+        found = [(r["name"], float(r["hits"]))] if r["kind"] == "fingerprint" else \
+            [(x["name"], x["z"]) for x in r.get("rows", []) if x["level"] != "none"]
+        log_search("mic", t(f"микрофон жазбасы, {len(y) / 32000:.0f} с", f"запись с микрофона, {len(y) / 32000:.0f} с",
+                            f"microphone recording, {len(y) / 32000:.0f} s"), found)
+    mic_view(st.session_state["srch_mic_res"])
+
+
 def search_by_audio(clap, index: dict, k: int = 6) -> None:
     """Әнмен іздеу (query by example): жүктелген әннің CLAP дыбыс векторына ең жақын кітапхана әндері."""
     from src.clap_search import search
-    st.caption(t("Әнді жүктеңіз — CLAP оның дыбысын 512 саннан тұратын векторға айналдырып, кітапханадан дыбысы ең жақын "
+    note(t("Әнді жүктеңіз — CLAP оның дыбысын 512 саннан тұратын векторға айналдырып, кітапханадан дыбысы ең жақын "
                  "әндерді табады (көңіл-күй, аспаптар, вокал, темп). Атауы мен мәтіні маңызды емес.",
                  "Загрузите песню — CLAP превратит её звучание в вектор из 512 чисел и найдёт в библиотеке самые близкие "
                  "по звучанию (настроение, инструменты, вокал, темп). Название и текст не важны.",
@@ -3420,6 +3852,7 @@ def search_by_audio(clap, index: dict, k: int = 6) -> None:
     hits = search(index, st.session_state["srch_audio_emb"], k=k + 1)
     same = [h for h in hits if h[2] >= 0.985]            # кітапханадағы сол әннің өзі (вектор іс жүзінде бірдей)
     rest = [h for h in hits if h[2] < 0.985][:k]
+    log_search("audio", up.name, [(n, sc) for n, _, sc in same + rest])
     if same:
         st.info(t("Бұл ән кітапханада бар: ", "Эта песня есть в библиотеке: ", "This song is in the library: ")
                 + ", ".join(f"«{md_escape(song_title(n))}»" for n, _, _ in same), icon=":material/library_music:")
@@ -3489,7 +3922,7 @@ def research_metrics(a: dict | None, r: dict | None) -> None:
 
 def page_research():
     st.header(t("Зерттеу нәтижелері", "Результаты исследования", "Research results"))
-    st.caption(t("Сайттағы модельдер қалай таңдалып, қалай тексерілді. Барлық сан — модель оқу кезінде көрмеген test "
+    note(t("Сайттағы модельдер қалай таңдалып, қалай тексерілді. Барлық сан — модель оқу кезінде көрмеген test "
                  "бөлігінде; модель мен баптауларды таңдау validation бөлігінде жасалды. Толық есеп: `docs/ablation.md`.",
                  "Как выбирались и проверялись модели сайта. Все числа — на тестовой части, которую модели не видели при "
                  "обучении; выбор моделей и настроек — на валидации. Полный отчёт: `docs/ablation.md`.",
@@ -3578,7 +4011,8 @@ def admin_live(period: str) -> None:
 
 
 ACTION_NAMES = {"signup": ("Тіркелді", "Регистрация", "Signed up"), "login": ("Жүйеге кірді", "Вход", "Signed in"),
-                "analysis": ("Талдау", "Анализ", "Analysis"), "comparison": ("Салыстыру", "Сравнение", "Comparison")}
+                "analysis": ("Талдау", "Анализ", "Analysis"), "comparison": ("Салыстыру", "Сравнение", "Comparison"),
+                "search": ("Іздеу", "Поиск", "Search")}
 
 
 def person(name: str, login: str, admin: bool = False) -> str:
@@ -3601,6 +4035,8 @@ def activity_rows(events: list[dict]) -> list[dict]:
         elif e["action"] == "comparison":
             detail = e["a"] + (f" · {t('ұқсастық', 'сходство', 'similarity')} {e['c']:.2f}"
                                if e["c"] is not None else "")
+        elif e["action"] == "search":
+            detail = f"{search_mode_name(e['b'])}: {e['a']}"
         out.append({when: e["created_at"], what: action, more: detail})
     return out
 
@@ -3741,3 +4177,4 @@ if user["role"] == "admin":
 page = st.navigation([PAGES[k] for _, keys in sections for k in keys] + [PAGES["settings"]], position="hidden")
 sidebar(user, sections, page)
 page.run()
+st.html(ONE_PLAYER_JS, unsafe_allow_javascript=True)

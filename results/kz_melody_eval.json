@@ -1,0 +1,264 @@
+{
+ "crop_sec": 120.0,
+ "library_size": 526,
+ "n_pos": 32,
+ "n_neg": 26,
+ "chroma": {
+  "top1": 0.28125,
+  "top5": 0.34375,
+  "top10": 0.375,
+  "mrr": 0.32658648972424115,
+  "median_rank": 19.0,
+  "pos_true_z_median": 1.8272032141685486,
+  "neg_best_z_median": 4.828584432601929
+ },
+ "melody": {
+  "top1": 0.8125,
+  "top5": 0.8125,
+  "top10": 0.8125,
+  "mrr": 0.8135955753663042,
+  "median_rank": 1.0,
+  "pos_true_z_median": 13.5045166015625,
+  "neg_best_z_median": 4.243284225463867
+ },
+ "fusion": {
+  "top1": 0.75,
+  "top5": 0.78125,
+  "top10": 0.78125,
+  "mrr": 0.7635320530850517,
+  "median_rank": 1.0,
+  "pos_true_z_median": 16.612622261047363,
+  "neg_best_z_median": 5.865116596221924
+ },
+ "thresholds": [
+  {
+   "z": 6.0,
+   "detection": 0.75,
+   "false_alarm_neg": 0.11538461538461539,
+   "false_alarm_pos": 0.03125
+  },
+  {
+   "z": 7.0,
+   "detection": 0.71875,
+   "false_alarm_neg": 0.038461538461538464,
+   "false_alarm_pos": 0.0
+  },
+  {
+   "z": 8.0,
+   "detection": 0.71875,
+   "false_alarm_neg": 0.0,
+   "false_alarm_pos": 0.0
+  }
+ ],
+ "site_plus_melody": {
+  "top1": 0.59375,
+  "top5": 0.59375,
+  "top10": 0.59375,
+  "mrr": 0.5947920416666667,
+  "median_rank": 1.0
+ },
+ "site_verifier": {
+  "top1": 0.3125,
+  "top5": 0.46875,
+  "mrr": 0.3752868716931217
+ },
+ "melody_vs_site": {
+  "wins": 16,
+  "losses": 0,
+  "mcnemar_p": 3.0517578125e-05
+ },
+ "per_query": [
+  {
+   "query": "Bol Janimda (cover Toregali) - Auka",
+   "chroma": 7,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Gashygym (Cover) - Qanay",
+   "chroma": 446,
+   "melody": 80,
+   "fusion": 315
+  },
+  {
+   "query": "Janze (cover) - Мұса Бауыржанұлы",
+   "chroma": 23,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Kelem deshi (cover) - Arsen",
+   "chroma": 1,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "SEN KELERSIN cover - Auka & Gadilbek Zhanay",
+   "chroma": 15,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Umytar Emespin (Cover) - Alikhan Maks",
+   "chroma": 175,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Õmir Õzen (Cover) - Shahrizada",
+   "chroma": 61,
+   "melody": 139,
+   "fusion": 83
+  },
+  {
+   "query": "Баяноммай (cover Тото) - Акмаль Холходжаев",
+   "chroma": 233,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Ер махаббат (Cover) - Jakenzo",
+   "chroma": 219,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Жаным деші (cover) - Айша Байбосынова",
+   "chroma": 165,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Зимние Ливни (cover) - Азиз Балтабекұлы",
+   "chroma": 51,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Кездесерміз біз әлі! (cover) - Бақытбек Мейрамбекұлы",
+   "chroma": 14,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Кездесу мен қоштасу (cover) - Толағай Қарасаев",
+   "chroma": 1,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Келші кұланға - Досымжан Таңатаров",
+   "chroma": 1,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Коз мончогум (COVER) - Айгерим Эшим",
+   "chroma": 111,
+   "melody": 239,
+   "fusion": 217
+  },
+  {
+   "query": "Көршінің қызы (cover) - Arsen",
+   "chroma": 396,
+   "melody": 1,
+   "fusion": 20
+  },
+  {
+   "query": "Көршінің қызы (cover) - Дос тобы",
+   "chroma": 3,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Ләйләм менің (cover) - Үкітай Ерниязов",
+   "chroma": 1,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Миллион Қыздар (cover) - Серік Исахан",
+   "chroma": 205,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "На белом покрывале января (қазақша cover) - Дамир Сансызбай",
+   "chroma": 12,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Перзент парызы(кавер) - Димаш Оспан",
+   "chroma": 233,
+   "melody": 257,
+   "fusion": 317
+  },
+  {
+   "query": "Сүйікті етші (Cover) - QARAKESEK",
+   "chroma": 51,
+   "melody": 262,
+   "fusion": 113
+  },
+  {
+   "query": "Таптым ау сені (cover) - Ernar Amandyq & Ақбота Керімбекова",
+   "chroma": 1,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Таңғы елес (cover by Айгүл Иманбаева) - Leyla",
+   "chroma": 141,
+   "melody": 1,
+   "fusion": 3
+  },
+  {
+   "query": "Шағала (cover) - Ақтөре Сыздық",
+   "chroma": 1,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Қара күз (cover) - Ержан Қайратұлы",
+   "chroma": 12,
+   "melody": 288,
+   "fusion": 56
+  },
+  {
+   "query": "Қой күрсінбе (Cover) - Абай Бегей",
+   "chroma": 273,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Қызыл өрік (кавер) - Abik Jeksen",
+   "chroma": 61,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Sadraddin_Qolymnan_usta",
+   "chroma": 2,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Қолымнан ұста - RAMANTAY, BAKONAY",
+   "chroma": 1,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "КешYOU - Ризамын",
+   "chroma": 1,
+   "melody": 1,
+   "fusion": 1
+  },
+  {
+   "query": "Zhanar_Dugalova_Rizamyn_Turkvizyon",
+   "chroma": 1,
+   "melody": 1,
+   "fusion": 1
+  }
+ ]
+}

@@ -100,9 +100,23 @@ def init_storage(db_path: str | Path) -> None:
                 conn.execute(f"ALTER TABLE quiz_answers ADD COLUMN {col} TEXT")
         # плагиат (JSON: status, song, p, share) және ЖИ ықтималдығы — кейін қосылған бағандар
         cols = {r[1] for r in conn.execute("PRAGMA table_info(analyses)")}
-        for col, typ in (("plagiarism", "TEXT"), ("ai_prob", "REAL")):
+        for col, typ in (("plagiarism", "TEXT"), ("ai_prob", "REAL"), ("melody", "TEXT"), ("report", "BLOB")):
             if col not in cols:
                 conn.execute(f"ALTER TABLE analyses ADD COLUMN {col} {typ}")
+        # іздеу тарихы: mode = text | name | audio | mic; results — үздік әндер (JSON: [{name, score}])
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS searches (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+                mode TEXT NOT NULL,
+                query TEXT NOT NULL,
+                results TEXT NOT NULL DEFAULT '[]'
+            );
+            CREATE INDEX IF NOT EXISTS searches_user ON searches(username);
+            """
+        )
 
 
 # ───────── талдау тарихы ─────────
@@ -121,9 +135,33 @@ def add_analysis(db_path, username: str, filename: str, duration: float, start_s
         return int(cur.lastrowid)
 
 
+def set_analysis_melody(db_path, analysis_id: int, username: str, melody: dict | None) -> None:
+    """Әуен бойынша тексерістің нәтижесі: {"song", "z", "semitones", "level"} (сәйкес ән болмаса song=None)."""
+    with closing(_connect(db_path)) as conn, conn:
+        conn.execute("UPDATE analyses SET melody = ? WHERE id = ? AND username = ?",
+                     (None if melody is None else json.dumps(melody, ensure_ascii=False), analysis_id, username))
+
+
+def set_analysis_report(db_path, analysis_id: int, username: str, pdf: bytes) -> None:
+    with closing(_connect(db_path)) as conn, conn:
+        conn.execute("UPDATE analyses SET report = ? WHERE id = ? AND username = ?",
+                     (sqlite3.Binary(pdf), analysis_id, username))
+
+
+def get_analysis_report(db_path, analysis_id: int, username: str) -> bytes | None:
+    """PDF есеп — тек өз талдауының (басқа пайдаланушының id-ін беру арқылы алу мүмкін емес)."""
+    with closing(_connect(db_path)) as conn:
+        r = conn.execute("SELECT report FROM analyses WHERE id = ? AND username = ?", (analysis_id, username)).fetchone()
+    return None if r is None or r[0] is None else bytes(r[0])
+
+
+_ANALYSIS_COLS = ("id, username, created_at, filename, duration, start_sec, end_sec, genre, genre_conf, sound_class, "
+                  "instruments, plagiarism, ai_prob, melody, report IS NOT NULL AS has_report")
+
+
 def list_analyses(db_path, username: str | None = None, limit: int = 500) -> list[dict]:
-    """username=None болса, барлық пайдаланушылардың талдаулары (админ үшін)."""
-    sql = "SELECT * FROM analyses"
+    """username=None болса, барлық пайдаланушылардың талдаулары (админ үшін). PDF-тің өзі алынбайды (тек has_report)."""
+    sql = f"SELECT {_ANALYSIS_COLS} FROM analyses"
     args: tuple = ()
     if username is not None:
         sql += " WHERE username = ?"
@@ -136,6 +174,8 @@ def list_analyses(db_path, username: str | None = None, limit: int = 500) -> lis
         d = dict(r)
         d["instruments"] = json.loads(d["instruments"] or "[]")
         d["plagiarism"] = json.loads(d["plagiarism"]) if d.get("plagiarism") else None
+        d["melody"] = json.loads(d["melody"]) if d.get("melody") else None
+        d["has_report"] = bool(d.get("has_report"))
         d.setdefault("ai_prob", None)
         out.append(d)
     return out
@@ -145,7 +185,25 @@ def clear_analyses(db_path, username: str) -> int:
     """Пайдаланушының бүкіл тарихын (талдаулар мен салыстырулар) өшіреді."""
     with closing(_connect(db_path)) as conn, conn:
         n = conn.execute("DELETE FROM analyses WHERE username = ?", (username,)).rowcount
+        n += conn.execute("DELETE FROM searches WHERE username = ?", (username,)).rowcount
         return n + conn.execute("DELETE FROM comparisons WHERE username = ?", (username,)).rowcount
+
+
+# ───────── іздеу тарихы ─────────
+def add_search(db_path, username: str, mode: str, query: str, results: list[dict]) -> int:
+    with closing(_connect(db_path)) as conn, conn:
+        cur = conn.execute("INSERT INTO searches (username, mode, query, results) VALUES (?, ?, ?, ?)",
+                           (username, mode, query, json.dumps(results, ensure_ascii=False)))
+        return int(cur.lastrowid)
+
+
+def list_searches(db_path, username: str | None = None, limit: int = 500) -> list[dict]:
+    sql, args = "SELECT * FROM searches", ()
+    if username is not None:
+        sql, args = sql + " WHERE username = ?", (username,)
+    with closing(_connect(db_path)) as conn:
+        rows = conn.execute(sql + " ORDER BY id DESC LIMIT ?", args + (limit,)).fetchall()
+    return [dict(r, results=json.loads(r["results"] or "[]")) for r in rows]
 
 
 # ───────── екі тректі салыстыру тарихы ─────────
@@ -320,8 +378,9 @@ def user_quiz_stats(db_path, username: str) -> dict:
 def user_activity(db_path, username: str, limit: int = 500) -> list[dict]:
     """Пайдаланушының барлық әрекеті уақыт бойынша (жаңасы басында).
 
-    action: signup | login | analysis | comparison | quiz. Қосымша өрістер:
+    action: signup | login | analysis | comparison | search | quiz. Қосымша өрістер:
     analysis — a=файл, b=жанр, c=сенімділік; comparison — a=«A · B» файлдары, c=ұқсастық;
+    search — a=сұраныс, b=тәсіл;
     quiz — a=бөлім, b=сұрақ, c=дұрыс (1/0), d=пайдаланушының жауабы.
     """
     sql = """
@@ -333,6 +392,7 @@ def user_activity(db_path, username: str, limit: int = 500) -> list[dict]:
                       WHERE username = :u
             UNION ALL SELECT 'comparison', created_at, file_a || ' · ' || file_b, NULL, similarity, NULL
                       FROM comparisons WHERE username = :u
+            UNION ALL SELECT 'search', created_at, query, mode, NULL, NULL FROM searches WHERE username = :u
             UNION ALL SELECT 'quiz', created_at, kind, question, correct, answer FROM quiz_answers
                       WHERE username = :u)
         ORDER BY created_at DESC LIMIT :n
@@ -371,6 +431,7 @@ def delete_user(db_path, username: str) -> None:
         conn.execute("DELETE FROM analyses WHERE username = ?", (username,))
         conn.execute("DELETE FROM quiz_answers WHERE username = ?", (username,))
         conn.execute("DELETE FROM comparisons WHERE username = ?", (username,))
+        conn.execute("DELETE FROM searches WHERE username = ?", (username,))
         conn.execute("DELETE FROM avatars WHERE username = ?", (username,))
         conn.execute("DELETE FROM user_prefs WHERE username = ?", (username,))
         conn.execute("DELETE FROM logins WHERE username = ?", (username,))

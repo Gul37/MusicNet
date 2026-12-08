@@ -125,8 +125,10 @@ class InstrumentTagger:
         self.idx = [i for i, l in enumerate(self.labels) if l in INSTRUMENTS]
 
     @torch.no_grad()
-    def tag_segments(self, y: np.ndarray, sr: int, win_sec: float = WIN_SEC, hop_sec: float = HOP_SEC):
+    def tag_segments(self, y: np.ndarray, sr: int, win_sec: float = WIN_SEC, hop_sec: float = HOP_SEC,
+                     return_feats: bool = False):
         """y → (S, 527) ықтималдықтар және терезелердің басталу уақыттары (с).
+        return_feats=True болса, үшінші мән — (S, 960) ішкі белгілер (қобыз жіктеуіші үшін, src/kz_instrument.py).
 
         Модель AudioSet-тің 10 секундтық үзінділерінде оқытылған: 5 секундтан қысқа кірісте
         оның жауабы сенімсіз. Сондықтан 10 с терезе, 5 с қадам қолданылады; қысқа аудио қайталанып толтырылады.
@@ -141,7 +143,9 @@ class InstrumentTagger:
         if starts[-1] + W < len(y) - H // 2:
             starts.append(len(y) - W)
         x = torch.from_numpy(np.stack([y[s:s + W] for s in starts]).astype(np.float32))
-        logits, _ = self.model(self.front(x).unsqueeze(1))
+        logits, feats = self.model(self.front(x).unsqueeze(1))
+        if return_feats:
+            return torch.sigmoid(logits).numpy(), [s / SR for s in starts], feats.numpy()
         return torch.sigmoid(logits).numpy(), [s / SR for s in starts]
 
     def instruments(self, seg_probs: np.ndarray, min_score: float = 0.02, top: int = 8):

@@ -638,6 +638,18 @@ def arch_compare_view(y: np.ndarray, key) -> None:
 
 
 @st.cache_resource(show_spinner=False)
+def get_kobyz(stamp: float):
+    """Қобыз жіктеуіші (src/kz_instrument.py): AudioSet-те жоқ қазақ ұлттық аспабы."""
+    from src.kz_instrument import Probe
+    return Probe(ROOT / "models_kz_instr" / "probe.npz")
+
+
+def kobyz_probe():
+    p = ROOT / "models_kz_instr" / "probe.npz"
+    return get_kobyz(p.stat().st_mtime) if p.exists() else None
+
+
+@st.cache_resource(show_spinner=False)
 def get_tagger():
     from src.instruments import InstrumentTagger, default_weights
     w = default_weights(ROOT)
@@ -700,6 +712,38 @@ def verdict(ok: bool) -> str:
     return t("Дұрыс", "Верно", "Correct") if ok else t("Қате", "Неверно", "Wrong")
 
 
+def kobyz_note(A: dict, detail: bool = False, offset: float = 0.0) -> None:
+    """Қобыз естілсе — ескерту: AudioSet-те бұл аспап жоқ, ал жанр моделі тек 10 батыс жанрын біледі."""
+    kb = A.get("kobyz")
+    if not kb:
+        return
+    p = kb["p"]
+    if p >= kb["thr"]:
+        st.success(t(f"**Қобыз естіледі** — {fmt_p(p)}. Бұл қазақ дәстүрлі музыкасы болуы мүмкін: GTZAN-ның 10 жанры "
+                     "оған сәйкес келмейді.",
+                     f"**Звучит кобыз** — {fmt_p(p)}. Возможно, это казахская традиционная музыка: 10 жанров GTZAN ей "
+                     "не соответствуют.",
+                     f"**Kobyz is heard** — {fmt_p(p)}. This may be Kazakh traditional music: the 10 GTZAN genres "
+                     "do not fit it."), icon=":material/music_note:", title=t("Қазақ ұлттық аспабы",
+                     "Казахский национальный инструмент", "Kazakh national instrument"))
+    elif detail:
+        st.caption(t(f"Қобыз ықтималдығы: {fmt_p(p)} — естілмейді.", f"Вероятность кобыза: {fmt_p(p)} — не звучит.",
+                     f"Kobyz probability: {fmt_p(p)} — not heard."))
+    if detail and len(kb["seg"]) > 1 and len(A.get("instr_starts", [])) == len(kb["seg"]) and kb["seg"].max() >= kb["thr"]:
+        from src.plots import fig_kobyz_timeline
+        show(fig_kobyz_timeline(kb["seg"], A["instr_starts"], offset=offset, thr=kb["thr"]))
+        st.caption(t("Әннің қай жерінде қобыз естіледі: әр 10 секундтық терезенің ықтималдығы, бордо — қобыз бар.",
+                     "Где в песне звучит кобыз: вероятность для каждого 10-секундного окна, бордовый — кобыз есть.",
+                     "Where the kobyz is heard: probability for each 10-second window, wine-coloured means kobyz."))
+    if detail:
+        st.caption(t("AudioSet-те қобыз жоқ, сондықтан оны MusicNet-тің қосымша моделі табады: EfficientAT белгілері + "
+                     "логистикалық регрессия, 35 қобыз күйі мен 300 басқа әнде оқытылған.",
+                     "В AudioSet нет кобыза, поэтому его находит дополнительная модель MusicNet: признаки EfficientAT + "
+                     "логистическая регрессия, обучена на 35 кюях для кобыза и 300 других песнях.",
+                     "AudioSet has no kobyz, so an extra MusicNet model finds it: EfficientAT features + logistic "
+                     "regression trained on 35 kobyz küys and 300 other songs."))
+
+
 def analyze(y32: np.ndarray, sr32: int) -> dict:
     """Тректі толық талдайды: жанр (+ embedding), дыбыс класы, аспаптар."""
     out = {"y16": librosa.resample(y32, orig_sr=sr32, target_sr=SR).astype(np.float32) if sr32 != SR
@@ -721,9 +765,13 @@ def analyze(y32: np.ndarray, sr32: int) -> dict:
     out["drums"] = drum_hits(out["y16"])
     tagger = get_tagger()
     if tagger:
-        P, starts = tagger.tag_segments(y32, sr32)
+        P, starts, Fe = tagger.tag_segments(y32, sr32, return_feats=True)
         out["instr_P"], out["instr_starts"] = P, starts
         out["instr_rows"] = tagger.instruments(P)
+        kb = kobyz_probe()
+        if kb is not None:
+            seg = kb.segment_p(Fe)
+            out["kobyz"] = {"p": float(seg.mean()), "seg": seg, "thr": kb.threshold}
     clap = clap_model()
     if clap is not None:                         # тректі сөзбен сипаттау (zero-shot, src/clap_search.py)
         out["clap_emb"] = clap.audio(y32, sr32)
@@ -1033,6 +1081,7 @@ def page_home():
             with st.container(key="lbl_home_instr"):
                 st.caption(t("Бұл тректе", "В этом треке", "In this track"))
                 chips([iname(r["label"]) for r in A["instr_rows"][:4]], "primary")
+            kobyz_note(A)
         with b:
             show(fig_instruments(A["instr_rows"][:6], ilevel))
 
@@ -1198,7 +1247,7 @@ def page_analyze():
         with st.status(t(f"Талдануда ({secs:.0f} с)…", f"Анализ ({secs:.0f} с)…", f"Analysing ({secs:.0f} s)…"),
                        expanded=False) as status:
             A = analyze(ys, sr32)
-            A["check"] = run_check(ys, sr32)
+            A["check"] = run_check(ys, sr32, name)
             status.update(label=t(f"Талдау аяқталды · {secs:.0f} с аудио", f"Анализ завершён · {secs:.0f} с аудио",
                                   f"Analysis complete · {secs:.0f} s of audio"), state="complete")
         st.session_state["an"], st.session_state["an_key"] = A, key
@@ -1355,6 +1404,7 @@ def page_analyze():
                     for gname, v in groups.items():
                         st.caption(gname)
                         chips(v)
+            kobyz_note(A, detail=True, offset=start)
             if len(A["instr_starts"]) > 1:
                 show(fig_instr_timeline(rows, A["instr_P"], A["instr_starts"], offset=start))
 
@@ -1632,7 +1682,7 @@ def ai_tta_config() -> dict | None:
     return c if c.get("chosen", "none") != "none" else None
 
 
-def run_check(y32: np.ndarray, sr: int) -> dict:
+def run_check(y32: np.ndarray, sr: int, filename: str = "") -> dict:
     """Плагиат (салыстыру кітапханасынан іздеу) және ЖИ тексеруі. Кітапхана жоқ болса — тек ЖИ."""
     from src import plagiarism
     lib = song_library()
@@ -1646,11 +1696,54 @@ def run_check(y32: np.ndarray, sr: int) -> dict:
         st.write(t("Ұқсас әндерді нейрондық желімен тексеру…", "Проверка похожих песен нейросетью…",
                    "Verifying similar songs with a neural network…"))
         plagiarism.assess(lib, y22, res, net, calib)
+    if filename:
+        from src import deezer
+        st.write(t("Deezer каталогынан іздеу…", "Поиск в каталоге Deezer…", "Searching the Deezer catalogue…"))
+        res["deezer"] = deezer.lookup(librosa.resample(y32, orig_sr=sr, target_sr=matching.SR), matching.SR, filename)
     st.write(t("ЖИ детекторы…", "Детектор ИИ…", "AI detector…"))
     ai = ai_probability(y32)
     res["ai"] = None if ai is None else ai["p"]
     res["ai_detail"] = ai
     return res
+
+
+def library_badge(res: dict) -> None:
+    if not res.get("no_library") and not res.get("match"):
+        st.badge(t("Кітапханада жоқ", "Нет в библиотеке", "Not in the library"), icon=":material/library_music:",
+                 color="gray")
+
+
+def deezer_badges(res: dict) -> None:
+    """Deezer тексерісінің нәтижесі (src/deezer.lookup): бар ма, әуені ұқсас нұсқа, ең ерте шыққаны — түпнұсқасы."""
+    from src.deezer import latin_to_kk as kk
+    d = res.get("deezer")
+    if not d or d["status"] == "no_query":
+        return
+    def song(r):
+        y = (r.get("release_date") or "")[:4]
+        return f"«{kk(r['title'])}» — {kk(r['artist'])}" + (f" ({y})" if y else "")
+    if d["status"] == "error":
+        st.badge(t("Deezer: байланыс жоқ", "Deezer: нет связи", "Deezer: no connection"), icon=":material/cloud_off:",
+                 color="gray")
+        return
+    if d["status"] == "not_found":
+        st.badge(t("Deezer-де табылмады", "Не найдено в Deezer", "Not found on Deezer"), icon=":material/search_off:",
+                 color="gray")
+        return
+    same, orig, sim = d.get("same"), d.get("original"), d.get("similar") or []
+    if same:
+        st.badge(t(f"Deezer-де бар: {song(same)}", f"Есть в Deezer: {song(same)}", f"On Deezer: {song(same)}"),
+                 icon=":material/album:", color="blue")
+    elif sim:
+        st.badge(t(f"Deezer-де әуені ұқсас: {song(sim[0])}", f"Похожая мелодия в Deezer: {song(sim[0])}",
+                   f"Similar melody on Deezer: {song(sim[0])}"), icon=":material/album:", color="orange")
+    if orig and orig is not same and orig.get("id") != (same or {}).get("id"):
+        st.badge(t(f"Түпнұсқасы: {song(orig)}", f"Оригинал: {song(orig)}", f"Original: {song(orig)}"),
+                 icon=":material/history:", color="violet")
+    shown = [r for r in [same, orig] + sim[:1] if r]
+    links = " · ".join(dict.fromkeys(f"[{md_escape(r['title'])} — {md_escape(r['artist'])}]({r['link']})" for r in shown))
+    st.caption(t("Deezer, файл атауы бойынша іздеп, 30 с үзіндімен салыстырылды: ", "Deezer, поиск по имени файла и "
+                 "сравнение с 30-с фрагментом: ", "Deezer, searched by file name and compared with a 30-s preview: ") + links)
 
 
 def check_summary(res: dict | None) -> None:
@@ -1705,6 +1798,8 @@ def check_summary(res: dict | None) -> None:
                 st.caption(t(f"Кітапханадағы {res['library_size']} әннің ешқайсысына ұқсамайды.",
                              f"Не похоже ни на одну из {res['library_size']} песен библиотеки.",
                              f"Not similar to any of the {res['library_size']} library songs."))
+        library_badge(res)
+        deezer_badges(res)
     with b:
         p = res.get("ai")
         st.metric(t("ЖИ ықтималдығы", "Вероятность ИИ", "AI probability"), "—" if p is None else fmt_p(p))

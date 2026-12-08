@@ -296,6 +296,20 @@ def fig_ai_timeline(p_ai: np.ndarray, step_sec: float = 3.0, offset: float = 0.0
     return fig
 
 
+def fig_kobyz_timeline(p: np.ndarray, starts: list[float], win_sec: float = 10.0, offset: float = 0.0, thr: float = 0.5):
+    """Әр 10 с терезедегі қобыз ықтималдығы (5 с қадам): шектен жоғары — бордо. Терезе ортасында көрсетіледі."""
+    hop = starts[1] - starts[0] if len(starts) > 1 else win_sec
+    x = offset + np.asarray(starts) + (win_sec - hop) / 2
+    fig, ax = plt.subplots(figsize=(10, 2.0))
+    ax.bar(x, p, width=hop * 0.86, align="edge", color=[WINE if v >= thr else OLIVE for v in p])
+    ax.axhline(thr, color=MUTED, lw=0.8, ls="--")
+    ax.set(ylim=(0, 1), xlim=(offset, x[-1] + hop), xlabel=_time(),
+           ylabel=t("Қобыз", "Кобыз", "Kobyz"))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    fig.tight_layout()
+    return fig
+
+
 def fig_reliability(curves: dict[str, dict], title=""):
     """Reliability diagram: әр қисық — calibration.reliability() нәтижесі. Диагональ — мінсіз калибрлеу."""
     palette = [MUTED, WINE, GOLD, OLIVE]

@@ -3593,18 +3593,9 @@ def research_calibration(a: dict) -> None:
 def page_search():
     from src.clap_search import PRESETS, search
     st.header(t("Іздеу", "Поиск", "Search"))
-    note(t("Әннің атауын білмесеңіз, оны сипаттаңыз. CLAP моделі дыбыс пен мәтінді бір кеңістікке түсіреді: "
-                 "сипаттамаға ең жақын әндер кітапханадан табылады. Модель ағылшынша оқытылған, сондықтан қазақша не "
-                 "орысша сұраныс музыкалық сөздік арқылы ағылшыншаға аударылады. Орындаушының атын жазсаңыз — оның "
-                 "әндері және дыбысы соларға ұқсас басқа әндер шығады.",
-                 "Не знаете название — опишите песню. Модель CLAP переводит звук и текст в одно пространство и находит "
-                 "в библиотеке самые близкие к описанию песни. Модель обучена на английском, поэтому запрос на казахском "
-                 "или русском переводится музыкальным словарём. Напишите имя исполнителя — появятся его песни и "
-                 "похожие на них по звучанию.",
-                 "Don't know the title? Describe the song. The CLAP model maps audio and text into one space and finds "
-                 "the library songs closest to your description. It was trained in English, so Kazakh or Russian "
-                 "queries are translated with a music dictionary. Type an artist name to get their songs and "
-                 "similar-sounding ones."))
+    note(t("Әнді сипаттаңыз не орындаушының атын жазыңыз — CLAP ең жақын әндерді табады.",
+           "Опишите песню или введите имя исполнителя — CLAP найдёт самые близкие песни.",
+           "Describe the song or type an artist name: CLAP finds the closest songs."))
     clap, index = clap_model(), clap_index()
     if clap is None or index is None:
         st.info(t("Іздеу индексі әлі жасалмаған: `python -m src.clap_search build`.",
@@ -3784,18 +3775,9 @@ def mic_view(r: dict) -> None:
 
 def search_by_mic() -> None:
     """Микрофонмен іздеу: ойнатылған әнді тану (саусақ ізі) не ыңылдап/айтып іздеу (Demucs → әуен сызығы)."""
-    note(t("Екі тәсіл: **1)** телефоннан не колонкадан ойнап тұрған әнді 10 секунд жазыңыз — дыбыс саусақ ізі оны "
-                 "дәл табады; **2)** әннің атын ұмытсаңыз, әуенін 20–30 секунд ыңылдаңыз не айтыңыз — Demucs дауысты "
-                 "бөліп, әуен сызығы кітапхана әндерінің әуенімен салыстырылады (тональдік пен темп маңызды емес). "
-                 "Кітапханада әр әннің ортасындағы 2 минуттың әуені сақталған — қайырманы айтқан дұрыс.",
-                 "Два способа: **1)** запишите 10 секунд песни, играющей с телефона или колонки, — акустический "
-                 "отпечаток точно её найдёт; **2)** забыли название — напойте или спойте мелодию 20–30 секунд: Demucs "
-                 "выделит голос, и мелодическая линия сравнится с мелодиями песен библиотеки (тональность и темп не "
-                 "важны). В библиотеке хранится мелодия средних 2 минут каждой песни — лучше петь припев.",
-                 "Two ways: **1)** record 10 seconds of a song playing from a phone or speaker and the audio fingerprint "
-                 "finds it exactly; **2)** forgot the title? Hum or sing the melody for 20–30 seconds: Demucs isolates "
-                 "the voice and its melody line is compared with the library melodies (key and tempo don't matter). "
-                 "The library stores the melody of the middle 2 minutes of each song, so sing the chorus."))
+    note(t("Ойнап тұрған әнді 10 с жазыңыз не қайырманы 20–30 с ыңылдаңыз.",
+           "Запишите 10 с играющей песни или напойте припев 20–30 с.",
+           "Record 10 s of a playing song, or hum the chorus for 20–30 s."))
     with st.container(key="card_search"):
         rec = st.audio_input(t("Жазу", "Запись", "Record"), sample_rate=44100, key="srch_mic")
     if rec is None:
@@ -3826,12 +3808,9 @@ def search_by_mic() -> None:
 def search_by_audio(clap, index: dict, k: int = 6) -> None:
     """Әнмен іздеу (query by example): жүктелген әннің CLAP дыбыс векторына ең жақын кітапхана әндері."""
     from src.clap_search import search
-    note(t("Әнді жүктеңіз — CLAP оның дыбысын 512 саннан тұратын векторға айналдырып, кітапханадан дыбысы ең жақын "
-                 "әндерді табады (көңіл-күй, аспаптар, вокал, темп). Атауы мен мәтіні маңызды емес.",
-                 "Загрузите песню — CLAP превратит её звучание в вектор из 512 чисел и найдёт в библиотеке самые близкие "
-                 "по звучанию (настроение, инструменты, вокал, темп). Название и текст не важны.",
-                 "Upload a song: CLAP turns its sound into a 512-number vector and finds the library songs that sound "
-                 "closest (mood, instruments, vocals, tempo). Title and lyrics don't matter."))
+    note(t("Әнді жүктеңіз — дыбысы ең ұқсас әндер табылады.",
+           "Загрузите песню — найдутся самые похожие по звучанию.",
+           "Upload a song to find the most similar-sounding ones."))
     with st.container(key="card_search"):
         up = st.file_uploader(t(f"Ән, {MAX_UPLOAD_MB} МБ-қа дейін", f"Песня, до {MAX_UPLOAD_MB} МБ",
                                 f"A song, up to {MAX_UPLOAD_MB} MB"), type=AUDIO_TYPES, key="srch_audio",

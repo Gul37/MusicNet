@@ -112,10 +112,6 @@ def compare(y: np.ndarray, sr: int, items: list[dict], audio: list[bytes | None]
     return rows
 
 
-def probable_original(rows: list[dict]) -> dict | None:
-    """Ұқсас деп табылғандардың (same/melody) ішіндегі ең ерте шыққаны — түпнұсқа болуы ықтимал."""
-    cand = [r for r in rows if r["verdict"] in ("same", "melody") and r.get("release_date")]
-    return min(cand, key=lambda r: r["release_date"]) if cand else None
 
 
 # ───────────────────────── автоматты тексеру (файл атауы бойынша) ─────────────────────────
@@ -151,6 +147,32 @@ def kk_to_latin(s: str) -> str:
         else:
             out.append(ch)
     return "".join(out)
+
+
+_EN_MARK = re.compile(r"th|w|ck|ph|oo|ee|ea|ou|c(?!h)|\wx|x\w|'s\b|[éèêàâçñõ]", re.I)
+_EN_WORDS = {"the", "you", "your", "love", "my", "and", "of", "with", "feat", "ft", "version", "live", "remix", "mix",
+             "remastered", "radio", "edit", "original", "baby", "girl", "night", "heart", "don't", "i'm", "it's", "one",
+             "all", "for", "from", "is", "are", "we", "me", "by", "like", "yes"}
+
+
+def looks_foreign(*texts: str) -> bool:
+    """Латынша атау ағылшынша (не басқа шетел тілінде) ме: онда оны кирилге аудармаймыз.
+    «Black or White — Michael Jackson» → True; «Sondaiym bar endi — BayanSulu» → False."""
+    hits = 0
+    for t_ in texts:
+        if has_cyrillic(t_):
+            continue
+        words = re.findall(r"[a-z'éèêàâçñõ]+", t_.lower())
+        hits += sum(w in _EN_WORDS for w in words)
+        hits += sum(bool(_EN_MARK.search(w)) for w in words)
+    return hits >= 1
+
+
+def display_kk(title: str, artist: str) -> tuple[str, str]:
+    """Көрсетуге арналған атау: қазақша (латынша жазылған) әндер кирилге аударылады, шетел әндері өзгеріссіз."""
+    if looks_foreign(title, artist):
+        return title, artist
+    return latin_to_kk(title), latin_to_kk(artist)
 
 
 def latin_to_kk(s: str) -> str:
@@ -196,9 +218,25 @@ def latin_to_kk(s: str) -> str:
     return re.sub(r"[A-Za-zÄÖÜŪĞÑŞÇäöüūığñşç]+", lambda m_: word(m_.group(0)), s)
 
 
+_DERIVED = re.compile(r"karaoke|instrumental|tribute|string quartet|originally performed|made famous|in the style of|"
+                      r"\bcover|lullaby|piano version|backing track|minus|минус|караоке|ремикс|remix|8-bit|music box", re.I)
+
+
+def is_derived(r: dict) -> bool:
+    """Караоке, инструментал, кавер, ремикс сияқты туынды нұсқа ма (атауы не орындаушысы бойынша)."""
+    return bool(_DERIVED.search(f"{r.get('title', '')} {r.get('artist', '')}"))
+
+
+def probable_original(rows: list[dict], query: str = "") -> dict | None:
+    """Ұқсас деп табылғандардың (same/melody) ішіндегі ең ерте шыққаны — түпнұсқа болуы ықтимал.
+    Караоке/кавер сияқты туынды нұсқалар есепке алынбайды."""
+    cand = [r for r in rows if r["verdict"] in ("same", "melody") and r.get("release_date") and not is_derived(r)]
+    return min(cand, key=lambda r: r["release_date"]) if cand else None
+
+
 def query_from_filename(name: str) -> str:
     """«KOKTE - BAYANSULU.mp3» → «KOKTE BAYANSULU»; жақша ішіндегі (cover, сайт атауы т.б.) мен жылдар алынады."""
-    s = Path(name).stem if name else ""
+    s = (Path(name).stem if name else "").replace("_", " ")
     s = re.sub(r"[\(\[\{].*?[\)\]\}]", " ", s)
     s = _NOISE.sub(" ", s)
     s = re.sub(r"\b(19|20)\d\d\b", " ", s)
@@ -222,7 +260,11 @@ def lookup(y: np.ndarray, sr: int, filename: str, limit: int = 10, max_queries: 
     try:
         parts = [query_from_filename(p_ + ".x") for p_ in re.split(r"\s+[-–—]\s+|_-_", Path(filename).stem)]
         words = q.split()
-        cand = [q] + [p_ for p_ in parts if p_] + ([" ".join(words[:2]), " ".join(words[-3:])] if len(words) > 4 else [])
+        cand = [q] + [p_ for p_ in parts if p_]
+        if len(words) >= 3:                          # «Zhanar Dugalova Ala ketpedin» → «Zhanar Dugalova» (орындаушы)
+            cand += [" ".join(words[:2]), " ".join(words[-3:]) if len(words) > 4 else " ".join(words[-2:])]
+        if not has_cyrillic(q) and "q" in q.lower():  # «Aqbota» ↔ «Akbota»: Deezer-де жазылуы әртүрлі
+            cand.append(re.sub("q", "k", re.sub("Q", "K", q)))
         variants = []
         for v in cand:
             for x in [v] + ([kk_to_latin(v)] if has_cyrillic(v) else []):
@@ -232,7 +274,8 @@ def lookup(y: np.ndarray, sr: int, filename: str, limit: int = 10, max_queries: 
         t0 = time.time()
         seen, checked, tried, fetched = set(), 0, 0, 0
         for v in variants:
-            if tried == max_queries or time.time() - t0 > budget_sec:   # талдауды ұзаққа созбау үшін
+            # талдауды ұзаққа созбау үшін: бірінші салыстыру ұзаққа созылса, екіншісін бастамаймыз
+            if tried == max_queries or time.time() - t0 > (budget_sec / 2 if tried else budget_sec):
                 break
             items = [it for it in search(v, limit) if it["id"] not in seen]
             if not items:
@@ -251,7 +294,7 @@ def lookup(y: np.ndarray, sr: int, filename: str, limit: int = 10, max_queries: 
                 r["release_date"] = dates.get(r["id"], "")
             same = next((r for r in found if r["verdict"] == "same"), None)
             return {"status": "found", "query": v, "checked": checked, "same": same,
-                    "similar": [r for r in found if r["verdict"] == "melody"], "original": probable_original(found)}
+                    "similar": [r for r in found if r["verdict"] == "melody"], "original": probable_original(found, q)}
         if tried and not fetched:                        # іздеу жұмыс істеді, бірақ бірде-бір үзінді жүктелмеді
             return {"status": "error", "query": q, "error": "үзінділер жүктелмеді"}
         return {"status": "not_found", "query": q, "checked": checked}

@@ -71,6 +71,20 @@ class DeezerTests(unittest.TestCase):
         self.assertEqual(dz.query_from_filename("Қазан (www.lightaudio.ru).m4a"), "Қазан")
         self.assertEqual(dz.query_from_filename("audio.mp3"), "")
         self.assertEqual(dz.query_from_filename("1404_2016.mp3"), "")
+        self.assertEqual(dz.query_from_filename("Roza_Alqoza_Men_seni_2018.mp3"), "Roza Alqoza Men seni")
+
+    def test_display_keeps_foreign_names_latin(self):
+        self.assertEqual(dz.display_kk("Black Or White", "Michael Jackson"), ("Black Or White", "Michael Jackson"))
+        self.assertEqual(dz.display_kk("Fairytale", "Milky Chance"), ("Fairytale", "Milky Chance"))
+        self.assertEqual(dz.display_kk("Sondaiym bar endi", "BayanSulu"), ("Сондаийм бар енди", "БаянСулу"))
+        self.assertEqual(dz.display_kk("24 SAGAT", "ALTAIR x ABBI"), ("24 САГАТ", "АЛТАЙР x АББИ"))
+
+    def test_original_skips_karaoke_and_tribute_versions(self):
+        kar = {"id": 1, "title": "Song (Karaoke Version)", "artist": "K", "verdict": "melody", "release_date": "2010"}
+        vsq = {"id": 2, "title": "Song", "artist": "Vitamin String Quartet", "verdict": "melody", "release_date": "2011"}
+        self.assertIsNone(dz.probable_original([kar, vsq]))
+        own = {"id": 3, "title": "Song", "artist": "Nickelback", "verdict": "same", "release_date": "2012"}
+        self.assertEqual(dz.probable_original([kar, vsq, own])["id"], 3)
 
     def test_transliteration(self):
         self.assertEqual(dz.kk_to_latin("Баянсұлу Көкте"), "Bayansulu Kokte")

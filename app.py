@@ -1715,13 +1715,14 @@ def library_badge(res: dict) -> None:
 
 def deezer_badges(res: dict) -> None:
     """Deezer тексерісінің нәтижесі (src/deezer.lookup): бар ма, әуені ұқсас нұсқа, ең ерте шыққаны — түпнұсқасы."""
-    from src.deezer import latin_to_kk as kk
+    from src.deezer import display_kk
     d = res.get("deezer")
     if not d or d["status"] == "no_query":
         return
     def song(r):
         y = (r.get("release_date") or "")[:4]
-        return f"«{kk(r['title'])}» — {kk(r['artist'])}" + (f" ({y})" if y else "")
+        title, artist = display_kk(r["title"], r["artist"])      # қазақ әндері — кирилмен, шетел әндері — өзгеріссіз
+        return f"«{title}» — {artist}" + (f" ({y})" if y else "")
     if d["status"] == "error":
         st.badge(t("Deezer: байланыс жоқ", "Deezer: нет связи", "Deezer: no connection"), icon=":material/cloud_off:",
                  color="gray")
